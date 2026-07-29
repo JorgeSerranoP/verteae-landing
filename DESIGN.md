@@ -1,0 +1,274 @@
+---
+version: alpha
+name: Verteae — Marketing Landing
+description: Calm, minimalist marketing site for the Verteae posture & mobility wellness app. Sage & Cream palette, soft modern typography, generous whitespace. Shares brand tokens with the product app.
+
+colors:
+  primary: '#5B775F'
+  primary-foreground: '#F8F5EE'
+  secondary: '#D4DCCB'
+  secondary-foreground: '#3F4A41'
+  tertiary: '#B5C4AC'
+  neutral: '#F8F5EE'
+  surface: '#F2EEE2'
+  surface-soft: '#E6E8D6'
+  card: '#FCFAF3'
+  on-surface: '#383E36'
+  muted: '#E9E7DC'
+  muted-foreground: '#5F6B5D'
+  border: '#DEDDD0'
+  ring: '#5B775F'
+  error: '#B8523F'
+  error-hover: '#AD4E3C'
+  primary-hover: '#577156'
+  muted-hover: '#E2E0D4'
+
+typography:
+  display:
+    fontFamily: Outfit
+    fontSize: 40px
+    fontWeight: 500
+    lineHeight: 1.1
+    letterSpacing: -0.02em
+  headline-lg:
+    fontFamily: Outfit
+    fontSize: 28px
+    fontWeight: 500
+    lineHeight: 1.2
+    letterSpacing: -0.02em
+  headline-md:
+    fontFamily: Outfit
+    fontSize: 22px
+    fontWeight: 500
+    lineHeight: 1.25
+    letterSpacing: -0.015em
+  title:
+    fontFamily: Outfit
+    fontSize: 18px
+    fontWeight: 500
+    lineHeight: 1.3
+    letterSpacing: -0.01em
+  body-lg:
+    fontFamily: Figtree
+    fontSize: 17px
+    fontWeight: 400
+    lineHeight: 1.55
+  body-md:
+    fontFamily: Figtree
+    fontSize: 15px
+    fontWeight: 400
+    lineHeight: 1.55
+  body-sm:
+    fontFamily: Figtree
+    fontSize: 13px
+    fontWeight: 400
+    lineHeight: 1.5
+  label:
+    fontFamily: Figtree
+    fontSize: 13px
+    fontWeight: 500
+    lineHeight: 1.2
+    letterSpacing: 0.01em
+  label-caps:
+    fontFamily: Figtree
+    fontSize: 11px
+    fontWeight: 600
+    lineHeight: 1
+    letterSpacing: 0.14em
+
+rounded:
+  sm: 8px
+  md: 14px
+  lg: 20px
+  xl: 28px
+  2xl: 36px
+  full: 9999px
+
+spacing:
+  base: 16px
+  xs: 4px
+  sm: 8px
+  md: 16px
+  lg: 24px
+  xl: 32px
+  2xl: 48px
+  3xl: 72px
+  gutter: 20px
+  margin: 20px
+
+components:
+  button-primary:
+    backgroundColor: '{colors.primary}'
+    textColor: '{colors.primary-foreground}'
+    rounded: '{rounded.xl}'
+    padding: 16px
+    typography: '{typography.label}'
+  button-primary-hover:
+    backgroundColor: '#577156'
+  button-secondary:
+    backgroundColor: '{colors.secondary}'
+    textColor: '{colors.secondary-foreground}'
+    rounded: '{rounded.full}'
+    padding: 16px
+  button-ghost:
+    backgroundColor: 'transparent'
+    textColor: '{colors.on-surface}'
+    rounded: '{rounded.full}'
+    padding: 12px
+
+colors-dark:
+  primary: '#7FA383'
+  primary-fg: '#222720'
+  secondary: '#2E3830'
+  secondary-fg: '#C4D4C0'
+  tertiary: '#3D4F3E'
+  neutral: '#1A1F1A'
+  surface: '#222720'
+  surface-soft: '#2A2F28'
+  card: '#2A2F29'
+  on-surface: '#E8E4D8'
+  muted: '#2F342E'
+  muted-fg: '#909E8D'
+  border: '#3A3F39'
+  ring: '#7FA383'
+  error: '#E47868'
+  error-hover: '#C05544'
+  primary-hover: '#739777'
+  muted-hover: '#383D38'
+  shadow-soft: '0 4px 24px rgba(0,0,0,0.35)'
+
+icons:
+  library: heroicons
+  source: https://heroicons.com
+  variant-default: outline
+  size-default: 24px
+  color: currentColor
+---
+
+# Verteae — Design System (Marketing Landing)
+
+## Overview
+
+Verteae is a posture & mobility wellness product. This document covers the
+**public marketing landing** (Astro, static). Tokens match the product app at
+https://app.verteae.com so brand stays consistent across surfaces.
+
+The landing should feel **calm, minimalist, premium and unhurried** — closer to
+a meditation brand than a fitness tracker. No gamification language, no loud
+colors, no dashboard clutter in the first viewport.
+
+UI copy is **Spanish (es-ES)**. Agent and design docs are English.
+
+## Colors
+
+The palette is a **Sage & Cream** system rooted in warm off-white surfaces and
+a single muted sage accent. Low saturation so the UI never competes with the
+message.
+
+- **Primary — Sage (#5B775F):** the only color for primary CTAs. Used sparingly.
+- **Secondary — Soft Sage (#D4DCCB):** secondary buttons, gentle fills.
+- **Tertiary — Mid Sage (#B5C4AC):** subtle accents.
+- **Neutral / Background — Cream (#F8F5EE):** the base canvas.
+- **Surface (#F2EEE2) & Card (#FCFAF3):** tonal layers instead of heavy shadow.
+- **On-surface — Deep Sage Ink (#383E36):** primary text. Never pure black.
+- **Muted Foreground (#5F6B5D):** captions, supporting copy. WCAG AA on surface tokens.
+- **Error (#B8523F):** reserved for destructive confirmation (rare on marketing).
+- **Hover:** subtle tonal shifts — `primary-hover (#577156)`, `muted-hover (#E2E0D4)`,
+  `error-hover (#AD4E3C)`. Interactive elements only.
+
+A dark mode mirror exists under `.dark` — see [Dark Mode](#dark-mode). The
+landing may ship light-only initially; keep token overrides in CSS.
+
+## Typography
+
+Two-font system:
+
+- **Display & headlines — Outfit (500):** brand name, section titles. Negative
+  tracking at large sizes.
+- **Body & UI — Figtree (400 / 500):** supporting sentences, labels, buttons.
+- **Caps labels — Figtree (600, 0.14em):** rare section eyebrows only.
+
+Never use serif. Never mix more than two weights per section. Body copy never
+below 13px.
+
+## Layout (landing)
+
+Marketing pages are **desktop-and-mobile**, not a 480px app column. Prefer a
+single calm composition in the first viewport:
+
+- Brand (hero-level), one headline or short line, one supporting sentence,
+  one CTA group, one dominant visual when imagery exists.
+- Do **not** pack stats, pricing cards, feature grids, or promo chips into the
+  first viewport.
+- Spacing scale: strict 4 / 8 / 16 / 24 / 32 / 48 / 72 px.
+- Whitespace is a feature — never fill empty space just because it exists.
+
+## Elevation & Depth
+
+Depth via **tonal layers**, not stacked shadows:
+
+1. `neutral` (cream) — canvas
+2. `surface` — grouped sections
+3. `card` — interactive or raised surfaces
+
+Use `shadow-soft` for floating surfaces only — diffuse, low-opacity,
+sage-tinted. Never harsh black shadows.
+
+## Shapes
+
+Soft and rounded. Use token radii only:
+
+- `sm` 8 · `md` 14 · `lg` 20 · `xl` 28 · `2xl` 36 · `full` for pills
+- Primary CTAs: `rounded-xl` with cream text on sage
+- Never mix sharp and rounded corners in the same view
+- **No arbitrary** `rounded-[...]` classes
+
+## Buttons (marketing)
+
+- **Primary:** `bg-primary text-primary-fg rounded-xl` — main CTA to the app
+- **Secondary:** `bg-secondary text-secondary-fg rounded-full`
+- **Ghost:** transparent, `text-on-surface` or `text-muted-fg`
+- Hover with `hover:bg-primary-hover` (token), 150ms ease, no bounce
+- Minimum comfortable tap target (~48×48)
+
+## Icons
+
+Inline **Heroicons** outline SVGs from [heroicons.com](https://heroicons.com).
+Do **not** add the `heroicons` npm package.
+
+- `stroke-width="1.5"`, usually `class="h-6 w-6"`
+- Color via `currentColor` / parent `text-*`
+- Decorative SVGs: `aria-hidden="true"`
+- Icon-only controls: accessible name on the control, not the SVG
+
+## Dark Mode
+
+Tokens override under `.dark` on `<html>`. Implementation rules:
+
+- **Never use `dark:` Tailwind utilities.** Custom properties under `.dark`
+  make token classes adapt automatically.
+- Landing may start light-only; still keep `.dark` overrides in
+  `src/styles/global.css` for parity with the app.
+
+## Token rules (hard)
+
+- Semantic utilities only: `bg-primary`, `text-on-surface`, `rounded-xl`, etc.
+- **Never** raw hex in templates (`bg-[#...]`, `text-[#...]`)
+- **Never** arbitrary radii (`rounded-[...]`)
+- Prefer `shadow-soft` for floating surfaces
+- Tokens live in `src/styles/global.css` (`@theme { ... }`)
+
+## Do's and Don'ts
+
+- **Do** keep one primary sage action per viewport — usually “Abrir la app” /
+  similar CTA to https://app.verteae.com
+- **Do** lead with the **Verteae** brand name as a hero-level signal
+- **Do** use tonal layers for hierarchy
+- **Do** write Spanish copy in a calm, human tone
+- **Do** treat whitespace as content
+
+- **Don't** build a dashboard-style first viewport (stats, cards, chip rows)
+- **Don't** use purple AI gradients, glow stacks, or pure black/white
+- **Don't** use red/orange except destructive confirmation
+- **Don't** invent SSR, backends, or analytics unless asked
+- **Don't** exceed two font weights per section
