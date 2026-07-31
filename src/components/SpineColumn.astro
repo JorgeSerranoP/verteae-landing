@@ -1,0 +1,16 @@
+---
+const vertebrae = [0, 1, 2, 3, 4, 5] as const;
+const curveOffsets = [-28, -18, -6, 6, 16, 22];
+---
+
+<div class="spine-column flex flex-col items-center gap-2" data-spine-column aria-hidden="true">
+  {
+    vertebrae.map((i) => (
+      <span
+        class="bg-primary block h-10 w-14 rounded-full md:h-12 md:w-16"
+        data-vertebra={i}
+        style={`transform: translateX(${curveOffsets[i]}px)`}
+      />
+    ))
+  }
+</div>

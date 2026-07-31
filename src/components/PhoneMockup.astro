@@ -1,0 +1,25 @@
+---
+interface Props {
+  label?: string;
+}
+
+const { label = 'Vista previa de la app' } = Astro.props;
+---
+
+<figure class="mx-auto w-[min(100%,17.5rem)] md:w-76" data-phone-mockup aria-label={label}>
+  <div
+    class="border-border bg-card shadow-soft relative aspect-9/19.5 overflow-hidden rounded-2xl border-2 border-solid"
+  >
+    <div
+      class="bg-muted absolute top-0 right-0 left-0 z-10 mx-auto h-6 w-28 rounded-b-2xl"
+      aria-hidden="true"
+    >
+    </div>
+    <div
+      class="from-surface-soft via-surface to-muted absolute inset-0 bg-linear-to-b"
+      data-phone-screen
+    >
+      <slot />
+    </div>
+  </div>
+</figure>

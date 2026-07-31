@@ -1,0 +1,48 @@
+---
+import { brand, spineBeats } from '../data/copy';
+import SpineColumn from './SpineColumn.astro';
+---
+
+<section
+  id="spine"
+  class="relative overflow-hidden px-5 pt-20 pb-24 md:px-8 md:pt-28 md:pb-32"
+  data-spine-chapter
+  aria-labelledby="spine-brand"
+>
+  <div
+    class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,var(--color-surface-soft)_0%,transparent_55%)]"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div class="relative mx-auto flex max-w-3xl flex-col items-center text-center">
+    <h1
+      id="spine-brand"
+      class="font-display text-display tracking-display text-on-surface font-medium"
+    >
+      {brand.name}
+    </h1>
+    <p class="font-body text-body-lg text-muted-fg mt-4 max-w-md">
+      {brand.tagline}
+    </p>
+
+    <div class="mt-16 md:mt-20">
+      <SpineColumn />
+    </div>
+
+    <div class="mt-24 flex w-full max-w-lg flex-col gap-20 md:mt-32 md:gap-28">
+      {
+        spineBeats.map((beat) => (
+          <div data-spine-beat={beat.id}>
+            <p class="font-display text-headline-lg tracking-headline text-on-surface font-medium">
+              {beat.headline}
+            </p>
+            {beat.support && (
+              <p class="font-body text-body-lg text-muted-fg mt-3">{beat.support}</p>
+            )}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

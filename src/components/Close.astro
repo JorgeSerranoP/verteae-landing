@@ -1,0 +1,18 @@
+---
+import { APP_URL } from '../consts';
+import { close } from '../data/copy';
+---
+
+<section
+  id="cerrar"
+  class="flex flex-col items-center px-5 py-28 md:px-8 md:py-36"
+  data-close
+  aria-label="Abrir Verteae"
+>
+  <a
+    href={APP_URL}
+    class="bg-primary font-body text-label tracking-label text-primary-fg hover:bg-primary-hover inline-flex min-h-12 items-center justify-center rounded-xl px-8 py-4 font-medium transition-colors duration-150"
+  >
+    {close.ctaLabel}
+  </a>
+</section>

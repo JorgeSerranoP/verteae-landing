@@ -1,0 +1,30 @@
+---
+import { product } from '../data/copy';
+import PhoneMockup from './PhoneMockup.astro';
+---
+
+<section
+  id="producto"
+  class="relative px-5 py-24 md:px-8 md:py-32"
+  data-product-chapter
+  aria-labelledby="product-headline"
+>
+  <div
+    class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_100%,var(--color-surface)_0%,transparent_50%)]"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div class="relative mx-auto flex max-w-3xl flex-col items-center text-center">
+    <h2
+      id="product-headline"
+      class="font-display text-headline-lg tracking-headline text-on-surface max-w-md font-medium"
+    >
+      {product.headline}
+    </h2>
+
+    <div class="mt-14 md:mt-16">
+      <PhoneMockup />
+    </div>
+  </div>
+</section>

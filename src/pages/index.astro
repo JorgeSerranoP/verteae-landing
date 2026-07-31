@@ -1,20 +1,16 @@
 ---
+import Close from '../components/Close.astro';
+import Footer from '../components/Footer.astro';
+import ProductChapter from '../components/ProductChapter.astro';
+import SpineChapter from '../components/SpineChapter.astro';
 import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout>
-  <main class="flex min-h-dvh flex-col items-center justify-center px-5 py-16">
-    <div class="flex max-w-md flex-col items-center gap-6 text-center">
-      <h1 class="font-display text-display tracking-display text-on-surface font-medium">
-        Verteae
-      </h1>
-      <p class="font-body text-body-lg text-muted-fg">Movilidad y postura diarias, con calma.</p>
-      <a
-        href="https://app.verteae.com"
-        class="bg-primary font-body text-label tracking-label text-primary-fg hover:bg-primary-hover inline-flex items-center justify-center rounded-xl px-6 py-4 font-medium transition-colors duration-150"
-      >
-        Abrir la app
-      </a>
-    </div>
+  <main>
+    <SpineChapter />
+    <ProductChapter />
+    <Close />
   </main>
+  <Footer />
 </Layout>
