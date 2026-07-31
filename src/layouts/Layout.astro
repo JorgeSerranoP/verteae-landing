@@ -1,15 +1,13 @@
 ---
 import '../styles/global.css';
+import Seo from '../components/Seo.astro';
 
 interface Props {
   title?: string;
   description?: string;
 }
 
-const {
-  title = 'Verteae',
-  description = 'Movilidad y postura, con calma. La app de bienestar de Verteae.',
-} = Astro.props;
+const { title, description } = Astro.props;
 ---
 
 <!doctype html>
@@ -19,8 +17,7 @@ const {
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
-    <meta name="description" content={description} />
-    <title>{title}</title>
+    <Seo title={title} description={description} />
   </head>
   <body class="bg-neutral text-on-surface font-body antialiased">
     <slot />
