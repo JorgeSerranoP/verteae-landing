@@ -1,0 +1,21 @@
+---
+description: How the agent should explain Astro and write comments for this project
+alwaysApply: true
+---
+
+# Agent communication (Verteae landing)
+
+## Comments in code
+
+- Do not add comments that explain Astro, the architecture, or “what this file is for”.
+- Comments only when strictly necessary: non-obvious constraints, workarounds, or invariants that the code alone cannot convey.
+- Prefer clear names over explanatory comments.
+
+## Teaching / explanations
+
+- Explain Astro concepts, project structure, and “why we did this” only in chat — never as code comments or long docstrings.
+- When comparing frameworks to help the user understand, use **Angular** (not React/Vue). Useful mappings: routes ↔ `src/pages/`, `@Input()` ↔ `Astro.props`, layout/`router-outlet` ↔ `Layout` + `<slot />`, services ↔ plain TS modules in `src/lib` or `src/data`.
+
+## Scope of explanations
+
+- Keep chat explanations clear and paced; the user is learning Astro and prefers step-by-step work with stops.
