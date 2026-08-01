@@ -26,7 +26,9 @@ export const product = {
 } as const;
 
 export const close = {
-  ctaLabel: 'Abrir la app',
+  headline: 'Empieza donde estás.',
+  ctaLabel: 'Empezar en la app',
+  note: 'Sin cuenta obligatoria',
 } as const;
 
 export const footer = {
