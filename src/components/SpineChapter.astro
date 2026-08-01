@@ -3,38 +3,42 @@ import { brand, spineBeats } from '../data/copy';
 import SpineColumn from './SpineColumn.astro';
 ---
 
-<section
-  id="spine"
-  class="relative overflow-hidden px-5 pt-20 pb-24 md:px-8 md:pt-28 md:pb-32"
-  data-spine-chapter
-  aria-labelledby="spine-brand"
->
+<section id="spine" class="relative" data-spine-chapter aria-labelledby="spine-brand">
   <div
     class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,var(--color-surface-soft)_0%,transparent_55%)]"
     aria-hidden="true"
   >
   </div>
 
-  <div class="relative mx-auto flex max-w-3xl flex-col items-center text-center">
-    <h1
-      id="spine-brand"
-      class="font-display text-display tracking-display text-on-surface font-medium"
-    >
-      {brand.name}
-    </h1>
-    <p class="font-body text-body-lg text-muted-fg mt-4 max-w-md">
-      {brand.tagline}
-    </p>
+  <div
+    class="relative flex h-dvh flex-col items-center px-5 py-10 text-center md:px-8 md:py-12"
+    data-spine-surface
+  >
+    <div class="w-full shrink-0" data-spine-intro>
+      <h1
+        id="spine-brand"
+        class="font-display text-display-lg tracking-display text-on-surface font-medium"
+        data-spine-brand
+      >
+        {brand.name}
+      </h1>
+      <p class="font-body text-body-lg text-muted-fg mx-auto mt-4 max-w-md" data-spine-tagline>
+        {brand.tagline}
+      </p>
+    </div>
 
-    <div class="mt-16 md:mt-20">
+    <div
+      class="flex min-h-0 w-full flex-1 items-center justify-center px-16 pb-10 md:px-24"
+      data-spine-column-wrap
+    >
       <SpineColumn />
     </div>
 
-    <div class="mt-24 flex w-full max-w-lg flex-col gap-20 md:mt-32 md:gap-28">
+    <div class="relative w-full max-w-xl shrink-0" data-spine-beats style="min-height: 8rem">
       {
         spineBeats.map((beat) => (
-          <div data-spine-beat={beat.id}>
-            <p class="font-display text-headline-lg tracking-headline text-on-surface font-medium">
+          <div class="absolute inset-x-0 top-0 w-full" data-spine-beat={beat.id}>
+            <p class="font-display text-display tracking-display text-on-surface pt-1 font-medium text-balance">
               {beat.headline}
             </p>
             {beat.support && (
@@ -46,3 +50,74 @@ import SpineColumn from './SpineColumn.astro';
     </div>
   </div>
 </section>
+
+<script>
+  import { $, $$ } from '../lib/dom';
+  import { gsap, prefersReducedMotion } from '../lib/gsap';
+
+  const GAP_START = '0.35rem';
+  const GAP_END = '3rem';
+  const SCALE_END = 0.7;
+
+  function initSpineChapter() {
+    const section = $('[data-spine-chapter]');
+    if (!section) return;
+
+    const surface = $('[data-spine-surface]', section);
+    const tagline = $('[data-spine-tagline]', section);
+    const column = $('[data-spine-column]', section);
+    const vertebrae = $$('[data-vertebra]', section);
+    const beats = $$('[data-spine-beat]', section);
+
+    if (!surface || !tagline || !column || !vertebrae.length || !beats.length) {
+      return;
+    }
+
+    const showAlignedState = () => {
+      gsap.set(vertebrae, { x: 0, rotation: 0 });
+      gsap.set(column, { '--spine-gap': GAP_END, scale: SCALE_END });
+      gsap.set(tagline, { autoAlpha: 0 });
+      gsap.set(beats, { autoAlpha: 0, y: 0 });
+      gsap.set(beats[beats.length - 1], { autoAlpha: 1 });
+    };
+
+    if (prefersReducedMotion()) {
+      showAlignedState();
+      return;
+    }
+
+    vertebrae.forEach((el) => {
+      gsap.set(el, {
+        x: Number(el.dataset.x),
+        rotation: Number(el.dataset.rotate),
+      });
+    });
+
+    gsap.set(column, { '--spine-gap': GAP_START, scale: 1, transformOrigin: '50% 50%' });
+    gsap.set(beats, { autoAlpha: 0, y: 16 });
+
+    const tl = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: {
+        trigger: section,
+        start: 'top top',
+        end: '+=260%',
+        pin: true,
+        scrub: 0.75,
+        anticipatePin: 1,
+      },
+    });
+
+    tl.to(tagline, { autoAlpha: 0, duration: 0.2 }, 0.05);
+    tl.to(vertebrae, { x: 0, rotation: 0, duration: 1 }, 0);
+    tl.to(column, { '--spine-gap': GAP_END, scale: SCALE_END, duration: 1 }, 0);
+
+    tl.to(beats[0], { autoAlpha: 1, y: 0, duration: 0.18 }, 0.12);
+    tl.to(beats[0], { autoAlpha: 0, y: -12, duration: 0.14 }, 0.42);
+    tl.to(beats[1], { autoAlpha: 1, y: 0, duration: 0.18 }, 0.48);
+    tl.to(beats[1], { autoAlpha: 0, y: -12, duration: 0.14 }, 0.78);
+    tl.to(beats[2], { autoAlpha: 1, y: 0, duration: 0.2 }, 0.84);
+  }
+
+  initSpineChapter();
+</script>

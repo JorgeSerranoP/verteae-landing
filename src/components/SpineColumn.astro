@@ -1,27 +1,27 @@
 ---
 const vertebrae = [
-  { x: -6, rotate: -6 },
-  { x: -40, rotate: -22 },
-  { x: -68, rotate: -34 },
-  { x: -76, rotate: -28 },
-  { x: -58, rotate: -14 },
-  { x: -24, rotate: 4 },
-  { x: 14, rotate: 18 },
-  { x: 36, rotate: 28 },
+  { x: -10, rotate: -10 },
+  { x: -48, rotate: -28 },
+  { x: -70, rotate: -36 },
+  { x: -52, rotate: -18 },
+  { x: -16, rotate: 6 },
+  { x: 28, rotate: 22 },
 ] as const;
 ---
 
 <div
-  class="spine-column flex flex-col items-center gap-5 md:gap-6"
+  class="spine-column flex flex-col items-center"
   data-spine-column
   aria-hidden="true"
+  style="gap: var(--spine-gap, 0.35rem)"
 >
   {
     vertebrae.map((v, i) => (
       <span
-        class="bg-primary block h-10 w-24 origin-center rounded-full md:h-12 md:w-28"
+        class="bg-primary block h-9 w-20 origin-center rounded-full will-change-transform md:h-11 md:w-24"
         data-vertebra={i}
-        style={`transform: translateX(${v.x}px) rotate(${v.rotate}deg)`}
+        data-x={v.x}
+        data-rotate={v.rotate}
       />
     ))
   }
