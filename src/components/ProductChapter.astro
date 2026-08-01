@@ -1,11 +1,12 @@
 ---
 import { product } from '../data/copy';
+import { screenshots } from '../data/screenshots';
 import PhoneMockup from './PhoneMockup.astro';
 ---
 
 <section
   id="producto"
-  class="relative px-5 py-24 md:px-8 md:py-32"
+  class="relative overflow-hidden"
   data-product-chapter
   aria-labelledby="product-headline"
 >
@@ -15,16 +16,116 @@ import PhoneMockup from './PhoneMockup.astro';
   >
   </div>
 
-  <div class="relative mx-auto flex max-w-3xl flex-col items-center text-center">
+  <div
+    class="relative flex h-dvh flex-col items-center px-5 pt-8 pb-5 text-center md:px-8 md:pt-10 md:pb-6"
+    data-product-surface
+  >
     <h2
       id="product-headline"
-      class="font-display text-headline-lg tracking-headline text-on-surface max-w-md font-medium"
+      class="font-display text-headline-md tracking-headline text-on-surface md:text-headline-lg max-w-md shrink-0 font-medium text-balance"
+      data-product-headline
     >
       {product.headline}
     </h2>
 
-    <div class="mt-14 md:mt-16">
-      <PhoneMockup />
+    <div
+      class="mt-4 flex min-h-0 w-full max-w-md flex-1 items-center justify-center md:mt-5"
+      data-product-phone
+    >
+      <PhoneMockup>
+        {
+          screenshots.map((shot, index) => (
+            <div class="absolute inset-0" data-phone-slide={shot.id} data-phone-slide-index={index}>
+              <div
+                class="from-surface-soft via-card to-muted absolute inset-0 flex flex-col items-center justify-center gap-3 bg-linear-to-b px-6"
+                data-phone-placeholder
+                aria-hidden="true"
+              >
+                <span class="font-body text-label-caps tracking-caps text-muted-fg font-semibold uppercase">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <span class="font-display text-title text-on-surface font-medium">
+                  {shot.label}
+                </span>
+              </div>
+              <img
+                src={shot.src}
+                alt={shot.alt}
+                width="390"
+                height="844"
+                class="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-300"
+                data-phone-shot
+                loading={index === 0 ? 'eager' : 'lazy'}
+                decoding="async"
+              />
+            </div>
+          ))
+        }
+      </PhoneMockup>
     </div>
   </div>
 </section>
+
+<script>
+  import { $, $$ } from '../lib/dom';
+  import { gsap, prefersReducedMotion } from '../lib/gsap';
+
+  function initProductChapter() {
+    const section = $('[data-product-chapter]');
+    if (!section) return;
+
+    const slides = $$('[data-phone-slide]', section);
+    const shots = $$<HTMLImageElement>('[data-phone-shot]', section);
+
+    if (slides.length < 2) return;
+
+    shots.forEach((img) => {
+      const reveal = () => {
+        img.classList.remove('opacity-0');
+        img.classList.add('opacity-100');
+      };
+
+      if (img.complete && img.naturalWidth > 0) {
+        reveal();
+        return;
+      }
+
+      img.addEventListener('load', reveal, { once: true });
+      img.addEventListener(
+        'error',
+        () => {
+          img.remove();
+        },
+        { once: true },
+      );
+    });
+
+    gsap.set(slides, { autoAlpha: 0 });
+    gsap.set(slides[0], { autoAlpha: 1 });
+
+    if (prefersReducedMotion()) return;
+
+    const tl = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: {
+        trigger: section,
+        start: 'top top',
+        end: `+=${100 + slides.length * 55}%`,
+        pin: true,
+        scrub: 0.75,
+        anticipatePin: 1,
+      },
+    });
+
+    const hold = 0.65;
+    const fade = 0.35;
+
+    for (let i = 1; i < slides.length; i++) {
+      const at = (i - 1) * (hold + fade);
+      tl.to(slides[i - 1], { autoAlpha: 0, duration: fade }, at);
+      tl.fromTo(slides[i], { autoAlpha: 0 }, { autoAlpha: 1, duration: fade }, at);
+    }
+  }
+
+  initProductChapter();
+</script>
