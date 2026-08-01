@@ -1,15 +1,27 @@
 ---
-const vertebrae = [0, 1, 2, 3, 4, 5] as const;
-const curveOffsets = [-28, -18, -6, 6, 16, 22];
+const vertebrae = [
+  { x: -6, rotate: -6 },
+  { x: -40, rotate: -22 },
+  { x: -68, rotate: -34 },
+  { x: -76, rotate: -28 },
+  { x: -58, rotate: -14 },
+  { x: -24, rotate: 4 },
+  { x: 14, rotate: 18 },
+  { x: 36, rotate: 28 },
+] as const;
 ---
 
-<div class="spine-column flex flex-col items-center gap-2" data-spine-column aria-hidden="true">
+<div
+  class="spine-column flex flex-col items-center gap-5 md:gap-6"
+  data-spine-column
+  aria-hidden="true"
+>
   {
-    vertebrae.map((i) => (
+    vertebrae.map((v, i) => (
       <span
-        class="bg-primary block h-10 w-14 rounded-full md:h-12 md:w-16"
+        class="bg-primary block h-10 w-24 origin-center rounded-full md:h-12 md:w-28"
         data-vertebra={i}
-        style={`transform: translateX(${curveOffsets[i]}px)`}
+        style={`transform: translateX(${v.x}px) rotate(${v.rotate}deg)`}
       />
     ))
   }
