@@ -2,6 +2,7 @@
 import { product } from '../data/copy';
 import { screenshots } from '../data/screenshots';
 import PhoneMockup from './PhoneMockup.astro';
+import ScreenshotLightbox from './ScreenshotLightbox.astro';
 ---
 
 <section
@@ -29,42 +30,63 @@ import PhoneMockup from './PhoneMockup.astro';
     </h2>
 
     <div
-      class="mt-4 flex min-h-0 w-full max-w-md flex-1 items-center justify-center md:mt-5"
+      class="mt-4 flex min-h-0 w-full max-w-md flex-1 flex-col items-center md:mt-5"
       data-product-phone
     >
-      <PhoneMockup>
-        {
-          screenshots.map((shot, index) => (
-            <div class="absolute inset-0" data-phone-slide={shot.id} data-phone-slide-index={index}>
+      <button
+        type="button"
+        class="relative flex min-h-0 w-full flex-1 cursor-zoom-in items-center justify-center border-0 bg-transparent p-0 text-left"
+        data-open-screenshot-lightbox
+        aria-label="Ver pantallas de la app en grande"
+      >
+        <PhoneMockup label="Vista previa de la app. Pulsa para ampliar.">
+          {
+            screenshots.map((shot, index) => (
               <div
-                class="from-surface-soft via-card to-muted absolute inset-0 flex flex-col items-center justify-center gap-3 bg-linear-to-b px-6"
-                data-phone-placeholder
-                aria-hidden="true"
+                class="absolute inset-0"
+                data-phone-slide={shot.id}
+                data-phone-slide-index={index}
               >
-                <span class="font-body text-label-caps tracking-caps text-muted-fg font-semibold uppercase">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <span class="font-display text-title text-on-surface font-medium">
-                  {shot.label}
-                </span>
+                <div
+                  class="from-surface-soft via-card to-muted absolute inset-0 flex flex-col items-center justify-center gap-3 bg-linear-to-b px-6"
+                  data-phone-placeholder
+                  aria-hidden="true"
+                >
+                  <span class="font-body text-label-caps tracking-caps text-muted-fg font-semibold uppercase">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <span class="font-display text-title text-on-surface font-medium">
+                    {shot.label}
+                  </span>
+                </div>
+                <img
+                  src={shot.src}
+                  alt=""
+                  width="390"
+                  height="844"
+                  class="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-300"
+                  data-phone-shot
+                  loading={index === 0 ? 'eager' : 'lazy'}
+                  decoding="async"
+                />
               </div>
-              <img
-                src={shot.src}
-                alt={shot.alt}
-                width="390"
-                height="844"
-                class="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-300"
-                data-phone-shot
-                loading={index === 0 ? 'eager' : 'lazy'}
-                decoding="async"
-              />
-            </div>
-          ))
-        }
-      </PhoneMockup>
+            ))
+          }
+        </PhoneMockup>
+      </button>
+
+      <button
+        type="button"
+        class="font-body text-label tracking-label text-muted-fg hover:text-on-surface mt-4 shrink-0 underline-offset-4 transition-colors duration-150 hover:underline"
+        data-open-screenshot-lightbox
+      >
+        Ver pantallas
+      </button>
     </div>
   </div>
 </section>
+
+<ScreenshotLightbox />
 
 <script>
   import { $, $$ } from '../lib/dom';
@@ -76,8 +98,36 @@ import PhoneMockup from './PhoneMockup.astro';
 
     const slides = $$('[data-phone-slide]', section);
     const shots = $$<HTMLImageElement>('[data-phone-shot]', section);
+    const openTriggers = $$<HTMLButtonElement>('[data-open-screenshot-lightbox]', section);
 
-    if (slides.length < 2) return;
+    if (!slides.length) return;
+
+    const getActiveIndex = () => {
+      let best = 0;
+      let bestOpacity = -1;
+
+      slides.forEach((slide, i) => {
+        const opacity = Number.parseFloat(getComputedStyle(slide).opacity);
+        if (opacity > bestOpacity) {
+          bestOpacity = opacity;
+          best = i;
+        }
+      });
+
+      return best;
+    };
+
+    const openLightbox = () => {
+      document.dispatchEvent(
+        new CustomEvent('screenshot-lightbox:open', {
+          detail: { index: getActiveIndex() },
+        }),
+      );
+    };
+
+    openTriggers.forEach((trigger) => {
+      trigger.addEventListener('click', openLightbox);
+    });
 
     shots.forEach((img) => {
       const reveal = () => {
@@ -103,7 +153,7 @@ import PhoneMockup from './PhoneMockup.astro';
     gsap.set(slides, { autoAlpha: 0 });
     gsap.set(slides[0], { autoAlpha: 1 });
 
-    if (prefersReducedMotion()) return;
+    if (prefersReducedMotion() || slides.length < 2) return;
 
     const tl = gsap.timeline({
       defaults: { ease: 'none' },

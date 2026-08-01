@@ -1,0 +1,225 @@
+---
+import { screenshots } from '../data/screenshots';
+---
+
+<dialog
+  class="screenshot-lightbox m-0 h-full max-h-none w-full max-w-none bg-transparent p-0 backdrop:bg-[rgb(56_62_54_/_0.55)] backdrop:backdrop-blur-sm"
+  data-screenshot-lightbox
+  aria-labelledby="screenshot-lightbox-title"
+>
+  <div
+    class="flex h-dvh w-full flex-col items-center justify-center px-4 py-6 md:px-8"
+    data-screenshot-lightbox-panel
+  >
+    <h2 id="screenshot-lightbox-title" class="sr-only">Pantallas de Verteae</h2>
+
+    <button
+      type="button"
+      class="text-primary-fg hover:bg-primary-hover bg-primary absolute top-4 right-4 z-20 inline-flex h-12 w-12 items-center justify-center rounded-xl transition-colors duration-150 md:top-6 md:right-6"
+      data-screenshot-lightbox-close
+      aria-label="Cerrar"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="1.5"
+        stroke="currentColor"
+        class="h-6 w-6"
+        aria-hidden="true"
+      >
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"></path>
+      </svg>
+    </button>
+
+    <div class="relative flex w-full max-w-lg flex-1 items-center justify-center">
+      <button
+        type="button"
+        class="text-on-surface hover:bg-muted/80 bg-card/90 shadow-soft absolute top-1/2 left-0 z-10 inline-flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-xl transition-colors duration-150 md:-left-4"
+        data-screenshot-lightbox-prev
+        aria-label="Pantalla anterior"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.5"
+          stroke="currentColor"
+          class="h-6 w-6"
+          aria-hidden="true"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5"
+          ></path>
+        </svg>
+      </button>
+
+      <div
+        class="border-border bg-card shadow-soft relative aspect-9/19.5 h-[min(72dvh,36rem)] w-auto max-w-full overflow-hidden rounded-2xl border-2"
+        data-screenshot-lightbox-stage
+      >
+        {
+          screenshots.map((shot, index) => (
+            <div
+              class="absolute inset-0"
+              data-screenshot-lightbox-slide={index}
+              hidden={index !== 0}
+            >
+              <div
+                class="from-surface-soft via-card to-muted absolute inset-0 flex flex-col items-center justify-center gap-3 bg-linear-to-b px-6"
+                aria-hidden="true"
+              >
+                <span class="font-body text-label-caps tracking-caps text-muted-fg font-semibold uppercase">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <span class="font-display text-title text-on-surface font-medium">
+                  {shot.label}
+                </span>
+              </div>
+              <img
+                src={shot.src}
+                alt={shot.alt}
+                width="390"
+                height="844"
+                class="absolute inset-0 h-full w-full object-cover opacity-0"
+                data-screenshot-lightbox-shot
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          ))
+        }
+      </div>
+
+      <button
+        type="button"
+        class="text-on-surface hover:bg-muted/80 bg-card/90 shadow-soft absolute top-1/2 right-0 z-10 inline-flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-xl transition-colors duration-150 md:-right-4"
+        data-screenshot-lightbox-next
+        aria-label="Pantalla siguiente"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.5"
+          stroke="currentColor"
+          class="h-6 w-6"
+          aria-hidden="true"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"></path>
+        </svg>
+      </button>
+    </div>
+
+    <p
+      class="font-body text-body-sm text-primary-fg mt-5"
+      data-screenshot-lightbox-counter
+      aria-live="polite"
+    >
+      1 / {screenshots.length}
+    </p>
+  </div>
+</dialog>
+
+<script>
+  import { $, $$ } from '../lib/dom';
+
+  function initScreenshotLightbox() {
+    const dialog = $<HTMLDialogElement>('[data-screenshot-lightbox]');
+    if (!dialog) return;
+
+    const slides = $$('[data-screenshot-lightbox-slide]', dialog);
+    const shots = $$<HTMLImageElement>('[data-screenshot-lightbox-shot]', dialog);
+    const counter = $('[data-screenshot-lightbox-counter]', dialog);
+    const closeBtn = $('[data-screenshot-lightbox-close]', dialog);
+    const prevBtn = $('[data-screenshot-lightbox-prev]', dialog);
+    const nextBtn = $('[data-screenshot-lightbox-next]', dialog);
+    const panel = $('[data-screenshot-lightbox-panel]', dialog);
+
+    if (!slides.length || !counter || !closeBtn || !prevBtn || !nextBtn || !panel) return;
+
+    let index = 0;
+
+    const blockBackgroundScroll = (event: Event) => {
+      event.preventDefault();
+    };
+
+    shots.forEach((img) => {
+      const reveal = () => {
+        img.classList.remove('opacity-0');
+        img.classList.add('opacity-100');
+      };
+
+      if (img.complete && img.naturalWidth > 0) {
+        reveal();
+        return;
+      }
+
+      img.addEventListener('load', reveal, { once: true });
+      img.addEventListener(
+        'error',
+        () => {
+          img.remove();
+        },
+        { once: true },
+      );
+    });
+
+    const render = () => {
+      slides.forEach((slide, i) => {
+        slide.hidden = i !== index;
+      });
+      counter.textContent = `${index + 1} / ${slides.length}`;
+    };
+
+    const show = (next: number) => {
+      index = ((next % slides.length) + slides.length) % slides.length;
+      render();
+    };
+
+    const open = (start = 0) => {
+      show(start);
+      if (!dialog.open) {
+        dialog.showModal();
+        document.addEventListener('wheel', blockBackgroundScroll, { passive: false });
+        document.addEventListener('touchmove', blockBackgroundScroll, { passive: false });
+      }
+      closeBtn.focus();
+    };
+
+    const close = () => {
+      if (dialog.open) dialog.close();
+    };
+
+    document.addEventListener('screenshot-lightbox:open', ((
+      event: CustomEvent<{ index?: number }>,
+    ) => {
+      open(event.detail?.index ?? 0);
+    }) as EventListener);
+
+    closeBtn.addEventListener('click', close);
+    prevBtn.addEventListener('click', () => show(index - 1));
+    nextBtn.addEventListener('click', () => show(index + 1));
+
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog || event.target === panel) close();
+    });
+
+    dialog.addEventListener('close', () => {
+      document.removeEventListener('wheel', blockBackgroundScroll);
+      document.removeEventListener('touchmove', blockBackgroundScroll);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (!dialog.open) return;
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        show(index - 1);
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        show(index + 1);
+      }
+    });
+  }
+
+  initScreenshotLightbox();
+</script>
