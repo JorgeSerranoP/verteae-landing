@@ -11,7 +11,7 @@ const links = [
 ] as const;
 ---
 
-<footer class="border-border/60 border-t px-5 py-10 md:px-8">
+<footer class="border-border/60 border-t px-5 py-12 md:px-8 md:py-14">
   <div
     class="mx-auto flex max-w-3xl flex-col items-center gap-6 text-center sm:flex-row sm:justify-between sm:text-left"
   >
@@ -25,7 +25,7 @@ const links = [
             <li>
               <a
                 href={link.href}
-                class="hover:text-on-surface transition-colors duration-150"
+                class="hover:text-on-surface inline-flex min-h-11 items-center transition-colors duration-150"
                 rel="noopener noreferrer"
               >
                 {link.label}

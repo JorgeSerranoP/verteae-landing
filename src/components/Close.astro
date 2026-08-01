@@ -1,18 +1,122 @@
 ---
 import { APP_URL } from '../consts';
-import { close } from '../data/copy';
+import { brand, close } from '../data/copy';
 ---
 
-<section
-  id="cerrar"
-  class="flex flex-col items-center px-5 py-28 md:px-8 md:py-36"
-  data-close
-  aria-label="Abrir Verteae"
->
-  <a
-    href={APP_URL}
-    class="bg-primary font-body text-label tracking-label text-primary-fg hover:bg-primary-hover inline-flex min-h-12 items-center justify-center rounded-xl px-8 py-4 font-medium transition-colors duration-150"
+<section id="cerrar" class="relative overflow-hidden" data-close aria-labelledby="close-brand">
+  <div
+    class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_60%,var(--color-surface-soft)_0%,transparent_60%)]"
+    aria-hidden="true"
   >
-    {close.ctaLabel}
-  </a>
+  </div>
+
+  <div
+    class="relative flex h-dvh flex-col items-center justify-center px-5 py-16 text-center md:px-8 md:py-20"
+    data-close-surface
+  >
+    <h2
+      id="close-brand"
+      class="font-display text-display-lg tracking-display text-on-surface font-medium"
+      data-close-brand
+    >
+      {brand.name}
+    </h2>
+
+    <p
+      class="font-display text-headline-md tracking-headline text-on-surface md:text-headline-lg mt-6 max-w-md font-medium text-balance"
+      data-close-headline
+    >
+      {close.headline}
+    </p>
+
+    <a
+      href={APP_URL}
+      class="bg-primary font-body text-body-md text-primary-fg hover:bg-primary-hover mt-12 inline-flex min-h-14 min-w-56 items-center justify-center rounded-xl px-10 py-4 font-medium transition-colors duration-150 md:mt-14"
+      data-close-cta
+      rel="noopener noreferrer"
+    >
+      {close.ctaLabel}
+    </a>
+
+    <p class="font-body text-body-sm text-muted-fg mt-4" data-close-note>
+      {close.note}
+    </p>
+  </div>
 </section>
+
+<script>
+  import { $ } from '../lib/dom';
+  import { gsap, prefersReducedMotion } from '../lib/gsap';
+
+  function initClose() {
+    const section = $('[data-close]');
+    if (!section) return;
+
+    const surface = $('[data-close-surface]', section);
+    const brandEl = $('[data-close-brand]', section);
+    const headline = $('[data-close-headline]', section);
+    const cta = $('[data-close-cta]', section);
+    const note = $('[data-close-note]', section);
+
+    if (!surface || !brandEl || !headline || !cta || !note) return;
+
+    if (prefersReducedMotion()) return;
+
+    gsap.set([headline, note], { autoAlpha: 0, y: 18 });
+    gsap.set(cta, { autoAlpha: 0, y: 18, scale: 0.96, transformOrigin: '50% 50%' });
+
+    let breath: gsap.core.Tween | null = null;
+
+    const startBreath = () => {
+      if (breath) return;
+      breath = gsap.to(cta, {
+        scale: 1.025,
+        duration: 2.6,
+        ease: 'sine.inOut',
+        yoyo: true,
+        repeat: -1,
+      });
+    };
+
+    const stopBreath = () => {
+      breath?.kill();
+      breath = null;
+      gsap.set(cta, { scale: 1 });
+    };
+
+    const tl = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: {
+        trigger: section,
+        start: 'top top',
+        end: '+=70%',
+        pin: true,
+        scrub: 0.7,
+        anticipatePin: 1,
+        onUpdate: (self) => {
+          if (self.progress >= 0.88) startBreath();
+          else if (breath) stopBreath();
+        },
+        onLeave: () => startBreath(),
+        onEnterBack: () => {
+          if (breath) stopBreath();
+        },
+      },
+    });
+
+    tl.to(headline, { autoAlpha: 1, y: 0, duration: 0.3 }, 0);
+    tl.to(cta, { autoAlpha: 1, y: 0, scale: 1, duration: 0.32 }, 0.12);
+    tl.to(note, { autoAlpha: 1, y: 0, duration: 0.24 }, 0.28);
+    tl.to(
+      surface,
+      {
+        paddingTop: '7.5rem',
+        paddingBottom: '7.5rem',
+        duration: 0.5,
+      },
+      0.08,
+    );
+  }
+
+  initClose();
+</script>

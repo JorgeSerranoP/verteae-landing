@@ -150,31 +150,50 @@ import ScreenshotLightbox from './ScreenshotLightbox.astro';
       );
     });
 
+    const phone = $('[data-product-phone]', section);
+    const headline = $('[data-product-headline]', section);
+
     gsap.set(slides, { autoAlpha: 0 });
     gsap.set(slides[0], { autoAlpha: 1 });
 
-    if (prefersReducedMotion() || slides.length < 2) return;
+    if (prefersReducedMotion()) return;
+    if (!phone || !headline) return;
+
+    const hold = 0.65;
+    const fade = 0.35;
+    const crossfadeCount = Math.max(slides.length - 1, 0);
+    const exitAt = crossfadeCount * (hold + fade) + hold;
 
     const tl = gsap.timeline({
       defaults: { ease: 'none' },
       scrollTrigger: {
         trigger: section,
         start: 'top top',
-        end: `+=${100 + slides.length * 55}%`,
+        end: `+=${70 + slides.length * 50}%`,
         pin: true,
         scrub: 0.75,
         anticipatePin: 1,
       },
     });
 
-    const hold = 0.65;
-    const fade = 0.35;
-
     for (let i = 1; i < slides.length; i++) {
       const at = (i - 1) * (hold + fade);
       tl.to(slides[i - 1], { autoAlpha: 0, duration: fade }, at);
       tl.fromTo(slides[i], { autoAlpha: 0 }, { autoAlpha: 1, duration: fade }, at);
     }
+
+    tl.to(headline, { autoAlpha: 0, y: -10, duration: 0.28 }, exitAt);
+    tl.to(
+      phone,
+      {
+        autoAlpha: 0,
+        scale: 0.92,
+        y: 20,
+        duration: 0.32,
+        transformOrigin: '50% 60%',
+      },
+      exitAt,
+    );
   }
 
   initProductChapter();
