@@ -1,6 +1,7 @@
 ---
 import { APP_URL } from '../consts';
-import { brand, close } from '../data/copy';
+import { close } from '../data/copy';
+import BrandLockup from './BrandLockup.astro';
 ---
 
 <section id="cerrar" class="relative overflow-hidden" data-close aria-labelledby="close-brand">
@@ -14,16 +15,12 @@ import { brand, close } from '../data/copy';
     class="relative flex h-dvh flex-col items-center justify-center px-5 py-16 text-center md:px-8 md:py-20"
     data-close-surface
   >
-    <h2
-      id="close-brand"
-      class="font-display text-display-lg tracking-display text-on-surface font-medium"
-      data-close-brand
-    >
-      {brand.name}
-    </h2>
+    <div data-close-brand>
+      <BrandLockup as="h2" size="close" id="close-brand" />
+    </div>
 
     <p
-      class="font-display text-headline-md tracking-headline text-on-surface md:text-headline-lg mt-6 max-w-md font-medium text-balance"
+      class="font-display text-headline-md tracking-headline text-on-surface md:text-headline-lg mt-6 max-w-md font-medium text-balance md:mt-7"
       data-close-headline
     >
       {close.headline}

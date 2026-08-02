@@ -92,7 +92,9 @@
   --font-body: 'Figtree', sans-serif;
 
   /* ── Text sizes (name → px) ──────────────────────────── */
-  --text-display-lg: 3.5rem; /* 56px — hero brand */
+  --text-display-xl: 4.25rem; /* 68px — hero brand */
+  --text-display-xl--line-height: 1.02;
+  --text-display-lg: 3.5rem; /* 56px */
   --text-display-lg--line-height: 1.05;
   --text-display: 2.5rem; /* 40px */
   --text-display--line-height: 1.1;

@@ -1,5 +1,6 @@
 ---
 import { brand, spineBeats } from '../data/copy';
+import BrandLockup from './BrandLockup.astro';
 import SpineColumn from './SpineColumn.astro';
 ---
 
@@ -15,14 +16,13 @@ import SpineColumn from './SpineColumn.astro';
     data-spine-surface
   >
     <div class="w-full shrink-0" data-spine-intro>
-      <h1
-        id="spine-brand"
-        class="font-display text-display-lg tracking-display text-on-surface font-medium"
-        data-spine-brand
+      <div data-spine-brand>
+        <BrandLockup as="h1" size="hero" id="spine-brand" />
+      </div>
+      <p
+        class="font-body text-body-lg text-muted-fg mx-auto mt-4 max-w-md md:mt-5"
+        data-spine-tagline
       >
-        {brand.name}
-      </h1>
-      <p class="font-body text-body-lg text-muted-fg mx-auto mt-4 max-w-md" data-spine-tagline>
         {brand.tagline}
       </p>
     </div>
@@ -68,12 +68,13 @@ import SpineColumn from './SpineColumn.astro';
     if (!section) return;
 
     const surface = $('[data-spine-surface]', section);
+    const brandEl = $('[data-spine-brand]', section);
     const tagline = $('[data-spine-tagline]', section);
     const column = $('[data-spine-column]', section);
     const vertebrae = $$('[data-vertebra]', section);
     const beats = $$('[data-spine-beat]', section);
 
-    if (!surface || !tagline || !column || !vertebrae.length || !beats.length) {
+    if (!surface || !brandEl || !tagline || !column || !vertebrae.length || !beats.length) {
       return;
     }
 
@@ -89,6 +90,12 @@ import SpineColumn from './SpineColumn.astro';
       showAlignedState();
       return;
     }
+
+    gsap.fromTo(
+      brandEl,
+      { autoAlpha: 0, y: 12 },
+      { autoAlpha: 1, y: 0, duration: 0.9, ease: 'power2.out', delay: 0.08 },
+    );
 
     vertebrae.forEach((el) => {
       gsap.set(el, {

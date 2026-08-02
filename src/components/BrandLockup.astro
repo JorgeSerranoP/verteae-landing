@@ -1,0 +1,32 @@
+---
+import { brand } from '../data/copy';
+import BrandMark from './BrandMark.astro';
+
+interface Props {
+  as?: 'h1' | 'h2';
+  size?: 'hero' | 'close';
+  id?: string;
+}
+
+const { as: Tag = 'h1', size = 'hero', id } = Astro.props;
+const markSize = size === 'hero' ? 'xl' : 'lg';
+---
+
+<div
+  class:list={[
+    'flex flex-row items-center justify-center',
+    size === 'hero' ? 'gap-5 md:gap-7' : 'gap-4 md:gap-5',
+  ]}
+  data-brand-lockup={size}
+>
+  <Tag
+    id={id}
+    class:list={[
+      'font-display tracking-display text-on-surface font-medium',
+      size === 'hero' ? 'text-display-xl' : 'text-display-lg',
+    ]}
+  >
+    {brand.name}
+  </Tag>
+  <BrandMark size={markSize} />
+</div>

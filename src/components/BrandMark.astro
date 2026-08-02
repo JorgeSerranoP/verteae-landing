@@ -1,0 +1,27 @@
+---
+interface Props {
+  class?: string;
+  size?: 'md' | 'lg' | 'xl';
+}
+
+const { class: className = '', size = 'lg' } = Astro.props;
+
+const sizes = {
+  md: 'h-14 w-14',
+  lg: 'h-[4.75rem] w-[4.75rem] md:h-[5.5rem] md:w-[5.5rem]',
+  xl: 'h-24 w-24 md:h-28 md:w-28',
+} as const;
+---
+
+<span
+  class:list={['brand-mark bg-primary inline-block shrink-0', sizes[size], className]}
+  aria-hidden="true"
+>
+</span>
+
+<style>
+  .brand-mark {
+    mask: url('/images/brand-mark.svg') center / contain no-repeat;
+    -webkit-mask: url('/images/brand-mark.svg') center / contain no-repeat;
+  }
+</style>
