@@ -18,70 +18,100 @@ import ScreenshotLightbox from './ScreenshotLightbox.astro';
   </div>
 
   <div
-    class="relative flex h-dvh flex-col items-center px-5 pt-8 pb-5 text-center md:px-8 md:pt-10 md:pb-6"
+    class="relative flex h-dvh items-center px-5 py-8 md:px-10 md:py-10 lg:px-16"
     data-product-surface
   >
-    <h2
-      id="product-headline"
-      class="font-display text-headline-md tracking-headline text-on-surface md:text-headline-lg max-w-md shrink-0 font-medium text-balance"
-      data-product-headline
-    >
-      {product.headline}
-    </h2>
-
     <div
-      class="mt-4 flex min-h-0 w-full max-w-md flex-1 flex-col items-center md:mt-5"
-      data-product-phone
+      class="mx-auto flex h-full w-full max-w-4xl flex-col items-center justify-center gap-7 md:flex-row md:gap-10 lg:gap-14"
     >
-      <button
-        type="button"
-        class="relative flex min-h-0 w-full flex-1 cursor-zoom-in items-center justify-center border-0 bg-transparent p-0 text-left"
-        data-open-screenshot-lightbox
-        aria-label="Ver pantallas de la app en grande"
+      <div
+        class="flex w-full shrink-0 flex-col items-center text-center md:w-72 md:items-start md:text-left lg:w-80"
+        data-product-copy
       >
-        <PhoneMockup label="Vista previa de la app. Pulsa para ampliar.">
+        <h2
+          id="product-headline"
+          class="font-display text-headline-md tracking-headline text-on-surface md:text-headline-lg max-w-md font-medium text-balance"
+          data-product-headline
+        >
+          {product.headline}
+        </h2>
+
+        <div
+          class="relative mt-4 w-full max-w-sm md:mt-5"
+          style="min-height: 4.75rem"
+          data-product-captions
+        >
           {
             screenshots.map((shot, index) => (
               <div
-                class="absolute inset-0"
-                data-phone-slide={shot.id}
-                data-phone-slide-index={index}
+                class:list={[
+                  'absolute inset-x-0 top-0 w-full',
+                  index === 0 ? 'opacity-100' : 'opacity-0',
+                ]}
+                data-product-caption={shot.id}
+                data-product-caption-index={index}
               >
-                <div
-                  class="from-surface-soft via-card to-muted absolute inset-0 flex flex-col items-center justify-center gap-3 bg-linear-to-b px-6"
-                  data-phone-placeholder
-                  aria-hidden="true"
-                >
-                  <span class="font-body text-label-caps tracking-caps text-muted-fg font-semibold uppercase">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                  <span class="font-display text-title text-on-surface font-medium">
-                    {shot.label}
-                  </span>
-                </div>
-                <img
-                  src={shot.src}
-                  alt=""
-                  width="390"
-                  height="844"
-                  class="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-300"
-                  data-phone-shot
-                  loading={index === 0 ? 'eager' : 'lazy'}
-                  decoding="async"
-                />
+                <p class="font-body text-label-caps tracking-caps text-primary font-semibold uppercase">
+                  {String(index + 1).padStart(2, '0')} · {shot.label}
+                </p>
+                <p class="font-body text-body-lg text-muted-fg mt-2 text-pretty">{shot.caption}</p>
               </div>
             ))
           }
-        </PhoneMockup>
-      </button>
+        </div>
 
-      <button
-        type="button"
-        class="font-body text-label tracking-label text-muted-fg hover:text-on-surface mt-4 shrink-0 underline-offset-4 transition-colors duration-150 hover:underline"
-        data-open-screenshot-lightbox
-      >
-        Ver pantallas
-      </button>
+        <button
+          type="button"
+          class="font-body text-label tracking-label text-muted-fg hover:text-on-surface mt-5 cursor-pointer underline-offset-4 transition-colors duration-150 hover:underline md:mt-6"
+          data-open-screenshot-lightbox
+        >
+          Ver pantallas
+        </button>
+      </div>
+
+      <div class="flex w-full flex-col items-center justify-center md:w-auto" data-product-phone>
+        <button
+          type="button"
+          class="relative flex h-[min(58dvh,28rem)] w-auto cursor-zoom-in items-center justify-center border-0 bg-transparent p-0 text-left md:h-[min(72dvh,36rem)]"
+          data-open-screenshot-lightbox
+          aria-label="Ver pantallas de la app en grande"
+        >
+          <PhoneMockup label="Vista previa de la app. Pulsa para ampliar.">
+            {
+              screenshots.map((shot, index) => (
+                <div
+                  class:list={['absolute inset-0', index === 0 ? 'opacity-100' : 'opacity-0']}
+                  data-phone-slide={shot.id}
+                  data-phone-slide-index={index}
+                >
+                  <div
+                    class="from-surface-soft via-card to-muted absolute inset-0 flex flex-col items-center justify-center gap-3 bg-linear-to-b px-6"
+                    data-phone-placeholder
+                    aria-hidden="true"
+                  >
+                    <span class="font-body text-label-caps tracking-caps text-muted-fg font-semibold uppercase">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <span class="font-display text-title text-on-surface font-medium">
+                      {shot.label}
+                    </span>
+                  </div>
+                  <img
+                    src={shot.src}
+                    alt=""
+                    width="390"
+                    height="844"
+                    class="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-300"
+                    data-phone-shot
+                    loading={index === 0 ? 'eager' : 'lazy'}
+                    decoding="async"
+                  />
+                </div>
+              ))
+            }
+          </PhoneMockup>
+        </button>
+      </div>
     </div>
   </div>
 </section>
@@ -97,6 +127,7 @@ import ScreenshotLightbox from './ScreenshotLightbox.astro';
     if (!section) return;
 
     const slides = $$('[data-phone-slide]', section);
+    const captions = $$('[data-product-caption]', section);
     const shots = $$<HTMLImageElement>('[data-phone-shot]', section);
     const openTriggers = $$<HTMLButtonElement>('[data-open-screenshot-lightbox]', section);
 
@@ -151,13 +182,19 @@ import ScreenshotLightbox from './ScreenshotLightbox.astro';
     });
 
     const phone = $('[data-product-phone]', section);
+    const copy = $('[data-product-copy]', section);
     const headline = $('[data-product-headline]', section);
 
     gsap.set(slides, { autoAlpha: 0 });
     gsap.set(slides[0], { autoAlpha: 1 });
 
+    if (captions.length) {
+      gsap.set(captions, { autoAlpha: 0, y: 10 });
+      gsap.set(captions[0], { autoAlpha: 1, y: 0 });
+    }
+
     if (prefersReducedMotion()) return;
-    if (!phone || !headline) return;
+    if (!phone || !copy || !headline) return;
 
     const hold = 0.65;
     const fade = 0.35;
@@ -180,9 +217,14 @@ import ScreenshotLightbox from './ScreenshotLightbox.astro';
       const at = hold + (i - 1) * (hold + fade);
       tl.to(slides[i - 1], { autoAlpha: 0, duration: fade }, at);
       tl.fromTo(slides[i], { autoAlpha: 0 }, { autoAlpha: 1, duration: fade }, at);
+
+      if (captions[i - 1] && captions[i]) {
+        tl.to(captions[i - 1], { autoAlpha: 0, y: -8, duration: fade }, at);
+        tl.fromTo(captions[i], { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: fade }, at);
+      }
     }
 
-    tl.to(headline, { autoAlpha: 0, y: -10, duration: 0.28 }, exitAt);
+    tl.to(copy, { autoAlpha: 0, y: -12, duration: 0.28 }, exitAt);
     tl.to(
       phone,
       {

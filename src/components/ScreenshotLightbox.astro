@@ -8,14 +8,14 @@ import { screenshots } from '../data/screenshots';
   aria-labelledby="screenshot-lightbox-title"
 >
   <div
-    class="flex h-dvh w-full flex-col items-center justify-center px-4 py-6 md:px-8"
+    class="relative flex h-dvh w-full items-center justify-center px-3 py-3 md:px-6"
     data-screenshot-lightbox-panel
   >
     <h2 id="screenshot-lightbox-title" class="sr-only">Pantallas de Verteae</h2>
 
     <button
       type="button"
-      class="text-primary-fg hover:bg-primary-hover bg-primary absolute top-4 right-4 z-20 inline-flex h-12 w-12 items-center justify-center rounded-xl transition-colors duration-150 md:top-6 md:right-6"
+      class="text-primary-fg hover:bg-primary-hover bg-primary absolute top-4 right-4 z-20 inline-flex h-12 w-12 cursor-pointer items-center justify-center rounded-xl transition-colors duration-150 md:top-6 md:right-6"
       data-screenshot-lightbox-close
       aria-label="Cerrar"
     >
@@ -32,86 +32,77 @@ import { screenshots } from '../data/screenshots';
       </svg>
     </button>
 
-    <div class="relative flex w-full max-w-lg flex-1 items-center justify-center">
-      <button
-        type="button"
-        class="text-on-surface hover:bg-muted/80 bg-card/90 shadow-soft absolute top-1/2 left-0 z-10 inline-flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-xl transition-colors duration-150 md:-left-4"
-        data-screenshot-lightbox-prev
-        aria-label="Pantalla anterior"
+    <button
+      type="button"
+      class="text-on-surface hover:bg-muted/80 bg-card/90 shadow-soft absolute top-1/2 left-3 z-10 inline-flex h-12 w-12 -translate-y-1/2 cursor-pointer items-center justify-center rounded-xl transition-colors duration-150 md:left-6"
+      data-screenshot-lightbox-prev
+      aria-label="Pantalla anterior"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="1.5"
+        stroke="currentColor"
+        class="h-6 w-6"
+        aria-hidden="true"
       >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke-width="1.5"
-          stroke="currentColor"
-          class="h-6 w-6"
-          aria-hidden="true"
-        >
-          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5"
-          ></path>
-        </svg>
-      </button>
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5"></path>
+      </svg>
+    </button>
 
-      <div
-        class="border-border bg-card shadow-soft relative aspect-9/19.5 h-[min(72dvh,36rem)] w-auto max-w-full overflow-hidden rounded-2xl border-2"
-        data-screenshot-lightbox-stage
-      >
-        {
-          screenshots.map((shot, index) => (
+    <div
+      class="border-border bg-card shadow-soft relative aspect-9/19.5 h-[min(96dvh,58rem)] max-h-[calc(100dvh-1.5rem)] w-auto max-w-[calc(100vw-5.5rem)] overflow-hidden rounded-2xl border-2 md:max-w-[calc(100vw-8rem)]"
+      data-screenshot-lightbox-stage
+    >
+      {
+        screenshots.map((shot, index) => (
+          <div class="absolute inset-0" data-screenshot-lightbox-slide={index} hidden={index !== 0}>
             <div
-              class="absolute inset-0"
-              data-screenshot-lightbox-slide={index}
-              hidden={index !== 0}
+              class="from-surface-soft via-card to-muted absolute inset-0 flex flex-col items-center justify-center gap-3 bg-linear-to-b px-6"
+              aria-hidden="true"
             >
-              <div
-                class="from-surface-soft via-card to-muted absolute inset-0 flex flex-col items-center justify-center gap-3 bg-linear-to-b px-6"
-                aria-hidden="true"
-              >
-                <span class="font-body text-label-caps tracking-caps text-muted-fg font-semibold uppercase">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <span class="font-display text-title text-on-surface font-medium">
-                  {shot.label}
-                </span>
-              </div>
-              <img
-                src={shot.src}
-                alt={shot.alt}
-                width="390"
-                height="844"
-                class="absolute inset-0 h-full w-full object-cover opacity-0"
-                data-screenshot-lightbox-shot
-                loading="lazy"
-                decoding="async"
-              />
+              <span class="font-body text-label-caps tracking-caps text-muted-fg font-semibold uppercase">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <span class="font-display text-title text-on-surface font-medium">{shot.label}</span>
             </div>
-          ))
-        }
-      </div>
-
-      <button
-        type="button"
-        class="text-on-surface hover:bg-muted/80 bg-card/90 shadow-soft absolute top-1/2 right-0 z-10 inline-flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-xl transition-colors duration-150 md:-right-4"
-        data-screenshot-lightbox-next
-        aria-label="Pantalla siguiente"
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke-width="1.5"
-          stroke="currentColor"
-          class="h-6 w-6"
-          aria-hidden="true"
-        >
-          <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"></path>
-        </svg>
-      </button>
+            <img
+              src={shot.src}
+              alt={shot.alt}
+              width="390"
+              height="844"
+              class="absolute inset-0 h-full w-full object-cover opacity-0"
+              data-screenshot-lightbox-shot
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        ))
+      }
     </div>
 
+    <button
+      type="button"
+      class="text-on-surface hover:bg-muted/80 bg-card/90 shadow-soft absolute top-1/2 right-3 z-10 inline-flex h-12 w-12 -translate-y-1/2 cursor-pointer items-center justify-center rounded-xl transition-colors duration-150 md:right-6"
+      data-screenshot-lightbox-next
+      aria-label="Pantalla siguiente"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="1.5"
+        stroke="currentColor"
+        class="h-6 w-6"
+        aria-hidden="true"
+      >
+        <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"></path>
+      </svg>
+    </button>
+
     <p
-      class="font-body text-body-sm text-primary-fg mt-5"
+      class="font-body text-body-sm text-primary-fg bg-on-surface/45 absolute bottom-3 left-1/2 z-10 -translate-x-1/2 rounded-lg px-3 py-1.5 backdrop-blur-sm"
       data-screenshot-lightbox-counter
       aria-live="polite"
     >
