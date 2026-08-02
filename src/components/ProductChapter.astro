@@ -177,7 +177,7 @@ import ScreenshotLightbox from './ScreenshotLightbox.astro';
     });
 
     for (let i = 1; i < slides.length; i++) {
-      const at = (i - 1) * (hold + fade);
+      const at = hold + (i - 1) * (hold + fade);
       tl.to(slides[i - 1], { autoAlpha: 0, duration: fade }, at);
       tl.fromTo(slides[i], { autoAlpha: 0 }, { autoAlpha: 1, duration: fade }, at);
     }
