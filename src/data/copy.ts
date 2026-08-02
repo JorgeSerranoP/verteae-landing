@@ -88,7 +88,9 @@ export const dayRhythm = {
 } as const;
 
 export const product = {
-  headline: 'Cuida el cuerpo donde ya estás.',
+  headline: 'Así te acompaña en la app.',
+  ctaLabel: 'Empezar en la app',
+  expandHint: 'Pulsa para ampliar',
 } as const;
 
 export const close = {

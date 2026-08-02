@@ -1,4 +1,5 @@
 ---
+import { APP_URL } from '../consts';
 import { product } from '../data/copy';
 import { screenshots } from '../data/screenshots';
 import PhoneMockup from './PhoneMockup.astro';
@@ -38,7 +39,7 @@ import ScreenshotLightbox from './ScreenshotLightbox.astro';
 
         <div
           class="relative mt-4 w-full max-w-sm md:mt-5"
-          style="min-height: 4.75rem"
+          style="min-height: 8.5rem"
           data-product-captions
         >
           {
@@ -60,23 +61,24 @@ import ScreenshotLightbox from './ScreenshotLightbox.astro';
           }
         </div>
 
-        <button
-          type="button"
-          class="font-body text-label tracking-label text-muted-fg hover:text-on-surface mt-5 cursor-pointer underline-offset-4 transition-colors duration-150 hover:underline md:mt-6"
-          data-open-screenshot-lightbox
+        <a
+          href={APP_URL}
+          class="bg-primary font-body text-body-md text-primary-fg hover:bg-primary-hover mt-6 inline-flex min-h-12 min-w-48 items-center justify-center rounded-xl px-8 py-3 font-medium transition-colors duration-150 md:mt-7"
+          data-product-cta
+          rel="noopener noreferrer"
         >
-          Ver pantallas
-        </button>
+          {product.ctaLabel}
+        </a>
       </div>
 
       <div class="flex w-full flex-col items-center justify-center md:w-auto" data-product-phone>
         <button
           type="button"
-          class="relative flex h-[min(58dvh,28rem)] w-auto cursor-zoom-in items-center justify-center border-0 bg-transparent p-0 text-left md:h-[min(72dvh,36rem)]"
+          class="relative flex h-[min(64dvh,30rem)] w-auto cursor-zoom-in items-center justify-center border-0 bg-transparent p-0 text-left md:h-[min(78dvh,40rem)]"
           data-open-screenshot-lightbox
-          aria-label="Ver pantallas de la app en grande"
+          aria-label={product.expandHint}
         >
-          <PhoneMockup label="Vista previa de la app. Pulsa para ampliar.">
+          <PhoneMockup label={`Vista previa de la app. ${product.expandHint}.`}>
             {
               screenshots.map((shot, index) => (
                 <div
@@ -110,6 +112,13 @@ import ScreenshotLightbox from './ScreenshotLightbox.astro';
               ))
             }
           </PhoneMockup>
+        </button>
+        <button
+          type="button"
+          class="font-body text-label tracking-label text-muted-fg hover:text-on-surface mt-3 inline-flex min-h-11 cursor-pointer items-center underline-offset-4 transition-colors duration-150 hover:underline"
+          data-open-screenshot-lightbox
+        >
+          {product.expandHint}
         </button>
       </div>
     </div>
