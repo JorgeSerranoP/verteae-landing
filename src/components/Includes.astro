@@ -1,0 +1,93 @@
+---
+import { includes } from '../data/copy';
+---
+
+<section
+  id="incluye"
+  class="relative overflow-hidden"
+  data-includes
+  aria-labelledby="includes-headline"
+>
+  <div
+    class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_80%,var(--color-surface)_0%,transparent_55%)]"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div
+    class="relative mx-auto w-full max-w-3xl px-5 py-20 md:max-w-4xl md:px-10 md:py-28 lg:px-16"
+    data-includes-surface
+  >
+    <header class="max-w-2xl" data-includes-intro>
+      <h2
+        id="includes-headline"
+        class="font-display text-display tracking-display text-on-surface font-medium text-balance"
+      >
+        {includes.headline}
+      </h2>
+      <p class="font-body text-body-lg text-muted-fg mt-5 max-w-xl text-pretty">
+        {includes.support}
+      </p>
+    </header>
+
+    <ul
+      class="mt-10 flex list-none flex-wrap gap-2.5 p-0 md:mt-12 md:gap-3"
+      data-includes-tags
+      aria-label="Qué incluye Verteae"
+    >
+      {
+        includes.tags.map((tag) => (
+          <li>
+            <span class="bg-surface-soft text-on-surface border-border/80 font-body text-body-md inline-flex items-center rounded-full border px-4 py-2">
+              {tag}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p
+      class="font-body text-body-lg text-muted-fg mt-8 max-w-2xl text-pretty md:mt-10"
+      data-includes-weave
+    >
+      {includes.weave}
+    </p>
+  </div>
+</section>
+
+<script>
+  import { $, $$ } from '../lib/dom';
+  import { gsap, prefersReducedMotion } from '../lib/gsap';
+
+  function initIncludes() {
+    const section = $('[data-includes]');
+    if (!section) return;
+
+    const intro = $('[data-includes-intro]', section);
+    const tags = $('[data-includes-tags]', section);
+    const chips = tags ? $$('li', tags) : [];
+    const weave = $('[data-includes-weave]', section);
+
+    if (!intro || !tags || !chips.length || !weave) return;
+    if (prefersReducedMotion()) return;
+
+    gsap.set(intro, { autoAlpha: 0, y: 18 });
+    gsap.set(chips, { autoAlpha: 0, y: 12 });
+    gsap.set(weave, { autoAlpha: 0, y: 16 });
+
+    const tl = gsap.timeline({
+      defaults: { ease: 'power2.out' },
+      scrollTrigger: {
+        trigger: section,
+        start: 'top 75%',
+        once: true,
+      },
+    });
+
+    tl.to(intro, { autoAlpha: 1, y: 0, duration: 0.7 });
+    tl.to(chips, { autoAlpha: 1, y: 0, duration: 0.45, stagger: 0.05 }, '-=0.3');
+    tl.to(weave, { autoAlpha: 1, y: 0, duration: 0.55 }, '-=0.15');
+  }
+
+  initIncludes();
+</script>

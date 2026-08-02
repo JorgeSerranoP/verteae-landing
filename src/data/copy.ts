@@ -93,6 +93,50 @@ export const product = {
   expandHint: 'Pulsa para ampliar',
 } as const;
 
+export const howItWorks = {
+  headline: 'Cómo es una pausa.',
+  support:
+    'No es un programa que montar. Es un gesto breve: abres la app, sigues unos minutos y vuelves al día.',
+  stepsHeadline: 'El gesto',
+  steps: [
+    {
+      id: 'open',
+      title: 'Abres donde ya estás.',
+      support:
+        'En el móvil, en un hueco real del día. Sin prepararte un escenario: la pausa empieza donde te encuentras.',
+    },
+    {
+      id: 'move',
+      title: 'Unos minutos, paso a paso.',
+      support:
+        'Una rutina corta te guía el gesto. Minutos, no una sesión larga: lo justo para devolver espacio a la espalda y aflojar lo acumulado.',
+    },
+    {
+      id: 'return',
+      title: 'Sigues con lo tuyo.',
+      support:
+        'Cierras con calma y el día continúa. El cuidado no te pide otro proyecto: solo un momento y volver.',
+    },
+  ],
+} as const;
+
+export const includes = {
+  headline: 'Hecha para el día real.',
+  support:
+    'Alrededor de esa pausa, Verteae te acompaña sin fricción: avisos, opciones y acceso cuando los necesitas.',
+  tags: [
+    'Recordatorios a tu medida',
+    'Rutinas por grupo',
+    'Minutos, no horas',
+    'Sin cuenta obligatoria',
+    'Instalable en el móvil',
+    'También sin conexión',
+    'Un vistazo a tu semana',
+  ],
+  weave:
+    'Te avisa los días y a la hora que elijas; eliges rutina por grupo según el cuerpo hoy; las sesiones caben en minutos. Empiezas sin cuenta —opcional solo si quieres no perder avance en otro dispositivo—, puedes instalarla en el móvil, usarla sin conexión y mirar la semana con calma, sin marcador ni culpa.',
+} as const;
+
 export const close = {
   headline: 'Empieza donde estás.',
   ctaLabel: 'Empezar en la app',
