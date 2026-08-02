@@ -19,10 +19,10 @@ export const screenshots: Screenshot[] = [
     label: 'Rutina',
   },
   {
-    id: 'exercise',
-    src: '/images/screenshots/exercise.webp',
-    alt: 'Ejercicio guiado dentro de una rutina',
-    label: 'Ejercicio',
+    id: 'routines',
+    src: '/images/screenshots/routines.webp',
+    alt: 'Listado de rutinas en Verteae',
+    label: 'Rutinas',
   },
   {
     id: 'done',
