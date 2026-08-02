@@ -7,17 +7,17 @@ export const spineBeats = [
   {
     id: 'compress',
     headline: 'El día te comprime.',
-    support: null,
+    support: 'Horas encorvadas sin darte cuenta.',
   },
   {
     id: 'enough',
     headline: 'Unos minutos bastan.',
-    support: 'Pequeñas pausas que cambian tu día.',
+    support: 'Pequeñas pausas que devuelven espacio al cuerpo.',
   },
   {
     id: 'promise',
     headline: 'Postura en el día. Rutinas cortas. Sin prisa.',
-    support: null,
+    support: 'Sin metas imposibles. Solo gestos que sostienen.',
   },
 ] as const;
 
