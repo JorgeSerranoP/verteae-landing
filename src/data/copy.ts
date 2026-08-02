@@ -21,6 +21,31 @@ export const spineBeats = [
   },
 ] as const;
 
+export const dayRhythm = {
+  headline: 'En tu día.',
+  support: 'Tres pausas breves. Donde ya estás.',
+  moments: [
+    {
+      id: 'morning',
+      time: 'Mañana',
+      title: 'Despertar la espalda',
+      support: 'Soltar la noche antes de empezar.',
+    },
+    {
+      id: 'midday',
+      time: 'Mediodía',
+      title: 'Aflojar la jornada',
+      support: 'Deshacer la curva del escritorio.',
+    },
+    {
+      id: 'evening',
+      time: 'Noche',
+      title: 'Descargar el día',
+      support: 'Cerrar con calma, sin prisa.',
+    },
+  ],
+} as const;
+
 export const product = {
   headline: 'Cuida el cuerpo donde ya estás.',
 } as const;

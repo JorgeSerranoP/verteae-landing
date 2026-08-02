@@ -1,0 +1,88 @@
+---
+import { dayRhythm } from '../data/copy';
+---
+
+<section id="dia" class="relative overflow-hidden" data-day-chapter aria-labelledby="day-headline">
+  <div
+    class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,var(--color-surface)_0%,transparent_55%)]"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div
+    class="relative mx-auto flex min-h-[85dvh] w-full max-w-3xl flex-col justify-center px-5 py-20 md:px-8 md:py-28"
+    data-day-surface
+  >
+    <header class="text-center" data-day-intro>
+      <h2
+        id="day-headline"
+        class="font-display text-display tracking-display text-on-surface font-medium text-balance"
+      >
+        {dayRhythm.headline}
+      </h2>
+      <p class="font-body text-body-lg text-muted-fg mx-auto mt-4 max-w-md">
+        {dayRhythm.support}
+      </p>
+    </header>
+
+    <ol class="mt-14 flex list-none flex-col gap-12 p-0 md:mt-16 md:gap-16" data-day-moments>
+      {
+        dayRhythm.moments.map((moment) => (
+          <li class="text-center" data-day-moment={moment.id}>
+            <p class="font-body text-label-caps tracking-caps text-primary font-semibold uppercase">
+              {moment.time}
+            </p>
+            <p class="font-display text-headline-md tracking-headline text-on-surface md:text-headline-lg mt-2 font-medium text-balance">
+              {moment.title}
+            </p>
+            <p class="font-body text-body-lg text-muted-fg mx-auto mt-2 max-w-md">
+              {moment.support}
+            </p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<script>
+  import { $, $$ } from '../lib/dom';
+  import { gsap, prefersReducedMotion } from '../lib/gsap';
+
+  function initDayChapter() {
+    const section = $('[data-day-chapter]');
+    if (!section) return;
+
+    const intro = $('[data-day-intro]', section);
+    const moments = $$('[data-day-moment]', section);
+
+    if (!intro || !moments.length) return;
+    if (prefersReducedMotion()) return;
+
+    gsap.set(intro, { autoAlpha: 0, y: 18 });
+    gsap.set(moments, { autoAlpha: 0, y: 22 });
+
+    const tl = gsap.timeline({
+      defaults: { ease: 'power2.out' },
+      scrollTrigger: {
+        trigger: section,
+        start: 'top 70%',
+        once: true,
+      },
+    });
+
+    tl.to(intro, { autoAlpha: 1, y: 0, duration: 0.7 });
+    tl.to(
+      moments,
+      {
+        autoAlpha: 1,
+        y: 0,
+        duration: 0.65,
+        stagger: 0.14,
+      },
+      '-=0.35',
+    );
+  }
+
+  initDayChapter();
+</script>
