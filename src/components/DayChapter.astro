@@ -1,8 +1,17 @@
 ---
 import { dayRhythm } from '../data/copy';
+
+const sceneCount = dayRhythm.scenes.length;
+const pinEnd = `${Math.round(60 + sceneCount * 50 + 50)}%`;
 ---
 
-<section id="dia" class="relative overflow-hidden" data-day-chapter aria-labelledby="day-headline">
+<section
+  id="dia"
+  class="relative"
+  data-day-chapter
+  data-day-pin-end={pinEnd}
+  aria-labelledby="day-headline"
+>
   <div
     class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,var(--color-surface)_0%,transparent_55%)]"
     aria-hidden="true"
@@ -10,38 +19,101 @@ import { dayRhythm } from '../data/copy';
   </div>
 
   <div
-    class="relative mx-auto flex min-h-[85dvh] w-full max-w-3xl flex-col justify-center px-5 py-20 md:px-8 md:py-28"
-    data-day-surface
+    class="relative flex h-dvh flex-col justify-center overflow-hidden px-5 py-10 md:px-10 md:py-12 lg:px-16"
+    data-day-stage
   >
-    <header class="text-center" data-day-intro>
-      <h2
-        id="day-headline"
-        class="font-display text-display tracking-display text-on-surface font-medium text-balance"
-      >
-        {dayRhythm.headline}
-      </h2>
-      <p class="font-body text-body-lg text-muted-fg mx-auto mt-4 max-w-md">
-        {dayRhythm.support}
-      </p>
-    </header>
+    <div
+      class="bg-primary pointer-events-none absolute z-0 h-32 w-32 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-80 blur-2xl md:h-44 md:w-44 md:opacity-90"
+      aria-hidden="true"
+      data-day-sun
+    >
+    </div>
 
-    <ol class="mt-14 flex list-none flex-col gap-12 p-0 md:mt-16 md:gap-16" data-day-moments>
+    <div
+      class="relative z-10 mx-auto flex w-full max-w-4xl flex-col gap-8 md:flex-row md:items-center md:gap-14 lg:gap-20"
+      data-day-layout
+    >
+      <div
+        class="flex w-full shrink-0 flex-col items-center md:w-40 md:items-start lg:w-44"
+        data-day-side
+      >
+        <h2
+          id="day-headline"
+          class="font-display text-headline-md tracking-headline text-on-surface lg:text-headline-lg text-center font-medium text-balance md:text-left"
+          data-day-title
+        >
+          {dayRhythm.headline}
+        </h2>
+
+        <aside
+          class="mt-8 flex flex-row justify-center gap-6 md:mt-10 md:flex-col md:gap-5"
+          data-day-rail
+          aria-hidden="true"
+        >
+          {
+            dayRhythm.momentLabels.map((moment) => (
+              <p
+                class="font-body text-label-caps tracking-caps text-muted-fg font-semibold uppercase"
+                data-day-moment-label={moment.id}
+              >
+                {moment.label}
+              </p>
+            ))
+          }
+        </aside>
+      </div>
+
+      <div class="relative min-h-[14rem] min-w-0 flex-1 md:min-h-[16rem]" data-day-copy>
+        <p
+          class="font-body text-body-lg text-muted-fg absolute inset-x-0 top-0 mx-auto max-w-lg text-center text-pretty md:mx-0 md:text-left"
+          data-day-intro
+        >
+          {dayRhythm.support}
+        </p>
+
+        {
+          dayRhythm.scenes.map((scene) => (
+            <div
+              class="absolute inset-x-0 top-0 w-full text-center opacity-0 md:text-left"
+              data-day-scene={scene.id}
+              data-day-scene-moment={scene.moment}
+              aria-hidden="true"
+            >
+              <p class="font-display text-headline-lg tracking-headline text-on-surface md:text-display font-medium text-balance">
+                {scene.title}
+              </p>
+              <p class="font-body text-body-lg text-muted-fg mx-auto mt-4 max-w-lg text-pretty md:mx-0 md:mt-5">
+                {scene.support}
+              </p>
+            </div>
+          ))
+        }
+
+        <p
+          class="font-display text-headline-lg tracking-headline text-on-surface md:text-display absolute inset-x-0 top-0 w-full text-center font-medium text-balance opacity-0 md:text-left"
+          data-day-bridge
+          aria-hidden="true"
+        >
+          {dayRhythm.bridge}
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sr-only">
+    <p>{dayRhythm.support}</p>
+    <ol>
       {
-        dayRhythm.moments.map((moment) => (
-          <li class="text-center" data-day-moment={moment.id}>
-            <p class="font-body text-label-caps tracking-caps text-primary font-semibold uppercase">
-              {moment.time}
-            </p>
-            <p class="font-display text-headline-md tracking-headline text-on-surface md:text-headline-lg mt-2 font-medium text-balance">
-              {moment.title}
-            </p>
-            <p class="font-body text-body-lg text-muted-fg mx-auto mt-2 max-w-md">
-              {moment.support}
-            </p>
+        dayRhythm.scenes.map((scene) => (
+          <li>
+            <p>{dayRhythm.momentLabels.find((moment) => moment.id === scene.moment)?.label}</p>
+            <p>{scene.title}</p>
+            <p>{scene.support}</p>
           </li>
         ))
       }
     </ol>
+    <p>{dayRhythm.bridge}</p>
   </div>
 </section>
 
@@ -49,39 +121,309 @@ import { dayRhythm } from '../data/copy';
   import { $, $$ } from '../lib/dom';
   import { gsap, prefersReducedMotion } from '../lib/gsap';
 
+  type MomentId = 'morning' | 'midday' | 'evening';
+
+  type SunPose = {
+    left: string;
+    top: string;
+  };
+
+  // Semicírculo: θ=π amanecer → θ=π/2 cenit → θ=0 atardecer.
+  const SUN_ARC = { cx: 50, cy: 88, rx: 42, ry: 80 } as const;
+
+  const arcPoint = (theta: number): SunPose => ({
+    left: `${SUN_ARC.cx + SUN_ARC.rx * Math.cos(theta)}%`,
+    top: `${SUN_ARC.cy - SUN_ARC.ry * Math.sin(theta)}%`,
+  });
+
+  const SUN = {
+    morning: arcPoint(Math.PI),
+    morningDrift: arcPoint(Math.PI - 0.1),
+    midday: arcPoint(Math.PI / 2),
+    middayDrift: arcPoint(Math.PI / 2 - 0.08),
+    evening: arcPoint(0.12),
+    eveningDrift: arcPoint(0),
+  } as const;
+
   function initDayChapter() {
     const section = $('[data-day-chapter]');
     if (!section) return;
 
+    const stage = $('[data-day-stage]', section);
+    const title = $('[data-day-title]', section);
     const intro = $('[data-day-intro]', section);
-    const moments = $$('[data-day-moment]', section);
+    const bridge = $('[data-day-bridge]', section);
+    const rail = $('[data-day-rail]', section);
+    const sun = $('[data-day-sun]', section);
+    const scenes = $$('[data-day-scene]', section);
+    const labels = $$('[data-day-moment-label]', section);
 
-    if (!intro || !moments.length) return;
-    if (prefersReducedMotion()) return;
+    if (
+      !stage ||
+      !title ||
+      !intro ||
+      !bridge ||
+      !rail ||
+      !sun ||
+      !scenes.length ||
+      !labels.length
+    ) {
+      return;
+    }
 
-    gsap.set(intro, { autoAlpha: 0, y: 18 });
-    gsap.set(moments, { autoAlpha: 0, y: 22 });
+    const labelByMoment = Object.fromEntries(
+      labels.map((label) => [label.dataset.dayMomentLabel, label]),
+    ) as Record<string, HTMLElement>;
+
+    const setRail = (momentId: MomentId | null, visible: boolean) => {
+      gsap.set(rail, { autoAlpha: visible ? 1 : 0 });
+
+      (['morning', 'midday', 'evening'] as const).forEach((id) => {
+        const label = labelByMoment[id];
+        if (!label) return;
+        const active = visible && momentId === id;
+        gsap.set(label, {
+          color: active ? 'var(--color-primary)' : 'var(--color-muted-fg)',
+          autoAlpha: visible ? (active ? 1 : 0.4) : 0,
+        });
+      });
+    };
+
+    if (prefersReducedMotion()) {
+      gsap.set(sun, {
+        left: SUN.midday.left,
+        top: SUN.midday.top,
+        autoAlpha: 1,
+      });
+      setRail('morning', true);
+      gsap.set(intro, { autoAlpha: 1, position: 'relative' });
+      gsap.set(scenes, { autoAlpha: 1, position: 'relative', inset: 'auto' });
+      gsap.set(bridge, { autoAlpha: 1, position: 'relative', inset: 'auto' });
+      const copy = $('[data-day-copy]', section);
+      copy?.classList.add('flex', 'flex-col', 'gap-12');
+      copy?.classList.remove('min-h-[14rem]', 'md:min-h-[16rem]');
+      scenes.forEach((scene) => scene.removeAttribute('aria-hidden'));
+      bridge.removeAttribute('aria-hidden');
+      return;
+    }
+
+    gsap.set(scenes, { autoAlpha: 0, y: 22 });
+    gsap.set(bridge, { autoAlpha: 0, scale: 0.94 });
+    gsap.set(sun, {
+      left: SUN.morning.left,
+      top: SUN.morning.top,
+      autoAlpha: 0,
+      transformOrigin: '50% 50%',
+    });
+    setRail(null, false);
+
+    const fade = 0.2;
+    const gap = 0.05;
+    const introHold = 0.55;
+    // Misma envoltura en ambos extremos: pausa + fade (aparecer) / fade + pausa (desaparecer).
+    const sunEdgeHold = 0.5;
+    const sunFadeDur = 0.7;
+    const bridgeDur = 0.9;
+    const momentJump = 0.55;
+    const sceneDurByMoment: Record<MomentId, number> = {
+      morning: 1.4,
+      midday: 1,
+      evening: 1.4,
+    };
+
+    const byMoment = {
+      morning: scenes.filter((scene) => scene.dataset.daySceneMoment === 'morning'),
+      midday: scenes.filter((scene) => scene.dataset.daySceneMoment === 'midday'),
+      evening: scenes.filter((scene) => scene.dataset.daySceneMoment === 'evening'),
+    };
+
+    const sceneWindows: { el: HTMLElement; start: number; end: number; moment: MomentId }[] = [];
+
+    let cursor = sunEdgeHold + sunFadeDur + introHold;
+
+    (['morning', 'midday', 'evening'] as const).forEach((moment) => {
+      byMoment[moment].forEach((el) => {
+        const start = cursor;
+        const end = start + sceneDurByMoment[moment];
+        sceneWindows.push({ el, start, end, moment });
+        cursor = end + gap;
+      });
+    });
+
+    const morningWindows = sceneWindows.filter((window) => window.moment === 'morning');
+    const middayWindows = sceneWindows.filter((window) => window.moment === 'midday');
+    const eveningWindows = sceneWindows.filter((window) => window.moment === 'evening');
+    const morningFirst = morningWindows[0];
+    const morningLast = morningWindows[morningWindows.length - 1];
+    const middayFirst = middayWindows[0];
+    const middayLast = middayWindows[middayWindows.length - 1];
+    const eveningFirst = eveningWindows[0];
+    const eveningLast = eveningWindows[eveningWindows.length - 1];
+    const bridgeAt = cursor - gap - fade;
+
+    if (
+      !morningFirst ||
+      !morningLast ||
+      !middayFirst ||
+      !middayLast ||
+      !eveningFirst ||
+      !eveningLast
+    ) {
+      return;
+    }
+
+    let chromeKey = '';
+
+    const applyChrome = (moment: MomentId | null, phase: 'intro' | 'scene' | 'bridge') => {
+      const nextKey = `${phase}:${moment ?? ''}`;
+      if (nextKey === chromeKey) return;
+      chromeKey = nextKey;
+      setRail(moment, phase === 'scene');
+    };
+
+    const pinDistance = section.dataset.dayPinEnd || '400%';
 
     const tl = gsap.timeline({
-      defaults: { ease: 'power2.out' },
+      defaults: { ease: 'none' },
       scrollTrigger: {
         trigger: section,
-        start: 'top 70%',
-        once: true,
+        start: 'top top',
+        end: `+=${pinDistance}`,
+        pin: true,
+        scrub: 0.75,
+        anticipatePin: 1,
       },
     });
 
-    tl.to(intro, { autoAlpha: 1, y: 0, duration: 0.7 });
+    tl.call(() => applyChrome(null, 'intro'), undefined, 0);
+
+    // Espera a que el viewport quede asentado; luego el sol aparece (sin cambiar de tamaño).
     tl.to(
-      moments,
+      sun,
+      {
+        left: SUN.morning.left,
+        top: SUN.morning.top,
+        autoAlpha: 1,
+        duration: sunFadeDur,
+      },
+      sunEdgeHold,
+    );
+
+    tl.to(
+      intro,
+      {
+        autoAlpha: 0,
+        duration: fade,
+        onReverseComplete: () => {
+          gsap.set(intro, { autoAlpha: 1 });
+          applyChrome(null, 'intro');
+        },
+      },
+      sunEdgeHold + sunFadeDur + introHold - fade,
+    );
+
+    const followArc = (fromTheta: number, toTheta: number, duration: number, at: number) => {
+      const steps = 3;
+      const stepDur = duration / steps;
+      for (let i = 1; i <= steps; i++) {
+        const theta = fromTheta + ((toTheta - fromTheta) * i) / steps;
+        tl.to(sun, { ...arcPoint(theta), duration: stepDur }, at + stepDur * (i - 1));
+      }
+    };
+
+    // Mañana: micro-movimiento sobre el arco.
+    followArc(Math.PI, Math.PI - 0.1, morningLast.end - morningFirst.start, morningFirst.start);
+
+    // Salto real mañana → mediodía (por el semicírculo).
+    followArc(Math.PI - 0.1, Math.PI / 2, momentJump, middayFirst.start);
+
+    // Mediodía: micro-movimiento en el cenit.
+    followArc(
+      Math.PI / 2,
+      Math.PI / 2 - 0.08,
+      Math.max(middayLast.end - middayFirst.start - momentJump, 0.35),
+      middayFirst.start + momentJump,
+    );
+
+    // Salto real mediodía → noche (baja por el arco hacia el horizonte).
+    followArc(Math.PI / 2 - 0.08, 0.12, momentJump, eveningFirst.start);
+
+    // Noche: micro-movimiento siguiendo hacia abajo, no hacia el cenit.
+    followArc(
+      0.12,
+      0,
+      Math.max(eveningLast.end - eveningFirst.start - momentJump, 0.35),
+      eveningFirst.start + momentJump,
+    );
+
+    // Cierre: mismo ritmo que la entrada — fade y luego pausa simétrica.
+    tl.to(
+      sun,
+      {
+        left: SUN.eveningDrift.left,
+        top: SUN.eveningDrift.top,
+        autoAlpha: 0,
+        duration: sunFadeDur,
+      },
+      bridgeAt,
+    );
+    tl.to({}, { duration: sunEdgeHold }, bridgeAt + sunFadeDur);
+
+    sceneWindows.forEach((window, index) => {
+      tl.fromTo(
+        window.el,
+        { autoAlpha: 0, y: 22 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: fade,
+          onStart: () => {
+            window.el.removeAttribute('aria-hidden');
+            applyChrome(window.moment, 'scene');
+          },
+          onReverseComplete: () => {
+            window.el.setAttribute('aria-hidden', 'true');
+            const prev = sceneWindows[index - 1];
+            if (prev) applyChrome(prev.moment, 'scene');
+            else applyChrome(null, 'intro');
+          },
+        },
+        window.start,
+      );
+
+      tl.to(
+        window.el,
+        {
+          autoAlpha: 0,
+          y: -12,
+          duration: fade,
+          onComplete: () => window.el.setAttribute('aria-hidden', 'true'),
+          onReverseComplete: () => {
+            window.el.removeAttribute('aria-hidden');
+            applyChrome(window.moment, 'scene');
+          },
+        },
+        window.end - fade,
+      );
+    });
+
+    tl.fromTo(
+      bridge,
+      { autoAlpha: 0, scale: 0.92 },
       {
         autoAlpha: 1,
-        y: 0,
-        duration: 0.65,
-        stagger: 0.14,
+        scale: 1,
+        duration: fade,
+        onStart: () => bridge.removeAttribute('aria-hidden'),
+        onComplete: () => applyChrome(null, 'bridge'),
+        onReverseComplete: () => {
+          bridge.setAttribute('aria-hidden', 'true');
+          applyChrome(eveningLast.moment, 'scene');
+        },
       },
-      '-=0.35',
+      bridgeAt,
     );
+    tl.to({}, { duration: Math.max(bridgeDur - fade, 0) }, bridgeAt + fade);
   }
 
   initDayChapter();
