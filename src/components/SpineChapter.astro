@@ -1,5 +1,5 @@
 ---
-import { brand, spineBeats } from '../data/copy';
+import { spineBeats } from '../data/copy';
 import BrandLockup from './BrandLockup.astro';
 import SpineColumn from './SpineColumn.astro';
 ---
@@ -12,45 +12,52 @@ import SpineColumn from './SpineColumn.astro';
   </div>
 
   <div
-    class="relative flex h-dvh flex-col items-center px-5 py-10 text-center md:px-8 md:py-12"
+    class="relative flex h-dvh flex-col px-5 py-10 md:px-10 md:py-12 lg:px-16"
     data-spine-surface
   >
-    <div class="w-full shrink-0" data-spine-intro>
+    <div class="w-full shrink-0 text-center" data-spine-intro>
       <div data-spine-brand>
         <BrandLockup as="h1" size="hero" id="spine-brand" />
       </div>
-      <p
-        class="font-body text-body-lg text-muted-fg mx-auto mt-4 max-w-md md:mt-5"
-        data-spine-tagline
+    </div>
+
+    <div
+      class="mx-auto flex min-h-0 w-full max-w-4xl flex-1 flex-col items-center justify-center gap-7 md:flex-row md:gap-10 lg:gap-14"
+      data-spine-stage
+    >
+      <div
+        class="flex min-h-0 w-full items-center justify-center py-2 md:w-auto md:py-0"
+        data-spine-column-wrap
       >
-        {brand.tagline}
-      </p>
-    </div>
+        <SpineColumn />
+      </div>
 
-    <div
-      class="flex min-h-0 w-full flex-1 items-center justify-center px-16 pb-10 md:px-24"
-      data-spine-column-wrap
-    >
-      <SpineColumn />
-    </div>
-
-    <div
-      class="relative w-full max-w-xl shrink-0 md:max-w-2xl"
-      data-spine-beats
-      style="min-height: 7.75rem"
-    >
-      {
-        spineBeats.map((beat) => (
-          <div class="absolute inset-x-0 top-0 w-full opacity-0" data-spine-beat={beat.id}>
-            <p class="font-display text-display tracking-display text-on-surface pt-1 font-medium text-balance">
-              {beat.headline}
-            </p>
-            <p class="font-body text-body-lg text-muted-fg mx-auto mt-3 max-w-md text-pretty md:mt-4">
-              {beat.support}
-            </p>
-          </div>
-        ))
-      }
+      <div
+        class="relative w-full pb-2 text-center md:w-72 md:shrink-0 md:pb-0 md:text-left lg:w-80"
+        data-spine-beats
+        style="min-height: 15rem"
+      >
+        {
+          spineBeats.map((beat, index) => (
+            <div
+              class:list={[
+                'absolute inset-x-0 top-0 flex w-full items-start md:inset-y-0 md:items-center',
+                index === 0 ? 'opacity-100' : 'opacity-0',
+              ]}
+              data-spine-beat={beat.id}
+            >
+              <div class="w-full">
+                <p class="font-display text-headline-lg tracking-headline text-on-surface md:text-display pt-1 font-medium text-balance">
+                  {beat.headline}
+                </p>
+                <p class="font-body text-body-lg text-muted-fg mx-auto mt-3 max-w-md text-pretty md:mx-0 md:mt-5 md:max-w-none">
+                  {beat.support}
+                </p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
     </div>
   </div>
 </section>
@@ -59,29 +66,26 @@ import SpineColumn from './SpineColumn.astro';
   import { $, $$ } from '../lib/dom';
   import { gsap, prefersReducedMotion } from '../lib/gsap';
 
-  const GAP_START = '0.35rem';
-  const GAP_END = '3rem';
-  const SCALE_END = 0.7;
+  const GAP_START = '0.65rem';
+  const GAP_END = '1.6rem';
+  const SCALE_END = 0.86;
 
   function initSpineChapter() {
     const section = $('[data-spine-chapter]');
     if (!section) return;
 
-    const surface = $('[data-spine-surface]', section);
     const brandEl = $('[data-spine-brand]', section);
-    const tagline = $('[data-spine-tagline]', section);
     const column = $('[data-spine-column]', section);
     const vertebrae = $$('[data-vertebra]', section);
     const beats = $$('[data-spine-beat]', section);
 
-    if (!surface || !brandEl || !tagline || !column || !vertebrae.length || !beats.length) {
+    if (!brandEl || !column || !vertebrae.length || !beats.length) {
       return;
     }
 
     const showAlignedState = () => {
       gsap.set(vertebrae, { x: 0, rotation: 0 });
       gsap.set(column, { '--spine-gap': GAP_END, scale: SCALE_END });
-      gsap.set(tagline, { autoAlpha: 0 });
       gsap.set(beats, { autoAlpha: 0, y: 0 });
       gsap.set(beats[beats.length - 1], { autoAlpha: 1 });
     };
@@ -105,7 +109,8 @@ import SpineColumn from './SpineColumn.astro';
     });
 
     gsap.set(column, { '--spine-gap': GAP_START, scale: 1, transformOrigin: '50% 50%' });
-    gsap.set(beats, { autoAlpha: 0, y: 16 });
+    gsap.set(beats, { autoAlpha: 0, y: 18 });
+    gsap.set(beats[0], { autoAlpha: 1, y: 0 });
 
     const tl = gsap.timeline({
       defaults: { ease: 'none' },
@@ -119,15 +124,13 @@ import SpineColumn from './SpineColumn.astro';
       },
     });
 
-    tl.to(tagline, { autoAlpha: 0, duration: 0.2 }, 0.05);
     tl.to(vertebrae, { x: 0, rotation: 0, duration: 1 }, 0);
     tl.to(column, { '--spine-gap': GAP_END, scale: SCALE_END, duration: 1 }, 0);
 
-    tl.to(beats[0], { autoAlpha: 1, y: 0, duration: 0.16 }, 0.1);
-    tl.to(beats[0], { autoAlpha: 0, y: -12, duration: 0.12 }, 0.4);
-    tl.to(beats[1], { autoAlpha: 1, y: 0, duration: 0.16 }, 0.46);
-    tl.to(beats[1], { autoAlpha: 0, y: -12, duration: 0.12 }, 0.76);
-    tl.to(beats[2], { autoAlpha: 1, y: 0, duration: 0.18 }, 0.82);
+    tl.to(beats[0], { autoAlpha: 0, y: -14, duration: 0.12 }, 0.34);
+    tl.to(beats[1], { autoAlpha: 1, y: 0, duration: 0.16 }, 0.4);
+    tl.to(beats[1], { autoAlpha: 0, y: -14, duration: 0.12 }, 0.7);
+    tl.to(beats[2], { autoAlpha: 1, y: 0, duration: 0.18 }, 0.76);
   }
 
   initSpineChapter();

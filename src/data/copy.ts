@@ -7,17 +7,20 @@ export const spineBeats = [
   {
     id: 'compress',
     headline: 'El día te comprime.',
-    support: 'Horas encorvadas sin darte cuenta.',
+    support:
+      'Horas delante de la pantalla. Hombros adelante. La espalda se encoge sin pedirlo. No es falta de fuerza: es el ritmo del día acumulándose, poco a poco, en el cuerpo.',
   },
   {
     id: 'enough',
     headline: 'Unos minutos bastan.',
-    support: 'Pequeñas pausas que devuelven espacio al cuerpo.',
+    support:
+      'No hace falta vaciar la agenda ni montar un ritual largo. Una pausa breve —en el escritorio, entre reuniones, donde ya estás— basta para devolver espacio a la espalda y aflojar lo que el día aprieta.',
   },
   {
     id: 'promise',
     headline: 'Postura en el día. Rutinas cortas. Sin prisa.',
-    support: 'Sin metas imposibles. Solo gestos que sostienen.',
+    support:
+      'Verteae acompaña con gestos pequeños que sostienen: sin metas imposibles, sin culpa si un día no, sin convertir el cuidado en otro proyecto. Solo alinear un poco más el día.',
   },
 ] as const;
 
