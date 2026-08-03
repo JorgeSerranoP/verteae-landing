@@ -5,9 +5,9 @@ description: Calm, minimalist marketing site for the Verteae posture & mobility 
 
 colors:
   primary: '#5B775F'
-  primary-foreground: '#F8F5EE'
+  primary-fg: '#F8F5EE'
   secondary: '#D4DCCB'
-  secondary-foreground: '#3F4A41'
+  secondary-fg: '#3F4A41'
   tertiary: '#B5C4AC'
   neutral: '#F8F5EE'
   surface: '#F2EEE2'
@@ -15,15 +15,28 @@ colors:
   card: '#FCFAF3'
   on-surface: '#383E36'
   muted: '#E9E7DC'
-  muted-foreground: '#5F6B5D'
+  muted-fg: '#5F6B5D'
   border: '#DEDDD0'
   ring: '#5B775F'
   error: '#B8523F'
   error-hover: '#AD4E3C'
   primary-hover: '#577156'
   muted-hover: '#E2E0D4'
+  shadow-soft: '0 2px 8px rgba(56,62,54,0.05), 0 8px 48px rgba(56,62,54,0.09)'
 
 typography:
+  display-xl:
+    fontFamily: Outfit
+    fontSize: 68px
+    fontWeight: 500
+    lineHeight: 1.02
+    letterSpacing: -0.02em
+  display-lg:
+    fontFamily: Outfit
+    fontSize: 56px
+    fontWeight: 500
+    lineHeight: 1.05
+    letterSpacing: -0.02em
   display:
     fontFamily: Outfit
     fontSize: 40px
@@ -32,7 +45,7 @@ typography:
     letterSpacing: -0.02em
   headline-lg:
     fontFamily: Outfit
-    fontSize: 28px
+    fontSize: 32px
     fontWeight: 500
     lineHeight: 1.2
     letterSpacing: -0.02em
@@ -41,13 +54,12 @@ typography:
     fontSize: 22px
     fontWeight: 500
     lineHeight: 1.25
-    letterSpacing: -0.015em
+    letterSpacing: -0.02em
   title:
     fontFamily: Outfit
     fontSize: 18px
     fontWeight: 500
     lineHeight: 1.3
-    letterSpacing: -0.01em
   body-lg:
     fontFamily: Figtree
     fontSize: 17px
@@ -99,7 +111,7 @@ spacing:
 components:
   button-primary:
     backgroundColor: '{colors.primary}'
-    textColor: '{colors.primary-foreground}'
+    textColor: '{colors.primary-fg}'
     rounded: '{rounded.xl}'
     padding: 16px
     typography: '{typography.label}'
@@ -107,7 +119,7 @@ components:
     backgroundColor: '#577156'
   button-secondary:
     backgroundColor: '{colors.secondary}'
-    textColor: '{colors.secondary-foreground}'
+    textColor: '{colors.secondary-fg}'
     rounded: '{rounded.full}'
     padding: 16px
   button-ghost:
@@ -135,7 +147,7 @@ colors-dark:
   error-hover: '#C05544'
   primary-hover: '#739777'
   muted-hover: '#383D38'
-  shadow-soft: '0 4px 24px rgba(0,0,0,0.35)'
+  shadow-soft: '0 1px 3px rgba(0,0,0,0.08), 0 4px 20px rgba(0,0,0,0.16)'
 
 icons:
   library: heroicons
@@ -159,6 +171,8 @@ colors, no dashboard clutter in the first viewport.
 
 UI copy is **Spanish (es-ES)**. Agent and design docs are English.
 
+Canonical token implementation: `src/styles/global.css` (`@theme` + `.dark`).
+
 ## Colors
 
 The palette is a **Sage & Cream** system rooted in warm off-white surfaces and
@@ -172,21 +186,38 @@ message.
 - **Surface (#F2EEE2) & Card (#FCFAF3):** tonal layers instead of heavy shadow.
 - **On-surface — Deep Sage Ink (#383E36):** primary text. Never pure black.
 - **Muted Foreground (#5F6B5D):** captions, supporting copy. WCAG AA on surface tokens.
+  Utility: `text-muted-fg` (token `--color-muted-fg`).
 - **Error (#B8523F):** reserved for destructive confirmation (rare on marketing).
 - **Hover:** subtle tonal shifts — `primary-hover (#577156)`, `muted-hover (#E2E0D4)`,
   `error-hover (#AD4E3C)`. Interactive elements only.
+
+Foreground tokens use the `-fg` suffix (`primary-fg`, `secondary-fg`, `muted-fg`),
+matching CSS custom properties and Tailwind utilities.
 
 A dark mode mirror exists under `.dark` — see [Dark Mode](#dark-mode). The
 landing may ship light-only initially; keep token overrides in CSS.
 
 ## Typography
 
-Two-font system:
+Two-font system (utilities map to `@theme` text tokens):
 
 - **Display & headlines — Outfit (500):** brand name, section titles. Negative
-  tracking at large sizes.
+  tracking via `tracking-display` / `tracking-headline` (`-0.02em`).
 - **Body & UI — Figtree (400 / 500):** supporting sentences, labels, buttons.
-- **Caps labels — Figtree (600, 0.14em):** rare section eyebrows only.
+- **Caps labels — Figtree (600, `tracking-caps` 0.14em):** rare section eyebrows only.
+
+Scale (CSS → utility):
+
+| Token                             | Size           | Use                             |
+| --------------------------------- | -------------- | ------------------------------- |
+| `display-xl`                      | 68px           | Hero brand (`BrandLockup` hero) |
+| `display-lg`                      | 56px           | Large brand lockup              |
+| `display`                         | 40px           | Section titles                  |
+| `headline-lg`                     | 32px           | Large headlines                 |
+| `headline-md`                     | 22px           | Mid headlines                   |
+| `title`                           | 18px           | Smaller titles                  |
+| `body-lg` / `body-md` / `body-sm` | 17 / 15 / 13px | Body                            |
+| `label` / `label-caps`            | 13 / 11px      | UI labels                       |
 
 Never use serif. Never mix more than two weights per section. Body copy never
 below 13px.
@@ -212,7 +243,7 @@ Depth via **tonal layers**, not stacked shadows:
 3. `card` — interactive or raised surfaces
 
 Use `shadow-soft` for floating surfaces only — diffuse, low-opacity,
-sage-tinted. Never harsh black shadows.
+sage-tinted (light) or soft black (dark). Never harsh black shadows.
 
 ## Shapes
 
