@@ -5,7 +5,14 @@ export const brand = {
 } as const;
 
 export const hero = {
-  reassurances: 'Sin cuenta obligatoria · Instalable · También sin conexión · Minutos, no horas',
+  nextStep: 'Entras a los primeros pasos en el navegador. Sin descarga.',
+  reassurances: [
+    'Sin cuenta obligatoria',
+    'Instalable',
+    'También sin conexión',
+    'Minutos, no horas',
+  ],
+  scrollCue: 'Continuar',
 } as const;
 
 export const spineBeats = [

@@ -11,25 +11,114 @@ import BrandLockup from './BrandLockup.astro';
   >
   </div>
 
-  <div
-    class="relative mx-auto flex min-h-dvh w-full max-w-4xl flex-col items-center justify-center px-5 py-16 text-center md:px-10 md:py-20 lg:px-16"
-  >
-    <BrandLockup as="h1" size="hero" id="hero-brand" accessibleExtra={brand.h1Extra} />
+  <div class="relative mx-auto flex min-h-dvh w-full max-w-4xl flex-col px-5 md:px-10 lg:px-16">
+    <div class="flex flex-1 flex-col items-center justify-center py-16 md:py-20">
+      <div class="flex w-full max-w-xl flex-col items-center text-center">
+        <BrandLockup as="h1" size="hero" id="hero-brand" accessibleExtra={brand.h1Extra} />
 
-    <p class="font-body text-body-lg text-muted-fg md:text-headline-md mt-8 max-w-xl text-pretty">
-      {brand.tagline}
-    </p>
+        <p class="font-body text-body-lg text-muted-fg md:text-headline-md mt-8 text-pretty">
+          {brand.tagline}
+        </p>
+      </div>
+
+      <div class="mt-10 flex w-full max-w-sm flex-col items-stretch md:mt-12">
+        <a
+          href={APP_URL}
+          class="bg-primary font-body text-body-md text-primary-fg hover:bg-primary-hover inline-flex min-h-12 w-full items-center justify-center rounded-xl px-8 py-3 font-medium transition-colors duration-150"
+          rel="noopener noreferrer"
+        >
+          {product.ctaLabel}
+        </a>
+
+        <p class="font-body text-body-sm text-muted-fg mt-2.5 text-center text-pretty">
+          {hero.nextStep}
+        </p>
+      </div>
+
+      <ul
+        class="font-body text-label tracking-label text-muted-fg mt-8 flex max-w-lg flex-wrap items-center justify-center gap-x-3 gap-y-2 md:mt-10"
+        aria-label="Ventajas al empezar"
+      >
+        {
+          hero.reassurances.map((item, index) => (
+            <li class="flex items-center gap-3">
+              {index > 0 ? (
+                <span class="bg-border size-1 shrink-0 rounded-full" aria-hidden="true" />
+              ) : null}
+              <span>{item}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
 
     <a
-      href={APP_URL}
-      class="bg-primary font-body text-body-md text-primary-fg hover:bg-primary-hover mt-8 inline-flex min-h-12 min-w-48 items-center justify-center rounded-xl px-8 py-3 font-medium transition-colors duration-150"
-      rel="noopener noreferrer"
+      href="#spine"
+      class="hero-scroll-cue mb-5 flex flex-col items-center pt-2 md:mb-7"
+      aria-label={hero.scrollCue}
     >
-      {product.ctaLabel}
+      <svg
+        class="hero-scroll-chevron text-muted-fg size-5"
+        viewBox="0 0 20 20"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M4 7.5 10 13.5 16 7.5"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"></path>
+      </svg>
     </a>
-
-    <p class="font-body text-body-sm text-muted-fg mt-5 max-w-md text-pretty">
-      {hero.reassurances}
-    </p>
   </div>
 </section>
+
+<style>
+  .hero-scroll-chevron {
+    animation: hero-scroll-nudge 2.4s ease-in-out infinite;
+  }
+
+  @keyframes hero-scroll-nudge {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(5px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-scroll-chevron {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  import { $ } from '../lib/dom';
+  import { gsap, prefersReducedMotion } from '../lib/gsap';
+
+  function initHeroScrollCue() {
+    const cue = $<HTMLAnchorElement>('.hero-scroll-cue');
+    if (!cue) return;
+
+    cue.addEventListener('click', (event) => {
+      if (prefersReducedMotion()) return;
+      if (!$('#spine')) return;
+
+      event.preventDefault();
+      gsap.to(window, {
+        duration: 1.05,
+        ease: 'power2.inOut',
+        scrollTo: { y: '#spine', autoKill: true },
+        onComplete: () => {
+          history.replaceState(null, '', '#spine');
+        },
+      });
+    });
+  }
+
+  initHeroScrollCue();
+</script>
