@@ -19,11 +19,11 @@ import ScreenshotLightbox from './ScreenshotLightbox.astro';
   </div>
 
   <div
-    class="relative flex h-dvh items-center px-5 py-8 md:px-10 md:py-10 lg:px-16"
+    class="relative flex h-dvh flex-col px-5 py-5 md:px-10 md:py-10 lg:px-16"
     data-product-surface
   >
     <div
-      class="mx-auto flex h-full w-full max-w-4xl flex-col items-center justify-center gap-7 md:flex-row md:gap-10 lg:gap-14"
+      class="mx-auto flex min-h-0 w-full max-w-4xl flex-1 flex-col items-center justify-center gap-3 overflow-hidden md:flex-row md:gap-10 md:overflow-visible lg:gap-14"
     >
       <div
         class="flex w-full shrink-0 flex-col items-center text-center md:w-72 md:items-start md:text-left lg:w-80"
@@ -38,8 +38,7 @@ import ScreenshotLightbox from './ScreenshotLightbox.astro';
         </h2>
 
         <div
-          class="relative mt-4 w-full max-w-sm md:mt-5"
-          style="min-height: 8.5rem"
+          class="relative mt-2.5 min-h-32 w-full max-w-sm md:mt-5 md:min-h-34"
           data-product-captions
         >
           {
@@ -63,7 +62,7 @@ import ScreenshotLightbox from './ScreenshotLightbox.astro';
 
         <a
           href={APP_URL}
-          class="bg-primary font-body text-body-md text-primary-fg hover:bg-primary-hover mt-6 inline-flex min-h-12 min-w-48 items-center justify-center rounded-xl px-8 py-3 font-medium transition-colors duration-150 md:mt-7"
+          class="bg-primary font-body text-body-md text-primary-fg hover:bg-primary-hover mt-3 inline-flex min-h-11 min-w-48 items-center justify-center rounded-xl px-8 py-3 font-medium transition-colors duration-150 md:mt-7 md:min-h-12"
           data-product-cta
           rel="noopener noreferrer"
         >
@@ -71,10 +70,13 @@ import ScreenshotLightbox from './ScreenshotLightbox.astro';
         </a>
       </div>
 
-      <div class="flex w-full flex-col items-center justify-center md:w-auto" data-product-phone>
+      <div
+        class="flex max-h-[48dvh] min-h-0 w-full flex-1 flex-col items-center justify-center md:max-h-none md:w-auto md:flex-none"
+        data-product-phone
+      >
         <button
           type="button"
-          class="relative flex h-[min(64dvh,30rem)] w-auto cursor-zoom-in items-center justify-center border-0 bg-transparent p-0 text-left md:h-[min(78dvh,40rem)]"
+          class="relative flex max-h-full min-h-0 w-auto flex-1 cursor-zoom-in items-center justify-center border-0 bg-transparent p-0 text-left md:h-[min(78dvh,40rem)] md:max-h-none md:flex-none"
           data-open-screenshot-lightbox
           aria-label={product.expandHint}
         >
@@ -115,7 +117,7 @@ import ScreenshotLightbox from './ScreenshotLightbox.astro';
         </button>
         <button
           type="button"
-          class="font-body text-label tracking-label text-muted-fg hover:text-on-surface mt-3 inline-flex min-h-11 cursor-pointer items-center underline-offset-4 transition-colors duration-150 hover:underline"
+          class="font-body text-label tracking-label text-muted-fg hover:text-on-surface mt-2 inline-flex min-h-10 shrink-0 cursor-pointer items-center underline-offset-4 transition-colors duration-150 hover:underline md:mt-3 md:min-h-11"
           data-open-screenshot-lightbox
         >
           {product.expandHint}

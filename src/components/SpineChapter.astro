@@ -10,27 +10,23 @@ import SpineColumn from './SpineColumn.astro';
   >
   </div>
 
-  <div
-    class="relative flex h-dvh flex-col px-5 py-10 md:px-10 md:py-12 lg:px-16"
-    data-spine-surface
-  >
+  <div class="relative flex h-dvh flex-col px-5 py-8 md:px-10 md:py-12 lg:px-16" data-spine-surface>
     <h2 id="spine-heading" class="sr-only">Una pausa para tu postura</h2>
 
     <div
-      class="mx-auto flex min-h-0 w-full max-w-4xl flex-1 flex-col items-center justify-center gap-7 md:flex-row md:gap-10 lg:gap-14"
+      class="mx-auto flex min-h-0 w-full max-w-4xl flex-1 flex-col items-center justify-center gap-8 overflow-hidden md:flex-row md:gap-10 md:overflow-visible lg:gap-14"
       data-spine-stage
     >
       <div
-        class="flex min-h-0 w-full items-center justify-center py-2 md:w-auto md:py-0"
+        class="flex max-h-[28dvh] min-h-0 w-full shrink-0 items-center justify-center pb-3 md:max-h-none md:w-auto md:pb-0"
         data-spine-column-wrap
       >
         <SpineColumn />
       </div>
 
       <div
-        class="relative w-full pb-2 text-center md:w-72 md:shrink-0 md:pb-0 md:text-left lg:w-80"
+        class="relative min-h-52 w-full text-center md:min-h-60 md:w-72 md:shrink-0 md:text-left lg:w-80"
         data-spine-beats
-        style="min-height: 15rem"
       >
         {
           spineBeats.map((beat, index) => (
@@ -42,10 +38,10 @@ import SpineColumn from './SpineColumn.astro';
               data-spine-beat={beat.id}
             >
               <div class="w-full">
-                <p class="font-display text-headline-lg tracking-headline text-on-surface md:text-display pt-1 font-medium text-balance">
+                <p class="font-display text-headline-md tracking-headline text-on-surface md:text-display pt-1 font-medium text-balance">
                   {beat.headline}
                 </p>
-                <p class="font-body text-body-lg text-muted-fg mx-auto mt-3 max-w-md text-pretty md:mx-0 md:mt-5 md:max-w-none">
+                <p class="font-body text-body-md text-muted-fg md:text-body-lg mx-auto mt-2.5 max-w-md text-pretty md:mx-0 md:mt-5 md:max-w-none">
                   {beat.support}
                 </p>
               </div>
@@ -61,10 +57,6 @@ import SpineColumn from './SpineColumn.astro';
   import { $, $$ } from '../lib/dom';
   import { gsap, prefersReducedMotion } from '../lib/gsap';
 
-  const GAP_START = '0.65rem';
-  const GAP_END = '1.6rem';
-  const SCALE_END = 0.86;
-
   function initSpineChapter() {
     const section = $('[data-spine-chapter]');
     if (!section) return;
@@ -77,48 +69,68 @@ import SpineColumn from './SpineColumn.astro';
       return;
     }
 
-    const showAlignedState = () => {
-      gsap.set(vertebrae, { x: 0, rotation: 0 });
-      gsap.set(column, { '--spine-gap': GAP_END, scale: SCALE_END });
-      gsap.set(beats, { autoAlpha: 0, y: 0 });
-      gsap.set(beats[beats.length - 1], { autoAlpha: 1 });
-    };
+    const mm = gsap.matchMedia();
 
-    if (prefersReducedMotion()) {
-      showAlignedState();
-      return;
-    }
-
-    vertebrae.forEach((el) => {
-      gsap.set(el, {
-        x: Number(el.dataset.x),
-        rotation: Number(el.dataset.rotate),
-      });
-    });
-
-    gsap.set(column, { '--spine-gap': GAP_START, scale: 1, transformOrigin: '50% 50%' });
-    gsap.set(beats, { autoAlpha: 0, y: 18 });
-    gsap.set(beats[0], { autoAlpha: 1, y: 0 });
-
-    const tl = gsap.timeline({
-      defaults: { ease: 'none' },
-      scrollTrigger: {
-        trigger: section,
-        start: 'top top',
-        end: '+=290%',
-        pin: true,
-        scrub: 0.75,
-        anticipatePin: 1,
+    mm.add(
+      {
+        isDesktop: '(min-width: 768px)',
+        isMobile: '(max-width: 767px)',
       },
-    });
+      (context) => {
+        const isDesktop = Boolean(context.conditions?.isDesktop);
+        const gapStart = isDesktop ? '0.65rem' : '0.35rem';
+        const gapEnd = isDesktop ? '1.6rem' : '0.7rem';
+        const scaleEnd = isDesktop ? 0.86 : 0.9;
+        const xFactor = isDesktop ? 1 : 0.55;
 
-    tl.to(vertebrae, { x: 0, rotation: 0, duration: 1 }, 0);
-    tl.to(column, { '--spine-gap': GAP_END, scale: SCALE_END, duration: 1 }, 0);
+        const showAlignedState = () => {
+          gsap.set(vertebrae, { x: 0, rotation: 0 });
+          gsap.set(column, { '--spine-gap': gapEnd, scale: scaleEnd });
+          gsap.set(beats, { autoAlpha: 0, y: 0 });
+          gsap.set(beats[beats.length - 1], { autoAlpha: 1 });
+        };
 
-    tl.to(beats[0], { autoAlpha: 0, y: -14, duration: 0.12 }, 0.34);
-    tl.to(beats[1], { autoAlpha: 1, y: 0, duration: 0.16 }, 0.4);
-    tl.to(beats[1], { autoAlpha: 0, y: -14, duration: 0.12 }, 0.7);
-    tl.to(beats[2], { autoAlpha: 1, y: 0, duration: 0.18 }, 0.76);
+        if (prefersReducedMotion()) {
+          showAlignedState();
+          return;
+        }
+
+        vertebrae.forEach((el) => {
+          gsap.set(el, {
+            x: Number(el.dataset.x) * xFactor,
+            rotation: Number(el.dataset.rotate) * xFactor,
+          });
+        });
+
+        gsap.set(column, {
+          '--spine-gap': gapStart,
+          scale: 1,
+          transformOrigin: '50% 50%',
+        });
+        gsap.set(beats, { autoAlpha: 0, y: 18 });
+        gsap.set(beats[0], { autoAlpha: 1, y: 0 });
+
+        const tl = gsap.timeline({
+          defaults: { ease: 'none' },
+          scrollTrigger: {
+            trigger: section,
+            start: 'top top',
+            end: '+=290%',
+            pin: true,
+            scrub: 0.75,
+            anticipatePin: 1,
+          },
+        });
+
+        tl.to(vertebrae, { x: 0, rotation: 0, duration: 1 }, 0);
+        tl.to(column, { '--spine-gap': gapEnd, scale: scaleEnd, duration: 1 }, 0);
+
+        tl.to(beats[0], { autoAlpha: 0, y: -10, duration: 0.12 }, 0.34);
+        tl.to(beats[1], { autoAlpha: 1, y: 0, duration: 0.16 }, 0.4);
+        tl.to(beats[1], { autoAlpha: 0, y: -10, duration: 0.12 }, 0.7);
+        tl.to(beats[2], { autoAlpha: 1, y: 0, duration: 0.18 }, 0.76);
+      },
+    );
   }
 
   initSpineChapter();
