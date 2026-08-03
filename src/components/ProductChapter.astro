@@ -78,15 +78,17 @@ import ScreenshotLightbox from './ScreenshotLightbox.astro';
           type="button"
           class="relative flex max-h-full min-h-0 w-auto flex-1 cursor-zoom-in items-center justify-center border-0 bg-transparent p-0 text-left md:h-[min(78dvh,40rem)] md:max-h-none md:flex-none"
           data-open-screenshot-lightbox
-          aria-label={product.expandHint}
+          data-product-phone-trigger
+          aria-label={`Ampliar pantalla ${screenshots[0].label}`}
         >
-          <PhoneMockup label={`Vista previa de la app. ${product.expandHint}.`}>
+          <PhoneMockup label={`Vista previa de la app. Ampliar pantalla ${screenshots[0].label}.`}>
             {
               screenshots.map((shot, index) => (
                 <div
                   class:list={['absolute inset-0', index === 0 ? 'opacity-100' : 'opacity-0']}
                   data-phone-slide={shot.id}
                   data-phone-slide-index={index}
+                  data-phone-slide-label={shot.label}
                 >
                   <div
                     class="from-surface-soft via-card to-muted absolute inset-0 flex flex-col items-center justify-center gap-3 bg-linear-to-b px-6"
@@ -141,6 +143,8 @@ import ScreenshotLightbox from './ScreenshotLightbox.astro';
     const captions = $$('[data-product-caption]', section);
     const shots = $$<HTMLImageElement>('[data-phone-shot]', section);
     const openTriggers = $$<HTMLButtonElement>('[data-open-screenshot-lightbox]', section);
+    const phoneTrigger = $<HTMLButtonElement>('[data-product-phone-trigger]', section);
+    const phoneMockup = $('[data-phone-mockup]', section);
 
     if (!slides.length) return;
 
@@ -158,6 +162,24 @@ import ScreenshotLightbox from './ScreenshotLightbox.astro';
 
       return best;
     };
+
+    const expandLabelFor = (index: number) => {
+      const label = slides[index]?.getAttribute('data-phone-slide-label');
+      return label ? `Ampliar pantalla ${label}` : 'Ampliar pantalla';
+    };
+
+    let labeledIndex = -1;
+
+    const syncPhoneExpandLabel = (index = getActiveIndex()) => {
+      if (!phoneTrigger || index === labeledIndex) return;
+
+      const expandLabel = expandLabelFor(index);
+      phoneTrigger.setAttribute('aria-label', expandLabel);
+      phoneMockup?.setAttribute('aria-label', `Vista previa de la app. ${expandLabel}.`);
+      labeledIndex = index;
+    };
+
+    syncPhoneExpandLabel(0);
 
     const openLightbox = () => {
       document.dispatchEvent(
@@ -221,6 +243,9 @@ import ScreenshotLightbox from './ScreenshotLightbox.astro';
         pin: true,
         scrub: 0.75,
         anticipatePin: 1,
+        onUpdate: () => {
+          syncPhoneExpandLabel();
+        },
       },
     });
 
