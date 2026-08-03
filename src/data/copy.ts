@@ -140,7 +140,6 @@ export const includes = {
 export const close = {
   headline: 'Empieza donde estás.',
   ctaLabel: 'Empezar en la app',
-  note: 'Sin cuenta obligatoria',
 } as const;
 
 export const footer = {
