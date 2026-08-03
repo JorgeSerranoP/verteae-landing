@@ -1,10 +1,9 @@
 ---
 import { spineBeats } from '../data/copy';
-import BrandLockup from './BrandLockup.astro';
 import SpineColumn from './SpineColumn.astro';
 ---
 
-<section id="spine" class="relative" data-spine-chapter aria-labelledby="spine-brand">
+<section id="spine" class="relative" data-spine-chapter aria-labelledby="spine-heading">
   <div
     class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,var(--color-surface-soft)_0%,transparent_55%)]"
     aria-hidden="true"
@@ -15,11 +14,7 @@ import SpineColumn from './SpineColumn.astro';
     class="relative flex h-dvh flex-col px-5 py-10 md:px-10 md:py-12 lg:px-16"
     data-spine-surface
   >
-    <div class="w-full shrink-0 text-center" data-spine-intro>
-      <div data-spine-brand>
-        <BrandLockup as="h1" size="hero" id="spine-brand" />
-      </div>
-    </div>
+    <h2 id="spine-heading" class="sr-only">Una pausa para tu postura</h2>
 
     <div
       class="mx-auto flex min-h-0 w-full max-w-4xl flex-1 flex-col items-center justify-center gap-7 md:flex-row md:gap-10 lg:gap-14"
@@ -74,12 +69,11 @@ import SpineColumn from './SpineColumn.astro';
     const section = $('[data-spine-chapter]');
     if (!section) return;
 
-    const brandEl = $('[data-spine-brand]', section);
     const column = $('[data-spine-column]', section);
     const vertebrae = $$('[data-vertebra]', section);
     const beats = $$('[data-spine-beat]', section);
 
-    if (!brandEl || !column || !vertebrae.length || !beats.length) {
+    if (!column || !vertebrae.length || !beats.length) {
       return;
     }
 
@@ -94,12 +88,6 @@ import SpineColumn from './SpineColumn.astro';
       showAlignedState();
       return;
     }
-
-    gsap.fromTo(
-      brandEl,
-      { autoAlpha: 0, y: 12 },
-      { autoAlpha: 1, y: 0, duration: 0.9, ease: 'power2.out', delay: 0.08 },
-    );
 
     vertebrae.forEach((el) => {
       gsap.set(el, {

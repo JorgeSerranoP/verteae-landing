@@ -1,0 +1,35 @@
+---
+import { APP_URL } from '../consts';
+import { brand, hero, product } from '../data/copy';
+import BrandLockup from './BrandLockup.astro';
+---
+
+<section id="inicio" class="relative overflow-hidden" aria-labelledby="hero-brand">
+  <div
+    class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_50%,var(--color-surface-soft)_0%,transparent_62%)]"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div
+    class="relative mx-auto flex min-h-dvh w-full max-w-4xl flex-col items-center justify-center px-5 py-16 text-center md:px-10 md:py-20 lg:px-16"
+  >
+    <BrandLockup as="h1" size="hero" id="hero-brand" accessibleExtra={brand.h1Extra} />
+
+    <p class="font-body text-body-lg text-muted-fg md:text-headline-md mt-8 max-w-xl text-pretty">
+      {brand.tagline}
+    </p>
+
+    <a
+      href={APP_URL}
+      class="bg-primary font-body text-body-md text-primary-fg hover:bg-primary-hover mt-8 inline-flex min-h-12 min-w-48 items-center justify-center rounded-xl px-8 py-3 font-medium transition-colors duration-150"
+      rel="noopener noreferrer"
+    >
+      {product.ctaLabel}
+    </a>
+
+    <p class="font-body text-body-sm text-muted-fg mt-5 max-w-md text-pretty">
+      {hero.reassurances}
+    </p>
+  </div>
+</section>

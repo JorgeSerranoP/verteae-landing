@@ -2,13 +2,14 @@
 import { brand } from '../data/copy';
 import BrandMark from './BrandMark.astro';
 
-interface Props {
+type Props = {
   as?: 'h1' | 'h2';
   size?: 'hero' | 'close';
   id?: string;
-}
+  accessibleExtra?: string;
+};
 
-const { as: Tag = 'h1', size = 'hero', id } = Astro.props;
+const { as: Tag = 'h1', size = 'hero', id, accessibleExtra } = Astro.props;
 const markSize = size === 'hero' ? 'xl' : 'lg';
 ---
 
@@ -27,6 +28,7 @@ const markSize = size === 'hero' ? 'xl' : 'lg';
     ]}
   >
     {brand.name}
+    {accessibleExtra ? <span class="sr-only"> — {accessibleExtra}</span> : null}
   </Tag>
   <BrandMark size={markSize} />
 </div>

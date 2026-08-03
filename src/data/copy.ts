@@ -1,6 +1,11 @@
 export const brand = {
   name: 'Verteae',
-  tagline: 'Bienestar para tu columna, calma para tu día.',
+  tagline: 'Una app de rutinas breves para cuidar tu postura y movilidad en el día a día.',
+  h1Extra: 'app de postura y movilidad con rutinas breves',
+} as const;
+
+export const hero = {
+  reassurances: 'Sin cuenta obligatoria · Instalable · También sin conexión · Minutos, no horas',
 } as const;
 
 export const spineBeats = [
