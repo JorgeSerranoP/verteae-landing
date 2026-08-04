@@ -2,8 +2,11 @@
 import { APP_URL } from '../consts';
 import { product } from '../data/copy';
 import { screenshots } from '../data/screenshots';
+import { SCREENSHOT_DISPLAY, getOptimizedScreenshots } from '../lib/screenshots';
 import PhoneMockup from './PhoneMockup.astro';
 import ScreenshotLightbox from './ScreenshotLightbox.astro';
+
+const phoneShots = await getOptimizedScreenshots();
 ---
 
 <section
@@ -43,7 +46,7 @@ import ScreenshotLightbox from './ScreenshotLightbox.astro';
           aria-hidden="true"
         >
           {
-            screenshots.map((shot, index) => (
+            phoneShots.map((shot, index) => (
               <div
                 class:list={[
                   'absolute inset-x-0 top-0 w-full',
@@ -84,7 +87,7 @@ import ScreenshotLightbox from './ScreenshotLightbox.astro';
         >
           <PhoneMockup label={`Vista previa de la app. Ampliar pantalla ${screenshots[0].label}.`}>
             {
-              screenshots.map((shot, index) => (
+              phoneShots.map((shot, index) => (
                 <div
                   class:list={['absolute inset-0', index === 0 ? 'opacity-100' : 'opacity-0']}
                   data-phone-slide={shot.id}
@@ -104,13 +107,13 @@ import ScreenshotLightbox from './ScreenshotLightbox.astro';
                     </span>
                   </div>
                   <img
-                    src={shot.src}
                     alt=""
-                    width="390"
-                    height="844"
+                    width={SCREENSHOT_DISPLAY.width}
+                    height={SCREENSHOT_DISPLAY.height}
                     class="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-300"
                     data-phone-shot
-                    loading={index === 0 ? 'eager' : 'lazy'}
+                    data-src={shot.src}
+                    data-srcset={shot.srcset}
                     decoding="async"
                   />
                 </div>
@@ -132,7 +135,7 @@ import ScreenshotLightbox from './ScreenshotLightbox.astro';
   <div class="sr-only">
     <ol>
       {
-        screenshots.map((shot, index) => (
+        phoneShots.map((shot, index) => (
           <li>
             <p>
               {String(index + 1).padStart(2, '0')} · {shot.label}
@@ -148,6 +151,7 @@ import ScreenshotLightbox from './ScreenshotLightbox.astro';
 <ScreenshotLightbox />
 
 <script>
+  import { ensureDeferredImage } from '../lib/deferred-image';
   import { $, $$ } from '../lib/dom';
   import { gsap, prefersReducedMotion } from '../lib/gsap';
 
@@ -195,6 +199,11 @@ import ScreenshotLightbox from './ScreenshotLightbox.astro';
       labeledIndex = index;
     };
 
+    const ensurePhoneShots = (index = getActiveIndex()) => {
+      ensureDeferredImage(shots[index]);
+      ensureDeferredImage(shots[index + 1]);
+    };
+
     syncPhoneExpandLabel(0);
 
     const openLightbox = () => {
@@ -209,27 +218,6 @@ import ScreenshotLightbox from './ScreenshotLightbox.astro';
       trigger.addEventListener('click', openLightbox);
     });
 
-    shots.forEach((img) => {
-      const reveal = () => {
-        img.classList.remove('opacity-0');
-        img.classList.add('opacity-100');
-      };
-
-      if (img.complete && img.naturalWidth > 0) {
-        reveal();
-        return;
-      }
-
-      img.addEventListener('load', reveal, { once: true });
-      img.addEventListener(
-        'error',
-        () => {
-          img.remove();
-        },
-        { once: true },
-      );
-    });
-
     const phone = $('[data-product-phone]', section);
     const copy = $('[data-product-copy]', section);
     const headline = $('[data-product-headline]', section);
@@ -242,7 +230,20 @@ import ScreenshotLightbox from './ScreenshotLightbox.astro';
       gsap.set(captions[0], { autoAlpha: 1, y: 0 });
     }
 
-    if (prefersReducedMotion()) return;
+    const nearObserver = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        ensurePhoneShots(0);
+        nearObserver.disconnect();
+      },
+      { rootMargin: '25% 0px' },
+    );
+    nearObserver.observe(section);
+
+    if (prefersReducedMotion()) {
+      ensurePhoneShots(0);
+      return;
+    }
     if (!phone || !copy || !headline) return;
 
     const hold = 0.65;
@@ -259,8 +260,12 @@ import ScreenshotLightbox from './ScreenshotLightbox.astro';
         pin: true,
         scrub: 0.5,
         anticipatePin: 1,
+        onEnter: () => ensurePhoneShots(0),
+        onEnterBack: () => ensurePhoneShots(getActiveIndex()),
         onUpdate: () => {
-          syncPhoneExpandLabel();
+          const active = getActiveIndex();
+          syncPhoneExpandLabel(active);
+          ensurePhoneShots(active);
         },
       },
     });
@@ -269,6 +274,7 @@ import ScreenshotLightbox from './ScreenshotLightbox.astro';
       const at = hold + (i - 1) * (hold + fade);
       tl.to(slides[i - 1], { autoAlpha: 0, duration: fade }, at);
       tl.fromTo(slides[i], { autoAlpha: 0 }, { autoAlpha: 1, duration: fade }, at);
+      tl.call(() => ensurePhoneShots(i), undefined, at);
 
       if (captions[i - 1] && captions[i]) {
         tl.to(captions[i - 1], { autoAlpha: 0, y: -8, duration: fade }, at);

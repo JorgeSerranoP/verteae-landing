@@ -1,5 +1,7 @@
 ---
-import { screenshots } from '../data/screenshots';
+import { SCREENSHOT_DISPLAY, getOptimizedScreenshots } from '../lib/screenshots';
+
+const lightboxShots = await getOptimizedScreenshots();
 ---
 
 <dialog
@@ -56,7 +58,7 @@ import { screenshots } from '../data/screenshots';
       data-screenshot-lightbox-stage
     >
       {
-        screenshots.map((shot, index) => (
+        lightboxShots.map((shot, index) => (
           <div class="absolute inset-0" data-screenshot-lightbox-slide={index} hidden={index !== 0}>
             <div
               class="from-surface-soft via-card to-muted absolute inset-0 flex flex-col items-center justify-center gap-3 bg-linear-to-b px-6"
@@ -68,13 +70,13 @@ import { screenshots } from '../data/screenshots';
               <span class="font-display text-title text-on-surface font-medium">{shot.label}</span>
             </div>
             <img
-              src={shot.src}
               alt={shot.alt}
-              width="390"
-              height="844"
+              width={SCREENSHOT_DISPLAY.width}
+              height={SCREENSHOT_DISPLAY.height}
               class="absolute inset-0 h-full w-full object-cover opacity-0"
               data-screenshot-lightbox-shot
-              loading="lazy"
+              data-src={shot.src}
+              data-srcset={shot.srcset}
               decoding="async"
             />
           </div>
@@ -106,12 +108,13 @@ import { screenshots } from '../data/screenshots';
       data-screenshot-lightbox-counter
       aria-live="polite"
     >
-      1 / {screenshots.length}
+      1 / {lightboxShots.length}
     </p>
   </div>
 </dialog>
 
 <script>
+  import { ensureDeferredImage } from '../lib/deferred-image';
   import { $, $$ } from '../lib/dom';
 
   function initScreenshotLightbox() {
@@ -134,32 +137,12 @@ import { screenshots } from '../data/screenshots';
       event.preventDefault();
     };
 
-    shots.forEach((img) => {
-      const reveal = () => {
-        img.classList.remove('opacity-0');
-        img.classList.add('opacity-100');
-      };
-
-      if (img.complete && img.naturalWidth > 0) {
-        reveal();
-        return;
-      }
-
-      img.addEventListener('load', reveal, { once: true });
-      img.addEventListener(
-        'error',
-        () => {
-          img.remove();
-        },
-        { once: true },
-      );
-    });
-
     const render = () => {
       slides.forEach((slide, i) => {
         slide.hidden = i !== index;
       });
       counter.textContent = `${index + 1} / ${slides.length}`;
+      ensureDeferredImage(shots[index]);
     };
 
     const show = (next: number) => {
