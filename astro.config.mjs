@@ -1,4 +1,5 @@
 // @ts-check
+import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 
@@ -6,6 +7,7 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   // Placeholder marketing domain — may change when production DNS is finalized.
   site: 'https://verteae.com',
+  integrations: [sitemap()],
   vite: {
     plugins: [tailwindcss()],
   },
