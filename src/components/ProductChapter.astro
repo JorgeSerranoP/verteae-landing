@@ -40,6 +40,7 @@ import ScreenshotLightbox from './ScreenshotLightbox.astro';
         <div
           class="relative mt-2.5 min-h-32 w-full max-w-sm md:mt-5 md:min-h-34"
           data-product-captions
+          aria-hidden="true"
         >
           {
             screenshots.map((shot, index) => (
@@ -126,6 +127,21 @@ import ScreenshotLightbox from './ScreenshotLightbox.astro';
         </button>
       </div>
     </div>
+  </div>
+
+  <div class="sr-only">
+    <ol>
+      {
+        screenshots.map((shot, index) => (
+          <li>
+            <p>
+              {String(index + 1).padStart(2, '0')} · {shot.label}
+            </p>
+            <p>{shot.caption}</p>
+          </li>
+        ))
+      }
+    </ol>
   </div>
 </section>
 

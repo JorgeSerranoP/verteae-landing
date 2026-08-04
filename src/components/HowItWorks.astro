@@ -80,9 +80,9 @@ import { howItWorks } from '../data/copy';
     if (!intro || !stepsBlock || !stepsLabel || !steps.length) return;
     if (prefersReducedMotion()) return;
 
-    gsap.set(intro, { autoAlpha: 0, y: 18 });
+    gsap.set(intro, { opacity: 0, y: 18 });
     gsap.to(intro, {
-      autoAlpha: 1,
+      opacity: 1,
       y: 0,
       duration: 0.7,
       ease: 'power2.out',
@@ -93,9 +93,9 @@ import { howItWorks } from '../data/copy';
       },
     });
 
-    gsap.set([stepsLabel, ...steps], { autoAlpha: 0, y: 20 });
+    gsap.set([stepsLabel, ...steps], { opacity: 0, y: 20 });
     gsap.to([stepsLabel, ...steps], {
-      autoAlpha: 1,
+      opacity: 1,
       y: 0,
       duration: 0.65,
       stagger: 0.12,

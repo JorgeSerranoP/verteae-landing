@@ -71,9 +71,9 @@ import { includes } from '../data/copy';
     if (!intro || !tags || !chips.length || !weave) return;
     if (prefersReducedMotion()) return;
 
-    gsap.set(intro, { autoAlpha: 0, y: 18 });
-    gsap.set(chips, { autoAlpha: 0, y: 12 });
-    gsap.set(weave, { autoAlpha: 0, y: 16 });
+    gsap.set(intro, { opacity: 0, y: 18 });
+    gsap.set(chips, { opacity: 0, y: 12 });
+    gsap.set(weave, { opacity: 0, y: 16 });
 
     const tl = gsap.timeline({
       defaults: { ease: 'power2.out' },
@@ -84,9 +84,9 @@ import { includes } from '../data/copy';
       },
     });
 
-    tl.to(intro, { autoAlpha: 1, y: 0, duration: 0.7 });
-    tl.to(chips, { autoAlpha: 1, y: 0, duration: 0.45, stagger: 0.05 }, '-=0.3');
-    tl.to(weave, { autoAlpha: 1, y: 0, duration: 0.55 }, '-=0.15');
+    tl.to(intro, { opacity: 1, y: 0, duration: 0.7 });
+    tl.to(chips, { opacity: 1, y: 0, duration: 0.45, stagger: 0.05 }, '-=0.3');
+    tl.to(weave, { opacity: 1, y: 0, duration: 0.55 }, '-=0.15');
   }
 
   initIncludes();

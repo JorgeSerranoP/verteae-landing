@@ -52,7 +52,7 @@ import BrandLockup from './BrandLockup.astro';
     if (!brandEl || !headline || !cta) return;
     if (prefersReducedMotion()) return;
 
-    gsap.set([brandEl, headline, cta], { autoAlpha: 0, y: 18 });
+    gsap.set([brandEl, headline, cta], { opacity: 0, y: 18 });
 
     gsap
       .timeline({
@@ -63,9 +63,9 @@ import BrandLockup from './BrandLockup.astro';
           once: true,
         },
       })
-      .to(brandEl, { autoAlpha: 1, y: 0, duration: 0.65 })
-      .to(headline, { autoAlpha: 1, y: 0, duration: 0.55 }, '-=0.35')
-      .to(cta, { autoAlpha: 1, y: 0, duration: 0.55 }, '-=0.3');
+      .to(brandEl, { opacity: 1, y: 0, duration: 0.65 })
+      .to(headline, { opacity: 1, y: 0, duration: 0.55 }, '-=0.35')
+      .to(cta, { opacity: 1, y: 0, duration: 0.55 }, '-=0.3');
   }
 
   initClose();

@@ -27,6 +27,7 @@ import SpineColumn from './SpineColumn.astro';
       <div
         class="relative min-h-52 w-full text-center md:min-h-60 md:w-72 md:shrink-0 md:text-left lg:w-80"
         data-spine-beats
+        aria-hidden="true"
       >
         {
           spineBeats.map((beat, index) => (
@@ -50,6 +51,19 @@ import SpineColumn from './SpineColumn.astro';
         }
       </div>
     </div>
+  </div>
+
+  <div class="sr-only">
+    <ol>
+      {
+        spineBeats.map((beat) => (
+          <li>
+            <p>{beat.headline}</p>
+            <p>{beat.support}</p>
+          </li>
+        ))
+      }
+    </ol>
   </div>
 </section>
 
