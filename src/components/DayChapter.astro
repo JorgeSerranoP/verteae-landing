@@ -2,7 +2,7 @@
 import { dayRhythm } from '../data/copy';
 
 const sceneCount = dayRhythm.scenes.length;
-const pinEnd = `${Math.round(60 + sceneCount * 50 + 50)}%`;
+const pinEnd = `${Math.round(45 + sceneCount * 40 + 30)}%`;
 ---
 
 <section
@@ -281,7 +281,7 @@ const pinEnd = `${Math.round(60 + sceneCount * 50 + 50)}%`;
       setRail(moment, phase === 'scene');
     };
 
-    const pinDistance = section.dataset.dayPinEnd || '400%';
+    const pinDistance = section.dataset.dayPinEnd || '355%';
 
     const tl = gsap.timeline({
       defaults: { ease: 'none' },
@@ -290,7 +290,7 @@ const pinEnd = `${Math.round(60 + sceneCount * 50 + 50)}%`;
         start: 'top top',
         end: `+=${pinDistance}`,
         pin: true,
-        scrub: 0.75,
+        scrub: 0.5,
         anticipatePin: 1,
       },
     });

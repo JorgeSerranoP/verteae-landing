@@ -239,9 +239,9 @@ import ScreenshotLightbox from './ScreenshotLightbox.astro';
       scrollTrigger: {
         trigger: section,
         start: 'top top',
-        end: `+=${70 + slides.length * 50}%`,
+        end: `+=${60 + slides.length * 45}%`,
         pin: true,
-        scrub: 0.75,
+        scrub: 0.5,
         anticipatePin: 1,
         onUpdate: () => {
           syncPhoneExpandLabel();
