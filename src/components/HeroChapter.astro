@@ -25,6 +25,7 @@ import BrandLockup from './BrandLockup.astro';
         <a
           href={APP_URL}
           class="bg-primary font-body text-body-md text-primary-fg hover:bg-primary-hover inline-flex min-h-12 w-full items-center justify-center rounded-xl px-8 py-3 font-medium transition-colors duration-150"
+          data-app-cta="hero"
           rel="noopener noreferrer"
         >
           {product.ctaLabel}
@@ -97,8 +98,14 @@ import BrandLockup from './BrandLockup.astro';
 </style>
 
 <script>
+  import { trackAppCtaClick } from '../lib/analytics';
   import { $ } from '../lib/dom';
   import { gsap, prefersReducedMotion } from '../lib/gsap';
+
+  function initHeroCta() {
+    const cta = $<HTMLAnchorElement>('[data-app-cta="hero"]');
+    cta?.addEventListener('click', () => trackAppCtaClick('hero'));
+  }
 
   function initHeroScrollCue() {
     const cue = $<HTMLAnchorElement>('.hero-scroll-cue');
@@ -120,5 +127,6 @@ import BrandLockup from './BrandLockup.astro';
     });
   }
 
+  initHeroCta();
   initHeroScrollCue();
 </script>

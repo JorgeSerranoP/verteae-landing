@@ -68,6 +68,7 @@ const phoneShots = await getOptimizedScreenshots();
           href={APP_URL}
           class="bg-primary font-body text-body-md text-primary-fg hover:bg-primary-hover mt-3 inline-flex min-h-11 min-w-48 items-center justify-center rounded-xl px-8 py-3 font-medium transition-colors duration-150 md:mt-7 md:min-h-12"
           data-product-cta
+          data-app-cta="product"
           rel="noopener noreferrer"
         >
           {product.ctaLabel}
@@ -151,6 +152,7 @@ const phoneShots = await getOptimizedScreenshots();
 <ScreenshotLightbox />
 
 <script>
+  import { trackAppCtaClick, trackLightboxOpened } from '../lib/analytics';
   import { ensureDeferredImage } from '../lib/deferred-image';
   import { $, $$ } from '../lib/dom';
   import { gsap, prefersReducedMotion } from '../lib/gsap';
@@ -158,6 +160,9 @@ const phoneShots = await getOptimizedScreenshots();
   function initProductChapter() {
     const section = $('[data-product-chapter]');
     if (!section) return;
+
+    const cta = $<HTMLAnchorElement>('[data-app-cta="product"]', section);
+    cta?.addEventListener('click', () => trackAppCtaClick('product'));
 
     const slides = $$('[data-phone-slide]', section);
     const captions = $$('[data-product-caption]', section);
@@ -207,9 +212,11 @@ const phoneShots = await getOptimizedScreenshots();
     syncPhoneExpandLabel(0);
 
     const openLightbox = () => {
+      const index = getActiveIndex();
+      trackLightboxOpened(index + 1);
       document.dispatchEvent(
         new CustomEvent('screenshot-lightbox:open', {
-          detail: { index: getActiveIndex() },
+          detail: { index },
         }),
       );
     };

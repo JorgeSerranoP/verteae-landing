@@ -30,6 +30,7 @@ import BrandLockup from './BrandLockup.astro';
       href={APP_URL}
       class="bg-primary font-body text-body-md text-primary-fg hover:bg-primary-hover mt-10 inline-flex min-h-14 min-w-56 items-center justify-center rounded-xl px-10 py-4 font-medium transition-colors duration-150 md:mt-12"
       data-close-cta
+      data-app-cta="close"
       rel="noopener noreferrer"
     >
       {close.ctaLabel}
@@ -38,6 +39,7 @@ import BrandLockup from './BrandLockup.astro';
 </section>
 
 <script>
+  import { trackAppCtaClick } from '../lib/analytics';
   import { $ } from '../lib/dom';
   import { gsap, prefersReducedMotion } from '../lib/gsap';
 
@@ -50,6 +52,9 @@ import BrandLockup from './BrandLockup.astro';
     const cta = $('[data-close-cta]', section);
 
     if (!brandEl || !headline || !cta) return;
+
+    cta.addEventListener('click', () => trackAppCtaClick('close'));
+
     if (prefersReducedMotion()) return;
 
     gsap.set([brandEl, headline, cta], { opacity: 0, y: 18 });
