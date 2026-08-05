@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import PostHog from '../components/posthog.astro';
 import Seo from '../components/Seo.astro';
 
 interface Props {
@@ -24,6 +25,7 @@ const { title, description } = Astro.props;
     <meta name="generator" content={Astro.generator} />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <Seo title={title} description={description} />
+    <PostHog />
   </head>
   <body class="bg-neutral text-on-surface font-body antialiased">
     <slot />
