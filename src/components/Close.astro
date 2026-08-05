@@ -4,7 +4,13 @@ import { close } from '../data/copy';
 import BrandLockup from './BrandLockup.astro';
 ---
 
-<section id="cerrar" class="relative overflow-hidden" data-close aria-labelledby="close-brand">
+<section
+  id="cerrar"
+  class="relative overflow-hidden"
+  data-close
+  data-chapter="close"
+  aria-labelledby="close-brand"
+>
   <div
     class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_60%,var(--color-surface-soft)_0%,transparent_60%)]"
     aria-hidden="true"

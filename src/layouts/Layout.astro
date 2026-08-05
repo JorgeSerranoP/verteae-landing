@@ -31,5 +31,10 @@ const { title, description } = Astro.props;
   <body class="bg-neutral text-on-surface font-body antialiased">
     <slot />
     <CookieConsent />
+    <script>
+      import { initChapterViewTracking } from '../lib/analytics';
+
+      initChapterViewTracking();
+    </script>
   </body>
 </html>
