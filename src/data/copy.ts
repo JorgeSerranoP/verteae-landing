@@ -159,3 +159,11 @@ export const footer = {
   terms: 'Términos',
   faq: 'FAQ',
 } as const;
+
+export const cookieConsent = {
+  ariaLabel: 'Preferencias de cookies',
+  message:
+    'Usamos una herramienta de analítica para entender cómo se usa esta web y mejorarla. No la usamos con fines publicitarios ni la compartimos con terceros.',
+  reject: 'Rechazar',
+  accept: 'Aceptar',
+} as const;
