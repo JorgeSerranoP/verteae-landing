@@ -6,10 +6,11 @@ Instructions for AI coding agents working in this repository. Humans should star
 
 Verteae marketing landing: a **static** Astro site for the posture & mobility wellness app.
 
-- **Stack:** Astro 7, TypeScript (strict), Tailwind CSS 4 (`@tailwindcss/vite`), GSAP + ScrollTrigger
+- **Stack:** Astro 7, TypeScript (strict), Tailwind CSS 4 (`@tailwindcss/vite`), GSAP + ScrollTrigger, PostHog (`posthog-js`, EU Cloud `eu.i.posthog.com`)
 - **Output:** static HTML/CSS/JS only — no SSR adapter, no React/Vue/Svelte islands, no backend
 - **Locale:** UI copy is Spanish (`es-ES`); agent docs and this file are English
 - **Domains:** site `https://verteae.com` · app CTA `https://app.verteae.com` (see `src/consts.ts`)
+- **Analytics:** same PostHog project as the Angular app on `app.verteae.com` (app wiring in progress separately); consent-first, no session recording
 - **Tone:** calm, minimalist, premium — closer to a meditation brand than a fitness tracker
 
 ## Commands
@@ -36,8 +37,10 @@ Git hooks (`.githooks/`): pre-commit formats staged files with Prettier; pre-pus
 ```text
 src/
   pages/index.astro          # Page composition only — import chapters, no heavy markup
-  layouts/Layout.astro       # Document shell + global CSS
+  layouts/Layout.astro       # Document shell + global CSS + PostHog + CookieConsent
   components/                # Section chapters + shared UI (Brand*, Phone*, Seo, lightbox)
+  components/posthog.astro   # PostHog loader/init (PUBLIC_POSTHOG_* env)
+  components/CookieConsent.astro  # Non-blocking Accept/Reject consent banner
   data/copy.ts               # All marketing copy (Spanish)
   data/screenshots.ts        # Screenshot metadata + imports from src/assets/screenshots/
   consts.ts                  # SITE_URL, APP_URL, LEGAL, SEO
@@ -45,10 +48,12 @@ src/
   lib/dom.ts                 # $/$$ query helpers for client scripts
   lib/screenshots.ts         # getImage() optimization for product screenshots
   lib/deferred-image.ts      # Lazy reveal helper for screenshot <img>
+  lib/analytics.ts           # Typed PostHog helpers (CTA, lightbox, chapter views)
   styles/global.css          # @theme tokens, fonts, .dark overrides, a11y base
 public/                      # Favicons, OG image, local WOFF2 fonts, static SVGs
 docs/landing-guion.md        # Narrative / scroll storyboard
 DESIGN.md                    # Full design-system source of truth
+.env.example                 # PUBLIC_POSTHOG_PROJECT_TOKEN, PUBLIC_POSTHOG_HOST
 ```
 
 Page flow (`src/pages/index.astro`): Hero → Spine → Day → Product → HowItWorks → Includes → Close → Footer.
@@ -87,9 +92,31 @@ Canonical rules: [DESIGN.md](./DESIGN.md) and `.github/instructions/design.instr
 - Explain Astro concepts in chat only; when comparing frameworks for the learner, use **Angular** mappings (routes ↔ `src/pages/`, props ↔ `Astro.props`, layout/slot ↔ `Layout` + `<slot />`, services ↔ `src/lib` / `src/data`).
 - Pace explanations; the human is learning Astro and prefers step-by-step work with stops.
 
+### Analytics (PostHog)
+
+Consent-first product analytics via `posthog-js` (PostHog Cloud EU). Shared project with the Angular app on `app.verteae.com`. Env: `PUBLIC_POSTHOG_PROJECT_TOKEN`, `PUBLIC_POSTHOG_HOST` (see `.env.example`; never commit `.env`).
+
+| Piece                                | Role                                                                                                                            |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
+| `src/components/posthog.astro`       | Loads & inits PostHog (`opt_out_capturing_by_default: true`, `disable_session_recording: true`, `cross_subdomain_cookie: true`) |
+| `src/components/CookieConsent.astro` | Non-blocking Accept/Reject banner; persists `granted`/`denied` in `localStorage` key `verteae-cookie-consent`                   |
+| `src/lib/analytics.ts`               | Typed helpers: `trackAppCtaClick`, `trackLightboxOpened`, `initChapterViewTracking`                                             |
+| `src/layouts/Layout.astro`           | Mounts PostHog + CookieConsent; calls `initChapterViewTracking`                                                                 |
+
+Nothing is captured and no PostHog cookie is created until the visitor accepts. Session recording stays off (health/wellness product). Page views use PostHog’s automatic `$pageview` — there is no custom `landing_view` event.
+
+Custom events (snake_case names; extend via `src/lib/analytics.ts`, do not call `posthog.capture` ad hoc from components):
+
+| Event             | Properties                                                                                      |
+| ----------------- | ----------------------------------------------------------------------------------------------- |
+| `app_cta_clicked` | `placement`: `'hero' \| 'product' \| 'close'`                                                   |
+| `lightbox_opened` | `screenshot_index`                                                                              |
+| `chapter_viewed`  | `chapter`: `'hero' \| 'spine' \| 'day' \| 'product' \| 'how_it_works' \| 'includes' \| 'close'` |
+
 ## Do not
 
-- Do not add React/Vue/Svelte, SSR adapters, APIs, databases, auth, analytics, or third-party trackers unless explicitly requested.
+- Do not add React/Vue/Svelte, SSR adapters, APIs, databases, or auth unless explicitly requested.
+- Do not add a second analytics SDK or parallel tracker — extend the existing PostHog layer (`posthog.astro`, `CookieConsent.astro`, `analytics.ts`). Keep new event names in `snake_case`. Never capture or opt-in without going through the consent flow (`opt_out_capturing_by_default` + banner / `localStorage`). Do not enable session recording.
 - Do not invent backend or product features beyond this marketing surface.
 - Do not commit secrets, `.env*`, or rewrite git history / force-push unless the user asks.
 - Do not invent commits or PRs unless the user asks.

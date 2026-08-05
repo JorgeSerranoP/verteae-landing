@@ -11,6 +11,7 @@ UI copy is Spanish (`es-ES`). Design tokens match the product app so brand stays
 - [Tailwind CSS](https://tailwindcss.com/) 4 via `@tailwindcss/vite`
 - [GSAP](https://gsap.com/) + ScrollTrigger for scroll-driven motion
 - [@astrojs/sitemap](https://docs.astro.build/en/guides/integrations-guide/sitemap/)
+- [PostHog](https://posthog.com/) (`posthog-js`) — product analytics (EU Cloud, consent-first)
 
 No UI framework islands, no SSR adapter, no backend.
 
@@ -23,6 +24,7 @@ No UI framework islands, no SSR adapter, no backend.
 
 ```sh
 npm install
+cp .env.example .env   # then set PUBLIC_POSTHOG_* values
 npm run dev
 ```
 
@@ -32,6 +34,17 @@ Open [http://localhost:4321](http://localhost:4321).
 npm run build      # output → ./dist/
 npm run preview    # preview the production build
 ```
+
+### Environment variables
+
+Copy [`.env.example`](./.env.example) to `.env` (gitignored). Required for analytics:
+
+| Variable                       | Purpose                                           |
+| ------------------------------ | ------------------------------------------------- |
+| `PUBLIC_POSTHOG_PROJECT_TOKEN` | PostHog project API key                           |
+| `PUBLIC_POSTHOG_HOST`          | PostHog API host (EU: `https://eu.i.posthog.com`) |
+
+Same PostHog project as the app at [app.verteae.com](https://app.verteae.com) (shared funnel, in progress).
 
 ## Scripts
 
@@ -56,13 +69,17 @@ npm run preview    # preview the production build
 ├── src/
 │   ├── assets/screenshots/ # App screenshots (optimized via astro:assets)
 │   ├── components/         # Page sections and shared UI
+│   │   ├── posthog.astro       # PostHog loader / init (env-driven)
+│   │   └── CookieConsent.astro # Non-blocking consent banner
 │   ├── data/               # Copy (`copy.ts`) and screenshot metadata
-│   ├── layouts/            # Document layout
-│   ├── lib/                # GSAP setup, DOM helpers, image helpers
+│   ├── layouts/            # Document layout (wires PostHog + CookieConsent)
+│   ├── lib/                # GSAP, DOM helpers, image helpers, analytics
+│   │   └── analytics.ts        # Typed event helpers + chapter view tracking
 │   ├── pages/              # Routes (`index.astro`, `robots.txt.ts`)
 │   ├── styles/global.css   # Design tokens (`@theme`) + base styles
 │   └── consts.ts           # Site URL, app URL, SEO, legal links
 ├── docs/                   # Narrative guion and audits
+├── .env.example            # PUBLIC_POSTHOG_* template (do not commit .env)
 ├── DESIGN.md               # Design system (source of truth)
 └── AGENTS.md               # Instructions for AI coding agents
 ```
