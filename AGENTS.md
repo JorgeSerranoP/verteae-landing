@@ -52,6 +52,7 @@ src/
   scripts/dom.ts             # $/$$ query helpers for client scripts
   scripts/deferred-image.ts  # Lazy reveal helper for screenshot <img>
   scripts/analytics.ts       # Typed PostHog helpers (CTA, lightbox, chapter views)
+  scripts/day/               # DayChapter client modules (sun arc, schedule, rail, init)
   styles/global.css          # @theme tokens, fonts, a11y base
 public/                      # Favicons, OG image, local WOFF2 fonts, static SVGs
 docs/landing-guion.md        # Narrative / scroll storyboard
