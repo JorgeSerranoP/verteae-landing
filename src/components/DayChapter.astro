@@ -1,5 +1,5 @@
 ---
-import { dayRhythm } from '../data/copy';
+import { dayRhythm } from '@/data/copy';
 
 const sceneCount = dayRhythm.scenes.length;
 const pinEnd = `${Math.round(45 + sceneCount * 40 + 30)}%`;
@@ -119,8 +119,9 @@ const pinEnd = `${Math.round(45 + sceneCount * 40 + 30)}%`;
 </section>
 
 <script>
-  import { $, $$ } from '../lib/dom';
-  import { gsap, prefersReducedMotion } from '../lib/gsap';
+  import { $, $$ } from '@/lib/dom';
+  import { gsap } from '@/lib/gsap';
+  import { prefersReducedMotion } from '@/lib/motion';
 
   type MomentId = 'morning' | 'midday' | 'evening';
 

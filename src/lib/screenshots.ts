@@ -1,5 +1,5 @@
 import { getImage } from 'astro:assets';
-import { SCREENSHOT_DISPLAY, screenshots } from '../data/screenshots';
+import { SCREENSHOT_DISPLAY, screenshots } from '@/data/screenshots';
 
 export type OptimizedScreenshot = {
   id: string;

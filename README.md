@@ -69,15 +69,15 @@ Same PostHog project as the app at [app.verteae.com](https://app.verteae.com) (s
 ├── src/
 │   ├── assets/screenshots/ # App screenshots (optimized via astro:assets)
 │   ├── components/         # Page sections and shared UI
-│   │   ├── posthog.astro       # PostHog loader / init (env-driven)
+│   │   ├── PostHog.astro       # PostHog loader / init (env-driven)
 │   │   └── CookieConsent.astro # Non-blocking consent banner
 │   ├── data/               # Copy (`copy.ts`) and screenshot metadata
 │   ├── layouts/            # Document layout (wires PostHog + CookieConsent)
-│   ├── lib/                # GSAP, DOM helpers, image helpers, analytics
+│   ├── lib/                # GSAP, motion, DOM helpers, image helpers, analytics
 │   │   └── analytics.ts        # Typed event helpers + chapter view tracking
 │   ├── pages/              # Routes (`index.astro`, `robots.txt.ts`)
 │   ├── styles/global.css   # Design tokens (`@theme`) + base styles
-│   └── consts.ts           # Site URL, app URL, SEO, legal links
+│   └── consts.ts           # App URL, SEO, legal links
 ├── docs/                   # Narrative guion and audits
 ├── .env.example            # PUBLIC_POSTHOG_* template (do not commit .env)
 ├── DESIGN.md               # Design system (source of truth)
@@ -90,7 +90,7 @@ Page sections (in order): Hero → Spine → Day → Product → How it works �
 
 Tokens, typography, spacing, and do/don't rules live in **[DESIGN.md](./DESIGN.md)**.
 
-Canonical CSS implementation: `src/styles/global.css` (`@theme` + `.dark` overrides).
+Canonical CSS implementation: `src/styles/global.css` (`@theme`).
 
 - Palette: sage & cream
 - Display font: Outfit · Body: Figtree (self-hosted WOFF2 in `public/fonts/`)

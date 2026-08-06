@@ -1,5 +1,3 @@
-export const SITE_URL = 'https://verteae.com';
-
 export const APP_URL = 'https://app.verteae.com';
 
 export const LEGAL = {

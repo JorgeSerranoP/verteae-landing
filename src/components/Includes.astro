@@ -1,5 +1,5 @@
 ---
-import { includes } from '../data/copy';
+import { includes } from '@/data/copy';
 
 const tagMotion = [
   '-rotate-2 -translate-x-1.5 translate-y-1 md:-rotate-1 md:translate-x-0 md:translate-y-0.5',
@@ -70,8 +70,9 @@ const tagMotion = [
 </section>
 
 <script>
-  import { $, $$ } from '../lib/dom';
-  import { gsap, prefersReducedMotion } from '../lib/gsap';
+  import { $, $$ } from '@/lib/dom';
+  import { gsap } from '@/lib/gsap';
+  import { prefersReducedMotion } from '@/lib/motion';
 
   function initIncludes() {
     const section = $('[data-includes]');

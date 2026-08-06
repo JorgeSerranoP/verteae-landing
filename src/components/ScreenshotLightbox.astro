@@ -1,5 +1,5 @@
 ---
-import { SCREENSHOT_DISPLAY, getOptimizedScreenshots } from '../lib/screenshots';
+import { SCREENSHOT_DISPLAY, getOptimizedScreenshots } from '@/lib/screenshots';
 
 const lightboxShots = await getOptimizedScreenshots();
 ---
@@ -114,8 +114,8 @@ const lightboxShots = await getOptimizedScreenshots();
 </dialog>
 
 <script>
-  import { ensureDeferredImage } from '../lib/deferred-image';
-  import { $, $$ } from '../lib/dom';
+  import { ensureDeferredImage } from '@/lib/deferred-image';
+  import { $, $$ } from '@/lib/dom';
 
   function initScreenshotLightbox() {
     const dialog = $<HTMLDialogElement>('[data-screenshot-lightbox]');

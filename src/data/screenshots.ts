@@ -1,8 +1,8 @@
 import type { ImageMetadata } from 'astro';
-import done from '../assets/screenshots/done.webp';
-import home from '../assets/screenshots/home.webp';
-import library from '../assets/screenshots/library.webp';
-import routine from '../assets/screenshots/routine.webp';
+import done from '@/assets/screenshots/done.webp';
+import home from '@/assets/screenshots/home.webp';
+import library from '@/assets/screenshots/library.webp';
+import routine from '@/assets/screenshots/routine.webp';
 
 export const SCREENSHOT_DISPLAY = {
   width: 390,

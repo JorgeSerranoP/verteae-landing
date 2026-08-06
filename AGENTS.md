@@ -39,17 +39,18 @@ src/
   pages/index.astro          # Page composition only — import chapters, no heavy markup
   layouts/Layout.astro       # Document shell + global CSS + PostHog + CookieConsent
   components/                # Section chapters + shared UI (Brand*, Phone*, Seo, lightbox)
-  components/posthog.astro   # PostHog loader/init (PUBLIC_POSTHOG_* env)
+  components/PostHog.astro   # PostHog loader/init (PUBLIC_POSTHOG_* env)
   components/CookieConsent.astro  # Non-blocking Accept/Reject consent banner
   data/copy.ts               # All marketing copy (Spanish)
   data/screenshots.ts        # Screenshot metadata + imports from src/assets/screenshots/
-  consts.ts                  # SITE_URL, APP_URL, LEGAL, SEO
-  lib/gsap.ts                # GSAP + ScrollTrigger/ScrollToPlugin + prefersReducedMotion()
+  consts.ts                  # APP_URL, LEGAL, SEO
+  lib/gsap.ts                # GSAP + ScrollTrigger/ScrollToPlugin registration
+  lib/motion.ts              # prefersReducedMotion() (no GSAP dependency)
   lib/dom.ts                 # $/$$ query helpers for client scripts
   lib/screenshots.ts         # getImage() optimization for product screenshots
   lib/deferred-image.ts      # Lazy reveal helper for screenshot <img>
   lib/analytics.ts           # Typed PostHog helpers (CTA, lightbox, chapter views)
-  styles/global.css          # @theme tokens, fonts, .dark overrides, a11y base
+  styles/global.css          # @theme tokens, fonts, a11y base
 public/                      # Favicons, OG image, local WOFF2 fonts, static SVGs
 docs/landing-guion.md        # Narrative / scroll storyboard
 DESIGN.md                    # Full design-system source of truth
@@ -58,14 +59,14 @@ DESIGN.md                    # Full design-system source of truth
 
 Page flow (`src/pages/index.astro`): Hero → Spine → Day → Product → HowItWorks → Includes → Close → Footer.
 
-Client behavior lives in plain `<script>` blocks inside `.astro` components (bundled by Astro — not framework islands). Import shared helpers from `src/lib/*`. Register GSAP only via `src/lib/gsap.ts`.
+Client behavior lives in plain `<script>` blocks inside `.astro` components (bundled by Astro — not framework islands). Import shared helpers with the `@/*` → `src/*` path alias. Register GSAP only via `src/lib/gsap.ts`.
 
 ## Conventions
 
 ### Content & URLs
 
 - Edit Spanish copy in `src/data/copy.ts`, not hard-coded in templates when a string already lives there.
-- Site/app/legal/SEO constants: `src/consts.ts` only.
+- App/legal/SEO constants: `src/consts.ts`. Site origin: `astro.config` `site` (consumed as `Astro.site` for canonical/OG/sitemap).
 - Primary CTA label/copy should stay consistent and link to `APP_URL`.
 
 ### Design tokens
@@ -74,14 +75,14 @@ Canonical rules: [DESIGN.md](./DESIGN.md) and `.github/instructions/design.instr
 
 - Use semantic Tailwind utilities from `@theme` (`bg-primary`, `text-on-surface`, `rounded-xl`, `shadow-soft`, …).
 - **Never** raw hex or arbitrary radii in templates (`bg-[#…]`, `rounded-[…]`).
-- **Never** `dark:` utilities — dark mode is CSS variable overrides under `.dark` in `global.css`.
+- **Never** `dark:` utilities — the landing is light-only.
 - Outfit = `font-display` (headings/brand); Figtree = `font-body` (body/labels).
 - Inline Heroicons SVGs (`stroke-width="1.5"`); do **not** add the `heroicons` npm package. Decorative SVGs: `aria-hidden="true"`.
 - First viewport: brand-first, one composition — no dashboard clutter (stats, card grids, promo chips).
 
 ### Motion
 
-- Prefer transforms/opacity; respect `prefersReducedMotion()` from `src/lib/gsap.ts`.
+- Prefer transforms/opacity; respect `prefersReducedMotion()` from `src/lib/motion.ts`.
 - Scroll-linked sections use ScrollTrigger; reduced-motion paths must remain readable without pinning/scrub.
 - Skills under `.agents/skills/gsap-*` when changing animation code.
 
@@ -98,7 +99,7 @@ Consent-first product analytics via `posthog-js` (PostHog Cloud EU). Shared proj
 
 | Piece                                | Role                                                                                                                            |
 | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
-| `src/components/posthog.astro`       | Loads & inits PostHog (`opt_out_capturing_by_default: true`, `disable_session_recording: true`, `cross_subdomain_cookie: true`) |
+| `src/components/PostHog.astro`       | Loads & inits PostHog (`opt_out_capturing_by_default: true`, `disable_session_recording: true`, `cross_subdomain_cookie: true`) |
 | `src/components/CookieConsent.astro` | Non-blocking Accept/Reject banner; persists `granted`/`denied` in `localStorage` key `verteae-cookie-consent`                   |
 | `src/lib/analytics.ts`               | Typed helpers: `trackAppCtaClick`, `trackLightboxOpened`, `initChapterViewTracking`                                             |
 | `src/layouts/Layout.astro`           | Mounts PostHog + CookieConsent; calls `initChapterViewTracking`                                                                 |
@@ -116,7 +117,7 @@ Custom events (snake_case names; extend via `src/lib/analytics.ts`, do not call 
 ## Do not
 
 - Do not add React/Vue/Svelte, SSR adapters, APIs, databases, or auth unless explicitly requested.
-- Do not add a second analytics SDK or parallel tracker — extend the existing PostHog layer (`posthog.astro`, `CookieConsent.astro`, `analytics.ts`). Keep new event names in `snake_case`. Never capture or opt-in without going through the consent flow (`opt_out_capturing_by_default` + banner / `localStorage`). Do not enable session recording.
+- Do not add a second analytics SDK or parallel tracker — extend the existing PostHog layer (`PostHog.astro`, `CookieConsent.astro`, `analytics.ts`). Keep new event names in `snake_case`. Never capture or opt-in without going through the consent flow (`opt_out_capturing_by_default` + banner / `localStorage`). Do not enable session recording.
 - Do not invent backend or product features beyond this marketing surface.
 - Do not commit secrets, `.env*`, or rewrite git history / force-push unless the user asks.
 - Do not invent commits or PRs unless the user asks.

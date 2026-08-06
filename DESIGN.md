@@ -128,27 +128,6 @@ components:
     rounded: '{rounded.full}'
     padding: 12px
 
-colors-dark:
-  primary: '#7FA383'
-  primary-fg: '#222720'
-  secondary: '#2E3830'
-  secondary-fg: '#C4D4C0'
-  tertiary: '#3D4F3E'
-  neutral: '#1A1F1A'
-  surface: '#222720'
-  surface-soft: '#2A2F28'
-  card: '#2A2F29'
-  on-surface: '#E8E4D8'
-  muted: '#2F342E'
-  muted-fg: '#909E8D'
-  border: '#3A3F39'
-  ring: '#7FA383'
-  error: '#E47868'
-  error-hover: '#C05544'
-  primary-hover: '#739777'
-  muted-hover: '#383D38'
-  shadow-soft: '0 1px 3px rgba(0,0,0,0.08), 0 4px 20px rgba(0,0,0,0.16)'
-
 icons:
   library: heroicons
   source: https://heroicons.com
@@ -171,7 +150,7 @@ colors, no dashboard clutter in the first viewport.
 
 UI copy is **Spanish (es-ES)**. Agent and design docs are English.
 
-Canonical token implementation: `src/styles/global.css` (`@theme` + `.dark`).
+Canonical token implementation: `src/styles/global.css` (`@theme`).
 
 ## Colors
 
@@ -194,8 +173,7 @@ message.
 Foreground tokens use the `-fg` suffix (`primary-fg`, `secondary-fg`, `muted-fg`),
 matching CSS custom properties and Tailwind utilities.
 
-A dark mode mirror exists under `.dark` — see [Dark Mode](#dark-mode). The
-landing may ship light-only initially; keep token overrides in CSS.
+The landing is **light-only**. There is no dark-mode token mirror in CSS.
 
 ## Typography
 
@@ -243,7 +221,7 @@ Depth via **tonal layers**, not stacked shadows:
 3. `card` — interactive or raised surfaces
 
 Use `shadow-soft` for floating surfaces only — diffuse, low-opacity,
-sage-tinted (light) or soft black (dark). Never harsh black shadows.
+sage-tinted. Never harsh black shadows.
 
 ## Shapes
 
@@ -272,14 +250,11 @@ Do **not** add the `heroicons` npm package.
 - Decorative SVGs: `aria-hidden="true"`
 - Icon-only controls: accessible name on the control, not the SVG
 
-## Dark Mode
+## Color scheme
 
-Tokens override under `.dark` on `<html>`. Implementation rules:
-
-- **Never use `dark:` Tailwind utilities.** Custom properties under `.dark`
-  make token classes adapt automatically.
-- Landing may start light-only; still keep `.dark` overrides in
-  `src/styles/global.css` for parity with the app.
+Light-only: `Layout` sets `<meta name="color-scheme" content="light">`.
+Do **not** use `dark:` Tailwind utilities or add a `.dark` token block unless
+product decides to ship a dark theme.
 
 ## Token rules (hard)
 

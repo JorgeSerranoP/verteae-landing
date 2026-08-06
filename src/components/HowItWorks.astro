@@ -1,5 +1,5 @@
 ---
-import { howItWorks } from '../data/copy';
+import { howItWorks } from '@/data/copy';
 ---
 
 <section
@@ -66,8 +66,9 @@ import { howItWorks } from '../data/copy';
 </section>
 
 <script>
-  import { $, $$ } from '../lib/dom';
-  import { gsap, prefersReducedMotion } from '../lib/gsap';
+  import { $, $$ } from '@/lib/dom';
+  import { gsap } from '@/lib/gsap';
+  import { prefersReducedMotion } from '@/lib/motion';
 
   function initHowItWorks() {
     const section = $('[data-how-it-works]');

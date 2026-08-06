@@ -1,5 +1,5 @@
 ---
-import { cookieConsent } from '../data/copy';
+import { cookieConsent } from '@/data/copy';
 ---
 
 <div
@@ -38,8 +38,8 @@ import { cookieConsent } from '../data/copy';
 </div>
 
 <script>
-  import { $ } from '../lib/dom';
-  import { prefersReducedMotion } from '../lib/gsap';
+  import { $ } from '@/lib/dom';
+  import { prefersReducedMotion } from '@/lib/motion';
 
   const STORAGE_KEY = 'verteae-cookie-consent';
   const SHOW_DELAY_MS = 600;

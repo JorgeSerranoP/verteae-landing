@@ -1,6 +1,6 @@
 ---
-import { APP_URL } from '../consts';
-import { close } from '../data/copy';
+import { APP_URL } from '@/consts';
+import { close } from '@/data/copy';
 import BrandLockup from './BrandLockup.astro';
 ---
 
@@ -45,9 +45,10 @@ import BrandLockup from './BrandLockup.astro';
 </section>
 
 <script>
-  import { trackAppCtaClick } from '../lib/analytics';
-  import { $ } from '../lib/dom';
-  import { gsap, prefersReducedMotion } from '../lib/gsap';
+  import { trackAppCtaClick } from '@/lib/analytics';
+  import { $ } from '@/lib/dom';
+  import { gsap } from '@/lib/gsap';
+  import { prefersReducedMotion } from '@/lib/motion';
 
   function initClose() {
     const section = $('[data-close]');
