@@ -1,10 +1,13 @@
 ---
-import { APP_URL } from '@/consts';
 import { product } from '@/data/copy';
 import { screenshots } from '@/data/screenshots';
-import { SCREENSHOT_DISPLAY, getOptimizedScreenshots } from '@/lib/screenshots';
-import PhoneMockup from '@/components/ui/PhoneMockup.astro';
+import { getOptimizedScreenshots } from '@/lib/screenshots';
 import ScreenshotLightbox from '@/components/overlays/ScreenshotLightbox.astro';
+import AppCta from '@/components/ui/AppCta.astro';
+import PhoneMockup from '@/components/ui/PhoneMockup.astro';
+import ScreenshotSlide from '@/components/ui/ScreenshotSlide.astro';
+import SectionGlow from '@/components/ui/SectionGlow.astro';
+import SrOnlyTranscript from '@/components/ui/SrOnlyTranscript.astro';
 
 const phoneShots = await getOptimizedScreenshots();
 ---
@@ -16,11 +19,7 @@ const phoneShots = await getOptimizedScreenshots();
   data-chapter="product"
   aria-labelledby="product-headline"
 >
-  <div
-    class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_100%,var(--color-surface)_0%,transparent_50%)]"
-    aria-hidden="true"
-  >
-  </div>
+  <SectionGlow at="50% 100%" tone="surface" fade={50} />
 
   <div
     class="relative flex h-dvh flex-col px-5 py-5 md:px-10 md:py-10 lg:px-16"
@@ -58,15 +57,7 @@ const phoneShots = await getOptimizedScreenshots();
           }
         </div>
 
-        <a
-          href={APP_URL}
-          class="bg-primary font-body text-body-md text-primary-fg hover:bg-primary-hover mt-5 inline-flex min-h-11 min-w-48 items-center justify-center rounded-xl px-8 py-3 font-medium transition-colors duration-150 md:mt-7 md:min-h-12"
-          data-product-cta
-          data-app-cta="product"
-          rel="noopener noreferrer"
-        >
-          {product.ctaLabel}
-        </a>
+        <AppCta placement="product" class="mt-5 md:mt-7" />
       </div>
 
       <div
@@ -89,28 +80,7 @@ const phoneShots = await getOptimizedScreenshots();
                   data-phone-slide-index={index}
                   data-phone-slide-label={shot.label}
                 >
-                  <div
-                    class="from-surface-soft via-card to-muted absolute inset-0 flex flex-col items-center justify-center gap-3 bg-linear-to-b px-6"
-                    data-phone-placeholder
-                    aria-hidden="true"
-                  >
-                    <span class="font-body text-label-caps tracking-caps text-muted-fg font-semibold uppercase">
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
-                    <span class="font-display text-title text-on-surface font-medium">
-                      {shot.label}
-                    </span>
-                  </div>
-                  <img
-                    alt=""
-                    width={SCREENSHOT_DISPLAY.width}
-                    height={SCREENSHOT_DISPLAY.height}
-                    class="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-300"
-                    data-phone-shot
-                    data-src={shot.src}
-                    data-srcset={shot.srcset}
-                    decoding="async"
-                  />
+                  <ScreenshotSlide shot={shot} index={index} variant="phone" />
                 </div>
               ))
             }
@@ -127,26 +97,17 @@ const phoneShots = await getOptimizedScreenshots();
     </div>
   </div>
 
-  <div class="sr-only">
-    <ol>
-      {
-        phoneShots.map((shot, index) => (
-          <li>
-            <p>
-              {String(index + 1).padStart(2, '0')} · {shot.label}
-            </p>
-            <p>{shot.caption}</p>
-          </li>
-        ))
-      }
-    </ol>
-  </div>
+  <SrOnlyTranscript
+    items={phoneShots.map((shot, index) => ({
+      lines: [`${String(index + 1).padStart(2, '0')} · ${shot.label}`, shot.caption],
+    }))}
+  />
 </section>
 
-<ScreenshotLightbox />
+<ScreenshotLightbox shots={phoneShots} />
 
 <script>
-  import { trackAppCtaClick, trackLightboxOpened } from '@/scripts/analytics';
+  import { trackLightboxOpened } from '@/scripts/analytics';
   import { ensureDeferredImage } from '@/scripts/deferred-image';
   import { $, $$ } from '@/scripts/dom';
   import { gsap } from '@/scripts/gsap';
@@ -155,9 +116,6 @@ const phoneShots = await getOptimizedScreenshots();
   function initProductChapter() {
     const section = $('[data-product-chapter]');
     if (!section) return;
-
-    const cta = $<HTMLAnchorElement>('[data-app-cta="product"]', section);
-    cta?.addEventListener('click', () => trackAppCtaClick('product'));
 
     const slides = $$('[data-phone-slide]', section);
     const captions = $$('[data-product-caption]', section);

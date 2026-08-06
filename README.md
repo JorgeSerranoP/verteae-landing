@@ -70,7 +70,7 @@ Same PostHog project as the app at [app.verteae.com](https://app.verteae.com) (s
 │   ├── assets/screenshots/ # App screenshots (optimized via astro:assets)
 │   ├── components/
 │   │   ├── chapters/       # Page sections (Hero…Closing)
-│   │   ├── ui/             # Brand*, PhoneMockup, SpineColumn
+│   │   ├── ui/             # Brand*, PhoneMockup, AppCta, SectionGlow, …
 │   │   ├── overlays/       # ScreenshotLightbox, CookieConsent
 │   │   ├── head/           # Seo, PostHog
 │   │   └── Footer.astro

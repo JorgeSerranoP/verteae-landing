@@ -1,7 +1,8 @@
 ---
-import { APP_URL } from '@/consts';
-import { brand, hero, product } from '@/data/copy';
+import { brand, hero } from '@/data/copy';
+import AppCta from '@/components/ui/AppCta.astro';
 import BrandLockup from '@/components/ui/BrandLockup.astro';
+import SectionGlow from '@/components/ui/SectionGlow.astro';
 ---
 
 <section
@@ -10,11 +11,7 @@ import BrandLockup from '@/components/ui/BrandLockup.astro';
   data-chapter="hero"
   aria-labelledby="hero-brand"
 >
-  <div
-    class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_50%,var(--color-surface-soft)_0%,transparent_62%)]"
-    aria-hidden="true"
-  >
-  </div>
+  <SectionGlow at="50% 50%" fade={62} />
 
   <div class="relative mx-auto flex min-h-dvh w-full max-w-4xl flex-col px-5 md:px-10 lg:px-16">
     <div class="flex flex-1 flex-col items-center justify-center py-16 md:py-20">
@@ -27,14 +24,7 @@ import BrandLockup from '@/components/ui/BrandLockup.astro';
       </div>
 
       <div class="mt-10 flex w-full flex-col items-center md:mt-12">
-        <a
-          href={APP_URL}
-          class="bg-primary font-body text-body-md text-primary-fg hover:bg-primary-hover inline-flex min-h-11 min-w-48 items-center justify-center rounded-xl px-8 py-3 font-medium transition-colors duration-150 md:min-h-12"
-          data-app-cta="hero"
-          rel="noopener noreferrer"
-        >
-          {product.ctaLabel}
-        </a>
+        <AppCta placement="hero" />
 
         <p class="font-body text-body-sm text-muted-fg mt-2.5 max-w-sm text-center text-pretty">
           {hero.nextStep}
@@ -109,15 +99,9 @@ import BrandLockup from '@/components/ui/BrandLockup.astro';
 </style>
 
 <script>
-  import { trackAppCtaClick } from '@/scripts/analytics';
   import { $ } from '@/scripts/dom';
   import { gsap } from '@/scripts/gsap';
   import { prefersReducedMotion } from '@/scripts/motion';
-
-  function initHeroCta() {
-    const cta = $<HTMLAnchorElement>('[data-app-cta="hero"]');
-    cta?.addEventListener('click', () => trackAppCtaClick('hero'));
-  }
 
   function initHeroScrollCue() {
     const cue = $<HTMLAnchorElement>('.hero-scroll-cue');
@@ -139,6 +123,5 @@ import BrandLockup from '@/components/ui/BrandLockup.astro';
     });
   }
 
-  initHeroCta();
   initHeroScrollCue();
 </script>

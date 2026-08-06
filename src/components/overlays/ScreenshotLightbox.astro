@@ -1,7 +1,12 @@
 ---
-import { SCREENSHOT_DISPLAY, getOptimizedScreenshots } from '@/lib/screenshots';
+import type { OptimizedScreenshot } from '@/lib/screenshots';
+import ScreenshotSlide from '@/components/ui/ScreenshotSlide.astro';
 
-const lightboxShots = await getOptimizedScreenshots();
+interface Props {
+  shots: OptimizedScreenshot[];
+}
+
+const { shots } = Astro.props;
 ---
 
 <dialog
@@ -58,27 +63,9 @@ const lightboxShots = await getOptimizedScreenshots();
       data-screenshot-lightbox-stage
     >
       {
-        lightboxShots.map((shot, index) => (
+        shots.map((shot, index) => (
           <div class="absolute inset-0" data-screenshot-lightbox-slide={index} hidden={index !== 0}>
-            <div
-              class="from-surface-soft via-card to-muted absolute inset-0 flex flex-col items-center justify-center gap-3 bg-linear-to-b px-6"
-              aria-hidden="true"
-            >
-              <span class="font-body text-label-caps tracking-caps text-muted-fg font-semibold uppercase">
-                {String(index + 1).padStart(2, '0')}
-              </span>
-              <span class="font-display text-title text-on-surface font-medium">{shot.label}</span>
-            </div>
-            <img
-              alt={shot.alt}
-              width={SCREENSHOT_DISPLAY.width}
-              height={SCREENSHOT_DISPLAY.height}
-              class="absolute inset-0 h-full w-full object-cover opacity-0"
-              data-screenshot-lightbox-shot
-              data-src={shot.src}
-              data-srcset={shot.srcset}
-              decoding="async"
-            />
+            <ScreenshotSlide shot={shot} index={index} alt={shot.alt} variant="lightbox" />
           </div>
         ))
       }
@@ -108,7 +95,7 @@ const lightboxShots = await getOptimizedScreenshots();
       data-screenshot-lightbox-counter
       aria-live="polite"
     >
-      1 / {lightboxShots.length}
+      1 / {shots.length}
     </p>
   </div>
 </dialog>

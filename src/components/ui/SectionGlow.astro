@@ -1,0 +1,17 @@
+---
+interface Props {
+  at: string;
+  tone?: 'surface' | 'surface-soft';
+  fade?: number;
+}
+
+const { at, tone = 'surface-soft', fade = 55 } = Astro.props;
+const color = tone === 'surface' ? 'var(--color-surface)' : 'var(--color-surface-soft)';
+---
+
+<div
+  class="pointer-events-none absolute inset-0"
+  style={`background-image: radial-gradient(ellipse at ${at}, ${color} 0%, transparent ${fade}%)`}
+  aria-hidden="true"
+>
+</div>

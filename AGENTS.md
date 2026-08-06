@@ -39,7 +39,7 @@ src/
   pages/index.astro          # Page composition only — import chapters, no heavy markup
   layouts/Layout.astro       # Document shell + global CSS + PostHog + CookieConsent
   components/chapters/       # Page sections (Hero…Closing)
-  components/ui/             # Reusable presentational UI (Brand*, Phone*, SpineColumn)
+  components/ui/             # Reusable UI (Brand*, Phone*, AppCta, SectionGlow, ScreenshotSlide, …)
   components/overlays/       # ScreenshotLightbox, CookieConsent
   components/head/           # Seo, PostHog
   components/Footer.astro
@@ -69,7 +69,7 @@ Client behavior lives in plain `<script>` blocks inside `.astro` components (bun
 
 - Edit Spanish copy in `src/data/copy.ts`, not hard-coded in templates when a string already lives there.
 - App/legal/SEO constants: `src/consts.ts`. Site origin: `astro.config` `site` (consumed as `Astro.site` for canonical/OG/sitemap).
-- Primary CTA label/copy should stay consistent and link to `APP_URL`.
+- Primary CTA label lives in `cta.label` (`src/data/copy.ts`) and links to `APP_URL` via `AppCta`.
 
 ### Design tokens
 
@@ -103,8 +103,8 @@ Consent-first product analytics via `posthog-js` (PostHog Cloud EU). Shared proj
 | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
 | `src/components/head/PostHog.astro`           | Loads & inits PostHog (`opt_out_capturing_by_default: true`, `disable_session_recording: true`, `cross_subdomain_cookie: true`) |
 | `src/components/overlays/CookieConsent.astro` | Non-blocking Accept/Reject banner; persists `granted`/`denied` in `localStorage` key `verteae-cookie-consent`                   |
-| `src/scripts/analytics.ts`                    | Typed helpers: `trackAppCtaClick`, `trackLightboxOpened`, `initChapterViewTracking`                                             |
-| `src/layouts/Layout.astro`                    | Mounts PostHog + CookieConsent; calls `initChapterViewTracking`                                                                 |
+| `src/scripts/analytics.ts`                    | Typed helpers: `trackAppCtaClick`, `trackLightboxOpened`, `initAppCtaTracking`, `initChapterViewTracking`                       |
+| `src/layouts/Layout.astro`                    | Mounts PostHog + CookieConsent; calls `initAppCtaTracking` + `initChapterViewTracking`                                          |
 
 Nothing is captured and no PostHog cookie is created until the visitor accepts. Session recording stays off (health/wellness product). Page views use PostHog’s automatic `$pageview` — there is no custom `landing_view` event.
 

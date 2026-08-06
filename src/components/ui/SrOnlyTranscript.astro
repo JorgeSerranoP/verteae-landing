@@ -1,0 +1,25 @@
+---
+interface Props {
+  items: { lines: string[] }[];
+  before?: string;
+  after?: string;
+}
+
+const { items, before, after } = Astro.props;
+---
+
+<div class="sr-only">
+  {before ? <p>{before}</p> : null}
+  <ol>
+    {
+      items.map((item) => (
+        <li>
+          {item.lines.map((line) => (
+            <p>{line}</p>
+          ))}
+        </li>
+      ))
+    }
+  </ol>
+  {after ? <p>{after}</p> : null}
+</div>

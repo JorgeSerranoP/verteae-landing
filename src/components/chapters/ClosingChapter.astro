@@ -1,7 +1,8 @@
 ---
-import { APP_URL } from '@/consts';
 import { close } from '@/data/copy';
+import AppCta from '@/components/ui/AppCta.astro';
 import BrandLockup from '@/components/ui/BrandLockup.astro';
+import SectionGlow from '@/components/ui/SectionGlow.astro';
 ---
 
 <section
@@ -11,11 +12,7 @@ import BrandLockup from '@/components/ui/BrandLockup.astro';
   data-chapter="close"
   aria-labelledby="close-brand"
 >
-  <div
-    class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_60%,var(--color-surface-soft)_0%,transparent_60%)]"
-    aria-hidden="true"
-  >
-  </div>
+  <SectionGlow at="50% 60%" fade={60} />
 
   <div
     class="relative flex min-h-[70dvh] flex-col items-center justify-center px-5 py-20 text-center md:min-h-[65dvh] md:px-8 md:py-24"
@@ -32,20 +29,11 @@ import BrandLockup from '@/components/ui/BrandLockup.astro';
       {close.headline}
     </p>
 
-    <a
-      href={APP_URL}
-      class="bg-primary font-body text-body-md text-primary-fg hover:bg-primary-hover mt-10 inline-flex min-h-14 min-w-56 items-center justify-center rounded-xl px-10 py-4 font-medium transition-colors duration-150 md:mt-12"
-      data-close-cta
-      data-app-cta="close"
-      rel="noopener noreferrer"
-    >
-      {close.ctaLabel}
-    </a>
+    <AppCta placement="close" class="mt-10 md:mt-12" />
   </div>
 </section>
 
 <script>
-  import { trackAppCtaClick } from '@/scripts/analytics';
   import { $ } from '@/scripts/dom';
   import { gsap } from '@/scripts/gsap';
   import { prefersReducedMotion } from '@/scripts/motion';
@@ -59,9 +47,6 @@ import BrandLockup from '@/components/ui/BrandLockup.astro';
     const cta = $('[data-close-cta]', section);
 
     if (!brandEl || !headline || !cta) return;
-
-    cta.addEventListener('click', () => trackAppCtaClick('close'));
-
     if (prefersReducedMotion()) return;
 
     gsap.set([brandEl, headline, cta], { opacity: 0, y: 18 });

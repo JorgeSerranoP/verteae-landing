@@ -1,0 +1,38 @@
+---
+import { SCREENSHOT_DISPLAY } from '@/data/screenshots';
+import type { OptimizedScreenshot } from '@/lib/screenshots';
+
+interface Props {
+  shot: OptimizedScreenshot;
+  index: number;
+  alt?: string;
+  variant?: 'phone' | 'lightbox';
+}
+
+const { shot, index, alt = '', variant = 'phone' } = Astro.props;
+---
+
+<div
+  class="from-surface-soft via-card to-muted absolute inset-0 flex flex-col items-center justify-center gap-3 bg-linear-to-b px-6"
+  data-phone-placeholder={variant === 'phone' ? '' : undefined}
+  aria-hidden="true"
+>
+  <span class="font-body text-label-caps tracking-caps text-muted-fg font-semibold uppercase">
+    {String(index + 1).padStart(2, '0')}
+  </span>
+  <span class="font-display text-title text-on-surface font-medium">{shot.label}</span>
+</div>
+<img
+  alt={alt}
+  width={SCREENSHOT_DISPLAY.width}
+  height={SCREENSHOT_DISPLAY.height}
+  class:list={[
+    'absolute inset-0 h-full w-full object-cover opacity-0',
+    variant === 'phone' ? 'transition-opacity duration-300' : '',
+  ]}
+  data-phone-shot={variant === 'phone' ? '' : undefined}
+  data-screenshot-lightbox-shot={variant === 'lightbox' ? '' : undefined}
+  data-src={shot.src}
+  data-srcset={shot.srcset}
+  decoding="async"
+/>

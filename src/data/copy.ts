@@ -99,9 +99,12 @@ export const dayRhythm = {
   ],
 } as const;
 
+export const cta = {
+  label: 'Empezar en la app',
+} as const;
+
 export const product = {
   headline: 'Así te acompaña en la app.',
-  ctaLabel: 'Empezar en la app',
   expandHint: 'Pulsa para ampliar',
 } as const;
 
@@ -151,7 +154,6 @@ export const capabilities = {
 
 export const close = {
   headline: 'Empieza donde estás.',
-  ctaLabel: 'Empezar en la app',
 } as const;
 
 export const footer = {

@@ -1,0 +1,28 @@
+---
+import { APP_URL } from '@/consts';
+import { cta } from '@/data/copy';
+import type { AppCtaPlacement } from '@/scripts/analytics';
+
+interface Props {
+  placement: AppCtaPlacement;
+  class?: string;
+}
+
+const { placement, class: className } = Astro.props;
+---
+
+<a
+  href={APP_URL}
+  class:list={[
+    'bg-primary font-body text-body-md text-primary-fg hover:bg-primary-hover inline-flex items-center justify-center rounded-xl font-medium transition-colors duration-150',
+    placement === 'close'
+      ? 'min-h-14 min-w-56 px-10 py-4'
+      : 'min-h-11 min-w-48 px-8 py-3 md:min-h-12',
+    className,
+  ]}
+  data-app-cta={placement}
+  data-close-cta={placement === 'close' ? '' : undefined}
+  rel="noopener noreferrer"
+>
+  {cta.label}
+</a>

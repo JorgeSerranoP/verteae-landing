@@ -32,5 +32,3 @@ export async function getOptimizedScreenshots(): Promise<OptimizedScreenshot[]> 
     }),
   );
 }
-
-export { SCREENSHOT_DISPLAY };

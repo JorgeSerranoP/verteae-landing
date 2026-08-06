@@ -1,5 +1,7 @@
 ---
 import { dayRhythm } from '@/data/copy';
+import SectionGlow from '@/components/ui/SectionGlow.astro';
+import SrOnlyTranscript from '@/components/ui/SrOnlyTranscript.astro';
 
 const sceneCount = dayRhythm.scenes.length;
 const pinEnd = `${Math.round(45 + sceneCount * 40 + 30)}%`;
@@ -13,11 +15,7 @@ const pinEnd = `${Math.round(45 + sceneCount * 40 + 30)}%`;
   data-chapter="day"
   aria-labelledby="day-headline"
 >
-  <div
-    class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,var(--color-surface)_0%,transparent_55%)]"
-    aria-hidden="true"
-  >
-  </div>
+  <SectionGlow at="50% 40%" tone="surface" />
 
   <div
     class="relative flex h-dvh flex-col justify-center overflow-hidden px-5 py-10 md:px-10 md:py-12 lg:px-16"
@@ -101,21 +99,17 @@ const pinEnd = `${Math.round(45 + sceneCount * 40 + 30)}%`;
     </div>
   </div>
 
-  <div class="sr-only">
-    <p>{dayRhythm.support}</p>
-    <ol>
-      {
-        dayRhythm.scenes.map((scene) => (
-          <li>
-            <p>{dayRhythm.momentLabels.find((moment) => moment.id === scene.moment)?.label}</p>
-            <p>{scene.title}</p>
-            <p>{scene.support}</p>
-          </li>
-        ))
-      }
-    </ol>
-    <p>{dayRhythm.bridge}</p>
-  </div>
+  <SrOnlyTranscript
+    before={dayRhythm.support}
+    after={dayRhythm.bridge}
+    items={dayRhythm.scenes.map((scene) => ({
+      lines: [
+        dayRhythm.momentLabels.find((moment) => moment.id === scene.moment)?.label ?? '',
+        scene.title,
+        scene.support,
+      ].filter(Boolean),
+    }))}
+  />
 </section>
 
 <script>
