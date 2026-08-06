@@ -10,15 +10,18 @@ const vertebrae = [
 ---
 
 <div
-  class="spine-column flex flex-col items-center"
+  class="spine-column relative flex flex-col items-center"
   data-spine-column
   aria-hidden="true"
   style="gap: var(--spine-gap, 0.65rem)"
 >
+  <span
+    class="bg-primary pointer-events-none absolute inset-y-0 left-1/2 w-px origin-center"
+    data-spine-axis></span>
   {
     vertebrae.map((v, i) => (
       <span
-        class="bg-primary block h-6 w-14 origin-center rounded-full will-change-transform md:h-12 md:w-28 lg:w-32"
+        class="bg-primary relative z-10 block h-6 w-14 origin-center rounded-full will-change-transform md:h-12 md:w-28 lg:w-32"
         data-vertebra={i}
         data-x={v.x}
         data-rotate={v.rotate}
