@@ -11,12 +11,13 @@ type Props = {
 
 const { as: Tag = 'h1', size = 'hero', id, accessibleExtra } = Astro.props;
 const markSize = size === 'hero' ? 'xl' : 'lg';
+const isHero = size === 'hero';
 ---
 
 <div
   class:list={[
-    'flex flex-row items-center justify-center',
-    size === 'hero' ? 'gap-5 md:gap-7' : 'gap-4 md:gap-5',
+    'flex items-center justify-center',
+    isHero ? 'flex-col gap-3 md:flex-row md:gap-7' : 'flex-row gap-4 md:gap-5',
   ]}
   data-brand-lockup={size}
 >
@@ -24,11 +25,11 @@ const markSize = size === 'hero' ? 'xl' : 'lg';
     id={id}
     class:list={[
       'font-display tracking-display text-on-surface font-medium',
-      size === 'hero' ? 'text-display-xl' : 'text-display-lg',
+      isHero ? 'text-display-xl order-2 md:order-1' : 'text-display-lg',
     ]}
   >
     {brand.name}
     {accessibleExtra ? <span class="sr-only"> — {accessibleExtra}</span> : null}
   </Tag>
-  <BrandMark size={markSize} />
+  <BrandMark class={isHero ? 'order-1 md:order-2' : ''} size={markSize} />
 </div>

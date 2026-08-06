@@ -1,6 +1,6 @@
 export const brand = {
   name: 'Verteae',
-  tagline: 'Una app de rutinas breves para cuidar tu postura y movilidad en el día a día.',
+  tagline: 'Una app de rutinas breves para cuidar tu\u00A0postura y movilidad en el día a día.',
   h1Extra: 'app de postura y movilidad con rutinas breves',
 } as const;
 
@@ -20,13 +20,13 @@ export const spineBeats = [
     id: 'compress',
     headline: 'El día te comprime.',
     support:
-      'Horas delante de la pantalla. Hombros adelante. La espalda se encoge sin pedirlo. No es falta de fuerza: es el ritmo del día acumulándose, poco a poco, en el cuerpo.',
+      'Horas delante de la pantalla. Hombros adelante. La espalda se encoge sin pedirlo. No es falta de\u00A0fuerza: es el ritmo del día acumulándose, poco a poco, en el cuerpo.',
   },
   {
     id: 'enough',
     headline: 'Unos minutos bastan.',
     support:
-      'No hace falta vaciar la agenda ni montar un ritual largo. Una pausa breve —en el escritorio, entre reuniones, donde ya estás— basta para devolver espacio a la espalda y aflojar lo que el día aprieta.',
+      'No hace falta vaciar la agenda ni montar un\u00A0ritual largo. Una pausa breve —en el escritorio, entre reuniones, donde ya estás— basta para\u00A0devolver espacio a la espalda y aflojar lo que el\u00A0día aprieta.',
   },
   {
     id: 'promise',
@@ -39,7 +39,7 @@ export const spineBeats = [
 export const dayRhythm = {
   headline: 'En tu día real.',
   support:
-    'Verteae encaja en tres momentos del día —mañana, mediodía y noche— donde una pausa corta puede caber sin pedir otro estilo de vida. No es un programa que cumplir: son huecos posibles, las veces que quieras.',
+    'Verteae encaja en tres momentos del día —mañana, mediodía y noche— donde una pausa corta puede caber sin pedir otro estilo de vida. No es un programa que cumplir: son huecos posibles, las\u00A0veces que quieras.',
   bridge: 'Y la app te acompaña en esos huecos.',
   momentLabels: [
     { id: 'morning', label: 'Mañana' },
@@ -59,7 +59,7 @@ export const dayRhythm = {
       moment: 'morning',
       title: 'Entrar sin acumular desde el principio.',
       support:
-        'Cuando empiezas lo de siempre, el cuerpo ya está tomando forma. Unos minutos aquí no son un ritual perfecto: son empezar un poco más alineado, sin pedirte una mañana ideal.',
+        'Cuando empiezas lo de siempre, el\u00A0cuerpo ya está tomando forma. Unos minutos aquí no son un ritual perfecto: son empezar un poco más alineado, sin\u00A0pedirte una\u00A0mañana ideal.',
     },
     {
       id: 'midday-hold',
@@ -85,14 +85,14 @@ export const dayRhythm = {
     {
       id: 'evening-close',
       moment: 'evening',
-      title: 'Al cerrar lo que el día pidió.',
+      title: 'Al cerrar lo que el\u00A0día pidió.',
       support:
-        'Apagar la pantalla, llegar a casa, sentarte por fin. Es el momento de soltar lo acumulado —no con prisa ni con marca personal, solo con un cierre que el cuerpo entienda.',
+        'Apagar la pantalla, llegar a casa, sentarte por fin. Es el momento de soltar lo\u00A0acumulado —no con prisa ni con marca personal, solo con un cierre que el\u00A0cuerpo entienda.',
     },
     {
       id: 'evening-rest',
       moment: 'evening',
-      title: 'Descargar sin pedirte más.',
+      title: 'Descargar sin\u00A0pedirte más.',
       support:
         'La noche no tiene que ser otro entrenamiento. Unos minutos calmados para dejar la jornada en el cuerpo y entrar en el descanso un poco más suelto.',
     },
@@ -106,36 +106,36 @@ export const product = {
 } as const;
 
 export const howItWorks = {
-  headline: 'Cómo es una pausa.',
+  headline: 'Cómo es una\u00A0pausa.',
   support:
-    'No es un programa que montar. Es un gesto breve: abres la app, sigues unos minutos y vuelves al día.',
+    'No es un programa que montar. Es un\u00A0gesto breve: abres la app, sigues unos minutos y\u00A0vuelves al día.',
   stepsHeadline: 'El gesto',
   steps: [
     {
       id: 'open',
       title: 'Abres donde ya estás.',
       support:
-        'En el móvil, en un hueco real del día. Sin prepararte un escenario: la pausa empieza donde te encuentras.',
+        'En el móvil, en un hueco real del día. Sin\u00A0prepararte un escenario: la pausa empieza donde te encuentras.',
     },
     {
       id: 'move',
       title: 'Unos minutos, paso a paso.',
       support:
-        'Una rutina corta te guía el gesto. Minutos, no una sesión larga: lo justo para devolver espacio a la espalda y aflojar lo acumulado.',
+        'Una rutina corta te guía el gesto. Minutos, no una sesión larga: lo justo para\u00A0devolver espacio a la espalda y aflojar lo acumulado.',
     },
     {
       id: 'return',
       title: 'Sigues con lo tuyo.',
       support:
-        'Cierras con calma y el día continúa. El cuidado no te pide otro proyecto: solo un momento y volver.',
+        'Cierras con calma y el día continúa. El\u00A0cuidado no te pide otro proyecto: solo un\u00A0momento y volver.',
     },
   ],
 } as const;
 
 export const includes = {
-  headline: 'Hecha para el día real.',
+  headline: 'Hecha para el día\u00A0real.',
   support:
-    'Alrededor de esa pausa, Verteae te acompaña sin fricción: avisos, opciones y acceso cuando los necesitas.',
+    'Alrededor de esa pausa, Verteae te acompaña sin fricción: avisos, opciones y\u00A0acceso cuando los necesitas.',
   tags: [
     'Recordatorios a tu medida',
     'Rutinas por grupo',
@@ -146,7 +146,7 @@ export const includes = {
     'Un vistazo a tu semana',
   ],
   weave:
-    'Te avisa los días y a la hora que elijas; eliges rutina por grupo según el cuerpo hoy; las sesiones caben en minutos. Empiezas sin cuenta —opcional solo si quieres no perder avance en otro dispositivo—, puedes instalarla en el móvil, usarla sin conexión y mirar la semana con calma, sin marcador ni culpa.',
+    'Te avisa los días y a la hora que elijas; eliges rutina por grupo según el cuerpo hoy; las\u00A0sesiones caben en minutos. Empiezas sin\u00A0cuenta —opcional solo si\u00A0quieres no perder avance en otro dispositivo—, puedes instalarla en el\u00A0móvil, usarla sin conexión y\u00A0mirar la\u00A0semana con calma, sin marcador ni culpa.',
 } as const;
 
 export const close = {

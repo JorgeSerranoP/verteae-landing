@@ -83,9 +83,9 @@ typography:
     letterSpacing: 0.01em
   label-caps:
     fontFamily: Figtree
-    fontSize: 11px
+    fontSize: 13px
     fontWeight: 600
-    lineHeight: 1
+    lineHeight: 1.2
     letterSpacing: 0.14em
 
 rounded:
@@ -212,12 +212,12 @@ Scale (CSS → utility):
 | --------------------------------- | -------------- | ------------------------------- |
 | `display-xl`                      | 68px           | Hero brand (`BrandLockup` hero) |
 | `display-lg`                      | 56px           | Large brand lockup              |
-| `display`                         | 40px           | Section titles                  |
-| `headline-lg`                     | 32px           | Large headlines                 |
-| `headline-md`                     | 22px           | Mid headlines                   |
+| `display`                         | 40px           | Section titles (chapter `h2`)   |
+| `headline-lg`                     | 32px           | Large headlines / scene titles  |
+| `headline-md`                     | 22px           | Mid headlines / step titles     |
 | `title`                           | 18px           | Smaller titles                  |
 | `body-lg` / `body-md` / `body-sm` | 17 / 15 / 13px | Body                            |
-| `label` / `label-caps`            | 13 / 11px      | UI labels                       |
+| `label` / `label-caps`            | 13 / 13px      | UI labels                       |
 
 Never use serif. Never mix more than two weights per section. Body copy never
 below 13px.
