@@ -3,8 +3,8 @@ import { APP_URL } from '@/consts';
 import { product } from '@/data/copy';
 import { screenshots } from '@/data/screenshots';
 import { SCREENSHOT_DISPLAY, getOptimizedScreenshots } from '@/lib/screenshots';
-import PhoneMockup from './PhoneMockup.astro';
-import ScreenshotLightbox from './ScreenshotLightbox.astro';
+import PhoneMockup from '@/components/ui/PhoneMockup.astro';
+import ScreenshotLightbox from '@/components/overlays/ScreenshotLightbox.astro';
 
 const phoneShots = await getOptimizedScreenshots();
 ---
@@ -146,11 +146,11 @@ const phoneShots = await getOptimizedScreenshots();
 <ScreenshotLightbox />
 
 <script>
-  import { trackAppCtaClick, trackLightboxOpened } from '@/lib/analytics';
-  import { ensureDeferredImage } from '@/lib/deferred-image';
-  import { $, $$ } from '@/lib/dom';
-  import { gsap } from '@/lib/gsap';
-  import { prefersReducedMotion } from '@/lib/motion';
+  import { trackAppCtaClick, trackLightboxOpened } from '@/scripts/analytics';
+  import { ensureDeferredImage } from '@/scripts/deferred-image';
+  import { $, $$ } from '@/scripts/dom';
+  import { gsap } from '@/scripts/gsap';
+  import { prefersReducedMotion } from '@/scripts/motion';
 
   function initProductChapter() {
     const section = $('[data-product-chapter]');

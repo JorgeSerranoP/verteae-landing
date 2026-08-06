@@ -1,6 +1,6 @@
 ---
 import { spineBeats } from '@/data/copy';
-import SpineColumn from './SpineColumn.astro';
+import SpineColumn from '@/components/ui/SpineColumn.astro';
 ---
 
 <section
@@ -74,9 +74,9 @@ import SpineColumn from './SpineColumn.astro';
 </section>
 
 <script>
-  import { $, $$ } from '@/lib/dom';
-  import { gsap } from '@/lib/gsap';
-  import { prefersReducedMotion } from '@/lib/motion';
+  import { $, $$ } from '@/scripts/dom';
+  import { gsap } from '@/scripts/gsap';
+  import { prefersReducedMotion } from '@/scripts/motion';
 
   function initSpineChapter() {
     const section = $('[data-spine-chapter]');

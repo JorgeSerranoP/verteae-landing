@@ -1,7 +1,7 @@
 ---
 import { APP_URL } from '@/consts';
 import { brand, hero, product } from '@/data/copy';
-import BrandLockup from './BrandLockup.astro';
+import BrandLockup from '@/components/ui/BrandLockup.astro';
 ---
 
 <section
@@ -109,10 +109,10 @@ import BrandLockup from './BrandLockup.astro';
 </style>
 
 <script>
-  import { trackAppCtaClick } from '@/lib/analytics';
-  import { $ } from '@/lib/dom';
-  import { gsap } from '@/lib/gsap';
-  import { prefersReducedMotion } from '@/lib/motion';
+  import { trackAppCtaClick } from '@/scripts/analytics';
+  import { $ } from '@/scripts/dom';
+  import { gsap } from '@/scripts/gsap';
+  import { prefersReducedMotion } from '@/scripts/motion';
 
   function initHeroCta() {
     const cta = $<HTMLAnchorElement>('[data-app-cta="hero"]');

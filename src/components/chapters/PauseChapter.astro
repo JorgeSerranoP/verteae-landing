@@ -1,13 +1,13 @@
 ---
-import { howItWorks } from '@/data/copy';
+import { pause } from '@/data/copy';
 ---
 
 <section
-  id="como-funciona"
+  id="pausa"
   class="relative overflow-hidden"
-  data-how-it-works
-  data-chapter="how_it_works"
-  aria-labelledby="how-headline"
+  data-pause
+  data-chapter="pause"
+  aria-labelledby="pause-headline"
 >
   <div
     class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,var(--color-surface-soft)_0%,transparent_50%)]"
@@ -17,31 +17,31 @@ import { howItWorks } from '@/data/copy';
 
   <div
     class="relative mx-auto w-full max-w-3xl px-5 py-20 md:max-w-4xl md:px-10 md:py-28 lg:px-16"
-    data-how-surface
+    data-pause-surface
   >
-    <header class="max-w-2xl" data-how-intro>
+    <header class="max-w-2xl" data-pause-intro>
       <h2
-        id="how-headline"
+        id="pause-headline"
         class="font-display text-display tracking-display text-on-surface font-medium text-balance"
       >
-        {howItWorks.headline}
+        {pause.headline}
       </h2>
       <p class="font-body text-body-lg text-muted-fg mt-5 max-w-xl text-pretty">
-        {howItWorks.support}
+        {pause.support}
       </p>
     </header>
 
-    <div class="mt-14 md:mt-16" data-how-steps-block>
+    <div class="mt-14 md:mt-16" data-pause-steps-block>
       <p
         class="font-body text-label-caps tracking-caps text-primary font-semibold uppercase"
-        data-how-steps-label
+        data-pause-steps-label
       >
-        {howItWorks.stepsHeadline}
+        {pause.stepsHeadline}
       </p>
-      <ol class="mt-8 flex list-none flex-col gap-10 p-0 md:gap-12" data-how-steps>
+      <ol class="mt-8 flex list-none flex-col gap-10 p-0 md:gap-12" data-pause-steps>
         {
-          howItWorks.steps.map((step, index) => (
-            <li class="md:grid md:grid-cols-[4rem_1fr] md:gap-8" data-how-step={step.id}>
+          pause.steps.map((step, index) => (
+            <li class="md:grid md:grid-cols-[4rem_1fr] md:gap-8" data-pause-step={step.id}>
               <p
                 class="font-display text-headline-lg tracking-headline text-primary md:text-display font-medium"
                 aria-hidden="true"
@@ -66,18 +66,18 @@ import { howItWorks } from '@/data/copy';
 </section>
 
 <script>
-  import { $, $$ } from '@/lib/dom';
-  import { gsap } from '@/lib/gsap';
-  import { prefersReducedMotion } from '@/lib/motion';
+  import { $, $$ } from '@/scripts/dom';
+  import { gsap } from '@/scripts/gsap';
+  import { prefersReducedMotion } from '@/scripts/motion';
 
-  function initHowItWorks() {
-    const section = $('[data-how-it-works]');
+  function initPause() {
+    const section = $('[data-pause]');
     if (!section) return;
 
-    const intro = $('[data-how-intro]', section);
-    const stepsBlock = $('[data-how-steps-block]', section);
-    const stepsLabel = $('[data-how-steps-label]', section);
-    const steps = $$('[data-how-step]', section);
+    const intro = $('[data-pause-intro]', section);
+    const stepsBlock = $('[data-pause-steps-block]', section);
+    const stepsLabel = $('[data-pause-steps-label]', section);
+    const steps = $$('[data-pause-step]', section);
 
     if (!intro || !stepsBlock || !stepsLabel || !steps.length) return;
     if (prefersReducedMotion()) return;
@@ -110,5 +110,5 @@ import { howItWorks } from '@/data/copy';
     });
   }
 
-  initHowItWorks();
+  initPause();
 </script>

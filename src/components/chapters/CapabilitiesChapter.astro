@@ -1,5 +1,5 @@
 ---
-import { includes } from '@/data/copy';
+import { capabilities } from '@/data/copy';
 
 const tagMotion = [
   '-rotate-2 -translate-x-1.5 translate-y-1 md:-rotate-1 md:translate-x-0 md:translate-y-0.5',
@@ -11,11 +11,11 @@ const tagMotion = [
 ---
 
 <section
-  id="incluye"
+  id="capacidades"
   class="relative overflow-hidden"
-  data-includes
-  data-chapter="includes"
-  aria-labelledby="includes-headline"
+  data-capabilities
+  data-chapter="capabilities"
+  aria-labelledby="capabilities-headline"
 >
   <div
     class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_80%,var(--color-surface)_0%,transparent_55%)]"
@@ -25,27 +25,27 @@ const tagMotion = [
 
   <div
     class="relative mx-auto w-full max-w-3xl px-5 py-20 md:max-w-4xl md:px-10 md:py-28 lg:px-16"
-    data-includes-surface
+    data-capabilities-surface
   >
-    <header class="max-w-2xl" data-includes-intro>
+    <header class="max-w-2xl" data-capabilities-intro>
       <h2
-        id="includes-headline"
+        id="capabilities-headline"
         class="font-display text-display tracking-display text-on-surface font-medium text-balance"
       >
-        {includes.headline}
+        {capabilities.headline}
       </h2>
       <p class="font-body text-body-lg text-muted-fg mt-5 max-w-xl text-pretty">
-        {includes.support}
+        {capabilities.support}
       </p>
     </header>
 
     <ul
       class="mt-10 flex list-none flex-wrap justify-center gap-x-2 gap-y-3 p-0 md:mt-12 md:justify-start md:gap-3"
-      data-includes-tags
+      data-capabilities-tags
       aria-label="Qué incluye Verteae"
     >
       {
-        includes.tags.map((tag, index) => (
+        capabilities.tags.map((tag, index) => (
           <li>
             <span
               class:list={[
@@ -62,26 +62,26 @@ const tagMotion = [
 
     <p
       class="font-body text-body-lg text-muted-fg mt-8 max-w-2xl text-pretty md:mt-10"
-      data-includes-weave
+      data-capabilities-weave
     >
-      {includes.weave}
+      {capabilities.weave}
     </p>
   </div>
 </section>
 
 <script>
-  import { $, $$ } from '@/lib/dom';
-  import { gsap } from '@/lib/gsap';
-  import { prefersReducedMotion } from '@/lib/motion';
+  import { $, $$ } from '@/scripts/dom';
+  import { gsap } from '@/scripts/gsap';
+  import { prefersReducedMotion } from '@/scripts/motion';
 
-  function initIncludes() {
-    const section = $('[data-includes]');
+  function initCapabilities() {
+    const section = $('[data-capabilities]');
     if (!section) return;
 
-    const intro = $('[data-includes-intro]', section);
-    const tags = $('[data-includes-tags]', section);
+    const intro = $('[data-capabilities-intro]', section);
+    const tags = $('[data-capabilities-tags]', section);
     const chips = tags ? $$('li', tags) : [];
-    const weave = $('[data-includes-weave]', section);
+    const weave = $('[data-capabilities-weave]', section);
 
     if (!intro || !tags || !chips.length || !weave) return;
     if (prefersReducedMotion()) return;
@@ -104,5 +104,5 @@ const tagMotion = [
     tl.to(weave, { opacity: 1, y: 0, duration: 0.55 }, '-=0.15');
   }
 
-  initIncludes();
+  initCapabilities();
 </script>

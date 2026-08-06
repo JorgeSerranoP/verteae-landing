@@ -14,7 +14,7 @@ alwaysApply: true
 ## Teaching / explanations
 
 - Explain Astro concepts, project structure, and “why we did this” only in chat — never as code comments or long docstrings.
-- When comparing frameworks to help the user understand, use **Angular** (not React/Vue). Useful mappings: routes ↔ `src/pages/`, `@Input()` ↔ `Astro.props`, layout/`router-outlet` ↔ `Layout` + `<slot />`, services ↔ plain TS modules in `src/lib` or `src/data`.
+- When comparing frameworks to help the user understand, use **Angular** (not React/Vue). Useful mappings: routes ↔ `src/pages/`, `@Input()` ↔ `Astro.props`, layout/`router-outlet` ↔ `Layout` + `<slot />`, services ↔ plain TS modules in `src/scripts`, `src/lib`, or `src/data`.
 
 ## Scope of explanations
 

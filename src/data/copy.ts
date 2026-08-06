@@ -105,7 +105,7 @@ export const product = {
   expandHint: 'Pulsa para ampliar',
 } as const;
 
-export const howItWorks = {
+export const pause = {
   headline: 'Cómo es una\u00A0pausa.',
   support:
     'No es un programa que montar. Es un\u00A0gesto breve: abres la app, sigues unos minutos y\u00A0vuelves al día.',
@@ -132,7 +132,7 @@ export const howItWorks = {
   ],
 } as const;
 
-export const includes = {
+export const capabilities = {
   headline: 'Hecha para el día\u00A0real.',
   support:
     'Alrededor de esa pausa, Verteae te acompaña sin fricción: avisos, opciones y\u00A0acceso cuando los necesitas.',

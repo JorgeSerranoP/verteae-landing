@@ -38,18 +38,20 @@ Git hooks (`.githooks/`): pre-commit formats staged files with Prettier; pre-pus
 src/
   pages/index.astro          # Page composition only — import chapters, no heavy markup
   layouts/Layout.astro       # Document shell + global CSS + PostHog + CookieConsent
-  components/                # Section chapters + shared UI (Brand*, Phone*, Seo, lightbox)
-  components/PostHog.astro   # PostHog loader/init (PUBLIC_POSTHOG_* env)
-  components/CookieConsent.astro  # Non-blocking Accept/Reject consent banner
+  components/chapters/       # Page sections (Hero…Closing)
+  components/ui/             # Reusable presentational UI (Brand*, Phone*, SpineColumn)
+  components/overlays/       # ScreenshotLightbox, CookieConsent
+  components/head/           # Seo, PostHog
+  components/Footer.astro
   data/copy.ts               # All marketing copy (Spanish)
   data/screenshots.ts        # Screenshot metadata + imports from src/assets/screenshots/
   consts.ts                  # APP_URL, LEGAL, SEO
-  lib/gsap.ts                # GSAP + ScrollTrigger/ScrollToPlugin registration
-  lib/motion.ts              # prefersReducedMotion() (no GSAP dependency)
-  lib/dom.ts                 # $/$$ query helpers for client scripts
-  lib/screenshots.ts         # getImage() optimization for product screenshots
-  lib/deferred-image.ts      # Lazy reveal helper for screenshot <img>
-  lib/analytics.ts           # Typed PostHog helpers (CTA, lightbox, chapter views)
+  lib/screenshots.ts         # Build-time getImage() optimization for product screenshots
+  scripts/gsap.ts            # GSAP + ScrollTrigger/ScrollToPlugin registration
+  scripts/motion.ts          # prefersReducedMotion() (no GSAP dependency)
+  scripts/dom.ts             # $/$$ query helpers for client scripts
+  scripts/deferred-image.ts  # Lazy reveal helper for screenshot <img>
+  scripts/analytics.ts       # Typed PostHog helpers (CTA, lightbox, chapter views)
   styles/global.css          # @theme tokens, fonts, a11y base
 public/                      # Favicons, OG image, local WOFF2 fonts, static SVGs
 docs/landing-guion.md        # Narrative / scroll storyboard
@@ -57,9 +59,9 @@ DESIGN.md                    # Full design-system source of truth
 .env.example                 # PUBLIC_POSTHOG_PROJECT_TOKEN, PUBLIC_POSTHOG_HOST
 ```
 
-Page flow (`src/pages/index.astro`): Hero → Spine → Day → Product → HowItWorks → Includes → Close → Footer.
+Page flow (`src/pages/index.astro`): Hero → Spine → Day → Product → Pause → Capabilities → Closing → Footer.
 
-Client behavior lives in plain `<script>` blocks inside `.astro` components (bundled by Astro — not framework islands). Import shared helpers with the `@/*` → `src/*` path alias. Register GSAP only via `src/lib/gsap.ts`.
+Client behavior lives in plain `<script>` blocks inside `.astro` components (bundled by Astro — not framework islands). Import shared helpers with the `@/*` → `src/*` path alias. Client modules live in `src/scripts/`; build-only helpers in `src/lib/`. Register GSAP only via `src/scripts/gsap.ts`.
 
 ## Conventions
 
@@ -82,7 +84,7 @@ Canonical rules: [DESIGN.md](./DESIGN.md) and `.github/instructions/design.instr
 
 ### Motion
 
-- Prefer transforms/opacity; respect `prefersReducedMotion()` from `src/lib/motion.ts`.
+- Prefer transforms/opacity; respect `prefersReducedMotion()` from `src/scripts/motion.ts`.
 - Scroll-linked sections use ScrollTrigger; reduced-motion paths must remain readable without pinning/scrub.
 - Skills under `.agents/skills/gsap-*` when changing animation code.
 
@@ -90,34 +92,34 @@ Canonical rules: [DESIGN.md](./DESIGN.md) and `.github/instructions/design.instr
 
 - TypeScript strict; prefer `as const` data modules.
 - Comments only for non-obvious constraints — never teach Astro/architecture in code comments.
-- Explain Astro concepts in chat only; when comparing frameworks for the learner, use **Angular** mappings (routes ↔ `src/pages/`, props ↔ `Astro.props`, layout/slot ↔ `Layout` + `<slot />`, services ↔ `src/lib` / `src/data`).
+- Explain Astro concepts in chat only; when comparing frameworks for the learner, use **Angular** mappings (routes ↔ `src/pages/`, props ↔ `Astro.props`, layout/slot ↔ `Layout` + `<slot />`, services ↔ `src/scripts` / `src/lib` / `src/data`).
 - Pace explanations; the human is learning Astro and prefers step-by-step work with stops.
 
 ### Analytics (PostHog)
 
 Consent-first product analytics via `posthog-js` (PostHog Cloud EU). Shared project with the Angular app on `app.verteae.com`. Env: `PUBLIC_POSTHOG_PROJECT_TOKEN`, `PUBLIC_POSTHOG_HOST` (see `.env.example`; never commit `.env`).
 
-| Piece                                | Role                                                                                                                            |
-| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
-| `src/components/PostHog.astro`       | Loads & inits PostHog (`opt_out_capturing_by_default: true`, `disable_session_recording: true`, `cross_subdomain_cookie: true`) |
-| `src/components/CookieConsent.astro` | Non-blocking Accept/Reject banner; persists `granted`/`denied` in `localStorage` key `verteae-cookie-consent`                   |
-| `src/lib/analytics.ts`               | Typed helpers: `trackAppCtaClick`, `trackLightboxOpened`, `initChapterViewTracking`                                             |
-| `src/layouts/Layout.astro`           | Mounts PostHog + CookieConsent; calls `initChapterViewTracking`                                                                 |
+| Piece                                         | Role                                                                                                                            |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `src/components/head/PostHog.astro`           | Loads & inits PostHog (`opt_out_capturing_by_default: true`, `disable_session_recording: true`, `cross_subdomain_cookie: true`) |
+| `src/components/overlays/CookieConsent.astro` | Non-blocking Accept/Reject banner; persists `granted`/`denied` in `localStorage` key `verteae-cookie-consent`                   |
+| `src/scripts/analytics.ts`                    | Typed helpers: `trackAppCtaClick`, `trackLightboxOpened`, `initChapterViewTracking`                                             |
+| `src/layouts/Layout.astro`                    | Mounts PostHog + CookieConsent; calls `initChapterViewTracking`                                                                 |
 
 Nothing is captured and no PostHog cookie is created until the visitor accepts. Session recording stays off (health/wellness product). Page views use PostHog’s automatic `$pageview` — there is no custom `landing_view` event.
 
-Custom events (snake_case names; extend via `src/lib/analytics.ts`, do not call `posthog.capture` ad hoc from components):
+Custom events (snake_case names; extend via `src/scripts/analytics.ts`, do not call `posthog.capture` ad hoc from components):
 
-| Event             | Properties                                                                                      |
-| ----------------- | ----------------------------------------------------------------------------------------------- |
-| `app_cta_clicked` | `placement`: `'hero' \| 'product' \| 'close'`                                                   |
-| `lightbox_opened` | `screenshot_index`                                                                              |
-| `chapter_viewed`  | `chapter`: `'hero' \| 'spine' \| 'day' \| 'product' \| 'how_it_works' \| 'includes' \| 'close'` |
+| Event             | Properties                                                                                   |
+| ----------------- | -------------------------------------------------------------------------------------------- |
+| `app_cta_clicked` | `placement`: `'hero' \| 'product' \| 'close'`                                                |
+| `lightbox_opened` | `screenshot_index`                                                                           |
+| `chapter_viewed`  | `chapter`: `'hero' \| 'spine' \| 'day' \| 'product' \| 'pause' \| 'capabilities' \| 'close'` |
 
 ## Do not
 
 - Do not add React/Vue/Svelte, SSR adapters, APIs, databases, or auth unless explicitly requested.
-- Do not add a second analytics SDK or parallel tracker — extend the existing PostHog layer (`PostHog.astro`, `CookieConsent.astro`, `analytics.ts`). Keep new event names in `snake_case`. Never capture or opt-in without going through the consent flow (`opt_out_capturing_by_default` + banner / `localStorage`). Do not enable session recording.
+- Do not add a second analytics SDK or parallel tracker — extend the existing PostHog layer (`head/PostHog.astro`, `overlays/CookieConsent.astro`, `scripts/analytics.ts`). Keep new event names in `snake_case`. Never capture or opt-in without going through the consent flow (`opt_out_capturing_by_default` + banner / `localStorage`). Do not enable session recording.
 - Do not invent backend or product features beyond this marketing surface.
 - Do not commit secrets, `.env*`, or rewrite git history / force-push unless the user asks.
 - Do not invent commits or PRs unless the user asks.

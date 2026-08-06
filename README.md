@@ -68,13 +68,16 @@ Same PostHog project as the app at [app.verteae.com](https://app.verteae.com) (s
 ├── public/                 # Favicons, OG image, local fonts, static images
 ├── src/
 │   ├── assets/screenshots/ # App screenshots (optimized via astro:assets)
-│   ├── components/         # Page sections and shared UI
-│   │   ├── PostHog.astro       # PostHog loader / init (env-driven)
-│   │   └── CookieConsent.astro # Non-blocking consent banner
+│   ├── components/
+│   │   ├── chapters/       # Page sections (Hero…Closing)
+│   │   ├── ui/             # Brand*, PhoneMockup, SpineColumn
+│   │   ├── overlays/       # ScreenshotLightbox, CookieConsent
+│   │   ├── head/           # Seo, PostHog
+│   │   └── Footer.astro
 │   ├── data/               # Copy (`copy.ts`) and screenshot metadata
 │   ├── layouts/            # Document layout (wires PostHog + CookieConsent)
-│   ├── lib/                # GSAP, motion, DOM helpers, image helpers, analytics
-│   │   └── analytics.ts        # Typed event helpers + chapter view tracking
+│   ├── lib/                # Build-time helpers (screenshot optimization)
+│   ├── scripts/            # Browser modules (GSAP, motion, DOM, analytics)
 │   ├── pages/              # Routes (`index.astro`, `robots.txt.ts`)
 │   ├── styles/global.css   # Design tokens (`@theme`) + base styles
 │   └── consts.ts           # App URL, SEO, legal links
@@ -84,7 +87,7 @@ Same PostHog project as the app at [app.verteae.com](https://app.verteae.com) (s
 └── AGENTS.md               # Instructions for AI coding agents
 ```
 
-Page sections (in order): Hero → Spine → Day → Product → How it works → Includes → Close → Footer.
+Page sections (in order): Hero → Spine → Day → Product → Pause → Capabilities → Closing → Footer.
 
 ## Design system
 
