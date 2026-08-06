@@ -26,33 +26,39 @@ import BrandLockup from './BrandLockup.astro';
         </p>
       </div>
 
-      <div class="mt-10 flex w-full max-w-sm flex-col items-stretch md:mt-12">
+      <div class="mt-10 flex w-full flex-col items-center md:mt-12">
         <a
           href={APP_URL}
-          class="bg-primary font-body text-body-md text-primary-fg hover:bg-primary-hover inline-flex min-h-12 w-full items-center justify-center rounded-xl px-8 py-3 font-medium transition-colors duration-150"
+          class="bg-primary font-body text-body-md text-primary-fg hover:bg-primary-hover inline-flex min-h-11 min-w-48 items-center justify-center rounded-xl px-8 py-3 font-medium transition-colors duration-150 md:min-h-12"
           data-app-cta="hero"
           rel="noopener noreferrer"
         >
           {product.ctaLabel}
         </a>
 
-        <p class="font-body text-body-sm text-muted-fg mt-2.5 text-center text-pretty">
+        <p class="font-body text-body-sm text-muted-fg mt-2.5 max-w-sm text-center text-pretty">
           {hero.nextStep}
         </p>
       </div>
 
       <ul
-        class="font-body text-label tracking-label text-muted-fg mt-8 flex max-w-lg flex-wrap items-center justify-center gap-x-3 gap-y-2 md:mt-10"
+        class="font-body text-label tracking-label text-muted-fg mt-8 flex w-full max-w-md flex-col items-center gap-2 md:mt-10 md:max-w-none md:flex-row md:flex-wrap md:items-center md:justify-center md:gap-x-2.5 md:gap-y-2"
         aria-label="Ventajas al empezar"
       >
         {
-          hero.reassurances.map((item, index) => (
-            <li class="flex items-center gap-3">
-              {index > 0 ? (
-                <span class="bg-border size-1 shrink-0 rounded-full" aria-hidden="true" />
+          ([0, 2] as const).map((start, pairIndex) => (
+            <>
+              {pairIndex > 0 ? (
+                <li class="hidden md:contents" aria-hidden="true">
+                  <span class="bg-primary size-1 shrink-0 rounded-full" />
+                </li>
               ) : null}
-              <span>{item}</span>
-            </li>
+              <li class="flex items-center justify-center gap-2 text-center md:contents">
+                <span>{hero.reassurances[start]}</span>
+                <span class="bg-primary size-1 shrink-0 rounded-full" aria-hidden="true" />
+                <span>{hero.reassurances[start + 1]}</span>
+              </li>
+            </>
           ))
         }
       </ul>
