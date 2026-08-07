@@ -16,11 +16,11 @@ export type DayTiming = {
 export const DAY_TIMING: DayTiming = {
   fade: 0.2,
   gap: 0.05,
-  introHold: 0.55,
+  introHold: 0.4,
   // Misma envoltura en ambos extremos: pausa + fade (aparecer) / fade + pausa (desaparecer).
-  sunEdgeHold: 0.5,
-  sunFadeDur: 0.7,
-  bridgeDur: 0.9,
+  sunEdgeHold: 0.35,
+  sunFadeDur: 0.55,
+  bridgeDur: 0.7,
   momentJump: 0.55,
   sceneDurByMoment: {
     morning: 1.4,

@@ -73,7 +73,7 @@ export function initDayChapter() {
   if (!schedule) return;
 
   const { sceneWindows, bridgeAt, morning, midday, evening } = schedule;
-  const pinDistance = section.dataset.dayPinEnd || '355%';
+  const pinDistance = section.dataset.dayPinEnd || '270%';
 
   const tl = gsap.timeline({
     defaults: { ease: 'none' },
