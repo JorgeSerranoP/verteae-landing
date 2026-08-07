@@ -212,14 +212,14 @@ const phoneShots = await getOptimizedScreenshots();
     const hold = 0.65;
     const fade = 0.35;
     const crossfadeCount = Math.max(slides.length - 1, 0);
-    const exitAt = crossfadeCount * (hold + fade) + hold;
+    const lastHoldAt = crossfadeCount * (hold + fade);
 
     const tl = gsap.timeline({
       defaults: { ease: 'none' },
       scrollTrigger: {
         trigger: section,
         start: 'top top',
-        end: `+=${60 + slides.length * 45}%`,
+        end: `+=${50 + slides.length * 45}%`,
         pin: true,
         scrub: 0.5,
         anticipatePin: 1,
@@ -245,18 +245,7 @@ const phoneShots = await getOptimizedScreenshots();
       }
     }
 
-    tl.to(copy, { autoAlpha: 0, y: -12, duration: 0.28 }, exitAt);
-    tl.to(
-      phone,
-      {
-        autoAlpha: 0,
-        scale: 0.92,
-        y: 20,
-        duration: 0.32,
-        transformOrigin: '50% 60%',
-      },
-      exitAt,
-    );
+    tl.to({}, { duration: hold }, lastHoldAt);
   }
 
   initProductChapter();
