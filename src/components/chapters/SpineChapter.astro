@@ -14,11 +14,14 @@ import SrOnlyTranscript from '@/components/ui/SrOnlyTranscript.astro';
 >
   <SectionGlow at="50% 0%" />
 
-  <div class="relative flex h-dvh flex-col px-5 py-8 md:px-10 md:py-12 lg:px-16" data-spine-surface>
+  <div
+    class="relative mx-auto flex h-dvh w-full max-w-3xl flex-col px-5 py-8 md:max-w-4xl md:px-10 md:py-12 lg:px-16"
+    data-spine-surface
+  >
     <h2 id="spine-heading" class="sr-only">Una pausa para tu postura</h2>
 
     <div
-      class="mx-auto flex min-h-0 w-full max-w-4xl flex-1 flex-col items-center justify-center gap-12 overflow-hidden md:flex-row md:gap-24 md:overflow-visible lg:gap-32"
+      class="flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-12 overflow-hidden md:flex-row md:gap-16 md:overflow-visible lg:gap-20"
       data-spine-stage
     >
       <div
@@ -29,7 +32,7 @@ import SrOnlyTranscript from '@/components/ui/SrOnlyTranscript.astro';
       </div>
 
       <div
-        class="relative min-h-52 w-full text-center md:min-h-60 md:w-72 md:shrink-0 md:text-left lg:w-80"
+        class="relative min-h-52 w-full min-w-0 text-center md:min-h-60 md:flex-1 md:text-left"
         data-spine-beats
         aria-hidden="true"
       >

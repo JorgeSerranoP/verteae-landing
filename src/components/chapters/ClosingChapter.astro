@@ -15,7 +15,7 @@ import SectionGlow from '@/components/ui/SectionGlow.astro';
   <SectionGlow at="50% 60%" fade={60} />
 
   <div
-    class="relative flex min-h-[calc(100svh-5rem)] flex-col items-center justify-center px-5 py-14 text-center md:min-h-[calc(100dvh-5rem)] md:px-8 md:py-16"
+    class="relative mx-auto flex min-h-[calc(100svh-5rem)] w-full max-w-3xl flex-col items-center justify-center px-5 py-14 text-center md:min-h-[calc(100dvh-5rem)] md:max-w-4xl md:px-10 md:py-16 lg:px-16"
     data-close-surface
   >
     <div data-close-brand>
@@ -23,7 +23,7 @@ import SectionGlow from '@/components/ui/SectionGlow.astro';
     </div>
 
     <p
-      class="font-display text-headline-md tracking-headline text-on-surface md:text-headline-lg mt-6 max-w-md font-medium text-balance md:mt-7"
+      class="font-display text-headline-md tracking-headline text-on-surface md:text-headline-lg mt-6 max-w-2xl font-medium text-balance md:mt-7"
       data-close-headline
     >
       {close.headline}

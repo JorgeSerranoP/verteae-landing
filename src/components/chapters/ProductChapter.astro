@@ -22,25 +22,25 @@ const phoneShots = await getOptimizedScreenshots();
   <SectionGlow at="50% 100%" tone="surface" fade={50} />
 
   <div
-    class="relative flex h-dvh flex-col px-5 py-5 md:px-10 md:py-10 lg:px-16"
+    class="relative mx-auto flex h-dvh w-full max-w-3xl flex-col px-5 py-5 md:max-w-4xl md:px-10 md:py-10 lg:px-16"
     data-product-surface
   >
     <div
-      class="mx-auto flex min-h-0 w-full max-w-4xl flex-1 flex-col items-center justify-center gap-3 overflow-hidden md:flex-row md:gap-10 md:overflow-visible lg:gap-14"
+      class="flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-3 overflow-hidden md:flex-row md:gap-16 md:overflow-visible lg:gap-20"
     >
       <div
-        class="flex w-full shrink-0 flex-col items-center text-center md:w-72 md:items-start md:text-left lg:w-80"
+        class="flex w-full min-w-0 shrink-0 flex-col items-center text-center md:flex-1 md:items-start md:text-left"
         data-product-copy
       >
         <h2
           id="product-headline"
-          class="font-display text-display tracking-display text-on-surface max-w-md font-medium text-balance"
+          class="font-display text-display tracking-display text-on-surface max-w-2xl font-medium text-balance"
           data-product-headline
         >
           {product.headline}
         </h2>
 
-        <div class="mt-2.5 grid w-full max-w-sm md:mt-5" data-product-captions aria-hidden="true">
+        <div class="mt-2.5 grid w-full max-w-xl md:mt-5" data-product-captions aria-hidden="true">
           {
             phoneShots.map((shot, index) => (
               <div

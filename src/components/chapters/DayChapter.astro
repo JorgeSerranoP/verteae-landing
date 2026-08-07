@@ -18,34 +18,34 @@ const pinEnd = `${Math.round(45 + sceneCount * 40 + 30)}%`;
   <SectionGlow at="50% 40%" tone="surface" />
 
   <div
-    class="relative flex h-dvh flex-col justify-center overflow-hidden px-5 py-10 md:px-10 md:py-12 lg:px-16"
+    class="bg-primary pointer-events-none absolute z-0 h-32 w-32 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-80 blur-2xl md:h-44 md:w-44 md:opacity-90"
+    aria-hidden="true"
+    data-day-sun
+  >
+  </div>
+
+  <div
+    class="relative mx-auto flex h-dvh w-full max-w-3xl flex-col px-5 py-8 md:max-w-4xl md:px-10 md:py-12 lg:px-16"
     data-day-stage
   >
     <div
-      class="bg-primary pointer-events-none absolute z-0 h-32 w-32 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-80 blur-2xl md:h-44 md:w-44 md:opacity-90"
-      aria-hidden="true"
-      data-day-sun
-    >
-    </div>
-
-    <div
-      class="relative z-10 mx-auto flex w-full max-w-4xl flex-col gap-8 md:flex-row md:items-center md:gap-14 lg:gap-20"
+      class="relative z-10 flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-8 overflow-hidden md:flex-row md:gap-16 md:overflow-visible lg:gap-20"
       data-day-layout
     >
       <div
-        class="flex w-full shrink-0 flex-col items-center md:w-40 md:items-start lg:w-44"
+        class="flex w-full shrink-0 flex-col items-center md:w-40 md:items-end lg:w-44"
         data-day-side
       >
         <h2
           id="day-headline"
-          class="font-display text-display tracking-display text-on-surface text-center font-medium text-balance md:text-left"
+          class="font-display text-display tracking-display text-on-surface text-center font-medium text-balance md:text-right"
           data-day-title
         >
           {dayRhythm.headline}
         </h2>
 
         <aside
-          class="mt-8 flex flex-row justify-center gap-6 md:mt-10 md:flex-col md:gap-5"
+          class="mt-8 flex flex-row justify-center gap-6 md:mt-10 md:flex-col md:items-end md:gap-5"
           data-day-rail
           aria-hidden="true"
         >
@@ -62,9 +62,13 @@ const pinEnd = `${Math.round(45 + sceneCount * 40 + 30)}%`;
         </aside>
       </div>
 
-      <div class="relative min-h-56 min-w-0 flex-1 md:min-h-64" data-day-copy aria-hidden="true">
+      <div
+        class="relative min-h-56 w-full min-w-0 text-center md:min-h-64 md:flex-1 md:text-left"
+        data-day-copy
+        aria-hidden="true"
+      >
         <p
-          class="font-body text-body-lg text-muted-fg absolute inset-x-0 top-0 mx-auto max-w-lg text-center text-pretty md:mx-0 md:text-left"
+          class="font-body text-body-lg text-muted-fg absolute inset-x-0 top-0 text-pretty"
           data-day-intro
         >
           {dayRhythm.support}
@@ -73,7 +77,7 @@ const pinEnd = `${Math.round(45 + sceneCount * 40 + 30)}%`;
         {
           dayRhythm.scenes.map((scene) => (
             <div
-              class="absolute inset-x-0 top-0 w-full text-center opacity-0 md:text-left"
+              class="absolute inset-x-0 top-0 w-full opacity-0"
               data-day-scene={scene.id}
               data-day-scene-moment={scene.moment}
               aria-hidden="true"
@@ -81,7 +85,7 @@ const pinEnd = `${Math.round(45 + sceneCount * 40 + 30)}%`;
               <p class="font-display text-headline-lg tracking-headline text-on-surface md:text-display font-medium text-balance">
                 {scene.title}
               </p>
-              <p class="font-body text-body-lg text-muted-fg mx-auto mt-4 max-w-lg text-pretty md:mx-0 md:mt-5">
+              <p class="font-body text-body-lg text-muted-fg mt-4 text-pretty md:mt-5">
                 {scene.support}
               </p>
             </div>
@@ -89,7 +93,7 @@ const pinEnd = `${Math.round(45 + sceneCount * 40 + 30)}%`;
         }
 
         <p
-          class="font-display text-headline-lg tracking-headline text-on-surface md:text-display absolute inset-x-0 top-0 w-full text-center font-medium text-balance opacity-0 md:text-left"
+          class="font-display text-headline-lg tracking-headline text-on-surface md:text-display absolute inset-x-0 top-0 w-full font-medium text-balance opacity-0"
           data-day-bridge
           aria-hidden="true"
         >
