@@ -1,13 +1,19 @@
 ---
 interface Props {
   label?: string;
+  class?: string;
+  size?: 'fill-height' | 'fill-width';
 }
 
-const { label = 'Vista previa de la app' } = Astro.props;
+const { label = 'Vista previa de la app', class: className, size = 'fill-height' } = Astro.props;
 ---
 
 <figure
-  class="mx-auto aspect-9/19.5 h-full max-h-full w-auto max-w-full"
+  class:list={[
+    'mx-auto aspect-9/19.5 max-w-full',
+    size === 'fill-width' ? 'h-auto w-full' : 'h-full max-h-full w-auto',
+    className,
+  ]}
   data-phone-mockup
   aria-label={label}
 >

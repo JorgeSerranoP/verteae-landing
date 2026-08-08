@@ -5,11 +5,16 @@ import SrOnlyTranscript from '@/components/ui/SrOnlyTranscript.astro';
 
 const sceneCount = dayRhythm.scenes.length;
 const pinEnd = `${Math.round(35 + sceneCount * 30 + 25)}%`;
+
+const scenesByMoment = dayRhythm.momentLabels.map((moment) => ({
+  ...moment,
+  scenes: dayRhythm.scenes.filter((scene) => scene.moment === moment.id),
+}));
 ---
 
 <section
   id="dia"
-  class="relative overflow-x-clip"
+  class="relative overflow-x-clip motion-reduce:overflow-visible"
   data-day-chapter
   data-day-pin-end={pinEnd}
   data-chapter="day"
@@ -18,18 +23,18 @@ const pinEnd = `${Math.round(35 + sceneCount * 30 + 25)}%`;
   <SectionGlow at="50% 40%" tone="surface" />
 
   <div
-    class="bg-primary pointer-events-none absolute z-0 h-32 w-32 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-80 blur-2xl md:h-44 md:w-44 md:opacity-90"
+    class="bg-primary pointer-events-none absolute z-0 h-32 w-32 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-80 blur-2xl motion-reduce:hidden md:h-44 md:w-44 md:opacity-90"
     aria-hidden="true"
     data-day-sun
   >
   </div>
 
   <div
-    class="relative mx-auto flex h-dvh w-full max-w-3xl flex-col px-5 py-8 md:max-w-4xl md:px-10 md:py-12 lg:px-16"
+    class="relative mx-auto flex h-dvh w-full max-w-3xl flex-col px-5 py-8 motion-reduce:h-auto motion-reduce:min-h-0 motion-reduce:py-16 md:max-w-4xl md:px-10 md:py-12 md:motion-reduce:py-20 lg:px-16"
     data-day-stage
   >
     <div
-      class="relative z-10 flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-8 overflow-hidden md:flex-row md:gap-16 md:overflow-visible lg:gap-20"
+      class="relative z-10 flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-8 overflow-hidden motion-reduce:justify-start motion-reduce:overflow-visible md:flex-row md:gap-16 md:overflow-visible lg:gap-20"
       data-day-layout
     >
       <div
@@ -45,7 +50,7 @@ const pinEnd = `${Math.round(35 + sceneCount * 30 + 25)}%`;
         </h2>
 
         <aside
-          class="mt-8 flex flex-row justify-center gap-6 md:mt-10 md:flex-col md:items-end md:gap-5"
+          class="mt-8 flex flex-row justify-center gap-6 motion-reduce:hidden md:mt-10 md:flex-col md:items-end md:gap-5"
           data-day-rail
           aria-hidden="true"
         >
@@ -63,9 +68,8 @@ const pinEnd = `${Math.round(35 + sceneCount * 30 + 25)}%`;
       </div>
 
       <div
-        class="relative min-h-56 w-full min-w-0 text-center md:min-h-64 md:flex-1 md:text-left"
+        class="relative min-h-56 w-full min-w-0 text-center motion-reduce:hidden md:min-h-64 md:flex-1 md:text-left"
         data-day-copy
-        aria-hidden="true"
       >
         <p
           class="font-body text-body-lg text-muted-fg absolute inset-x-0 top-0 text-pretty"
@@ -80,7 +84,6 @@ const pinEnd = `${Math.round(35 + sceneCount * 30 + 25)}%`;
               class="absolute inset-x-0 top-0 w-full opacity-0"
               data-day-scene={scene.id}
               data-day-scene-moment={scene.moment}
-              aria-hidden="true"
             >
               <p class="font-display text-headline-lg tracking-headline text-on-surface md:text-display font-medium text-balance">
                 {scene.title}
@@ -95,7 +98,44 @@ const pinEnd = `${Math.round(35 + sceneCount * 30 + 25)}%`;
         <p
           class="font-display text-headline-lg tracking-headline text-on-surface md:text-display absolute inset-x-0 top-0 w-full font-medium text-balance opacity-0"
           data-day-bridge
-          aria-hidden="true"
+        >
+          {dayRhythm.bridge}
+        </p>
+      </div>
+
+      <div
+        class="hidden w-full min-w-0 flex-col gap-12 text-center motion-reduce:flex md:flex-1 md:text-left"
+        data-day-static
+      >
+        <p class="font-body text-body-lg text-muted-fg text-pretty">{dayRhythm.support}</p>
+
+        {
+          scenesByMoment.map((moment) => (
+            <section class="flex flex-col gap-8" aria-labelledby={`day-moment-${moment.id}`}>
+              <h3
+                id={`day-moment-${moment.id}`}
+                class="font-body text-label-caps tracking-caps text-primary font-semibold uppercase"
+              >
+                {moment.label}
+              </h3>
+              <div class="flex flex-col gap-10">
+                {moment.scenes.map((scene) => (
+                  <div>
+                    <p class="font-display text-headline-lg tracking-headline text-on-surface md:text-display font-medium text-balance">
+                      {scene.title}
+                    </p>
+                    <p class="font-body text-body-lg text-muted-fg mt-4 text-pretty md:mt-5">
+                      {scene.support}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          ))
+        }
+
+        <p
+          class="font-display text-headline-lg tracking-headline text-on-surface md:text-display font-medium text-balance"
         >
           {dayRhythm.bridge}
         </p>
@@ -104,6 +144,7 @@ const pinEnd = `${Math.round(35 + sceneCount * 30 + 25)}%`;
   </div>
 
   <SrOnlyTranscript
+    class="motion-reduce:hidden"
     before={dayRhythm.support}
     after={dayRhythm.bridge}
     items={dayRhythm.scenes.map((scene) => ({

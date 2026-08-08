@@ -15,33 +15,32 @@ import SrOnlyTranscript from '@/components/ui/SrOnlyTranscript.astro';
   <SectionGlow at="50% 0%" />
 
   <div
-    class="relative mx-auto flex h-dvh w-full max-w-3xl flex-col px-5 py-8 md:max-w-4xl md:px-10 md:py-12 lg:px-16"
+    class="relative mx-auto flex h-dvh w-full max-w-3xl flex-col px-5 py-8 motion-reduce:h-auto motion-reduce:min-h-0 motion-reduce:py-16 md:max-w-4xl md:px-10 md:py-12 md:motion-reduce:py-20 lg:px-16"
     data-spine-surface
   >
     <h2 id="spine-heading" class="sr-only">Una pausa para tu postura</h2>
 
     <div
-      class="flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-12 overflow-hidden md:flex-row md:gap-16 md:overflow-visible lg:gap-20"
+      class="flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-12 overflow-hidden motion-reduce:justify-start motion-reduce:overflow-visible md:flex-row md:gap-16 md:overflow-visible lg:gap-20"
       data-spine-stage
     >
       <div
-        class="flex max-h-[28dvh] min-h-0 w-full shrink-0 items-center justify-center pb-3 md:max-h-none md:w-auto md:pb-0"
+        class="flex max-h-[28dvh] min-h-0 w-full shrink-0 items-center justify-center pb-3 motion-reduce:max-h-none md:max-h-none md:w-auto md:pb-0"
         data-spine-column-wrap
       >
         <SpineColumn />
       </div>
 
       <div
-        class="relative min-h-52 w-full min-w-0 text-center md:min-h-60 md:flex-1 md:text-left"
+        class="relative min-h-52 w-full min-w-0 text-center motion-reduce:flex motion-reduce:min-h-0 motion-reduce:flex-col motion-reduce:gap-10 md:min-h-60 md:flex-1 md:text-left md:motion-reduce:gap-12"
         data-spine-beats
-        aria-hidden="true"
       >
         {
           spineBeats.map((beat, index) => (
             <div
               class:list={[
-                'absolute inset-x-0 top-0 flex w-full items-start md:inset-y-0 md:items-center',
-                index === 0 ? 'opacity-100' : 'opacity-0',
+                'absolute inset-x-0 top-0 flex w-full items-start motion-reduce:relative motion-reduce:inset-auto md:inset-y-0 md:items-center md:motion-reduce:inset-auto',
+                index === 0 ? 'opacity-100' : 'opacity-0 motion-reduce:opacity-100',
               ]}
               data-spine-beat={beat.id}
             >
@@ -60,7 +59,10 @@ import SrOnlyTranscript from '@/components/ui/SrOnlyTranscript.astro';
     </div>
   </div>
 
-  <SrOnlyTranscript items={spineBeats.map((beat) => ({ lines: [beat.headline, beat.support] }))} />
+  <SrOnlyTranscript
+    class="motion-reduce:hidden"
+    items={spineBeats.map((beat) => ({ lines: [beat.headline, beat.support] }))}
+  />
 </section>
 
 <script>
@@ -81,6 +83,35 @@ import SrOnlyTranscript from '@/components/ui/SrOnlyTranscript.astro';
       return;
     }
 
+    const isDesktopQuery = () => window.matchMedia('(min-width: 768px)').matches;
+
+    if (prefersReducedMotion()) {
+      const isDesktop = isDesktopQuery();
+      const gapEnd = isDesktop ? '1.6rem' : '0.7rem';
+      const scaleEnd = isDesktop ? 0.86 : 0.9;
+
+      gsap.set(vertebrae, { x: 0, rotation: 0 });
+      gsap.set(column, { '--spine-gap': gapEnd, scale: scaleEnd });
+      gsap.set(axis, { autoAlpha: 0.55, scaleY: 1.18, xPercent: -50 });
+
+      const surface = $('[data-spine-surface]', section);
+      const stage = $('[data-spine-stage]', section);
+      const beatsRoot = $('[data-spine-beats]', section);
+      surface?.classList.remove('h-dvh');
+      surface?.classList.add('min-h-0');
+      stage?.classList.remove('overflow-hidden', 'justify-center');
+      stage?.classList.add('overflow-visible', 'justify-start');
+      beatsRoot?.classList.remove('min-h-52', 'md:min-h-60');
+      beatsRoot?.classList.add('flex', 'flex-col', 'gap-10');
+
+      beats.forEach((beat) => {
+        beat.classList.remove('absolute', 'inset-x-0', 'top-0', 'opacity-0');
+        beat.classList.add('relative');
+        gsap.set(beat, { autoAlpha: 1, y: 0, clearProps: 'visibility' });
+      });
+      return;
+    }
+
     const mm = gsap.matchMedia();
 
     mm.add(
@@ -95,18 +126,7 @@ import SrOnlyTranscript from '@/components/ui/SrOnlyTranscript.astro';
         const scaleEnd = isDesktop ? 0.86 : 0.9;
         const xFactor = isDesktop ? 1 : 0.55;
 
-        const showAlignedState = () => {
-          gsap.set(vertebrae, { x: 0, rotation: 0 });
-          gsap.set(column, { '--spine-gap': gapEnd, scale: scaleEnd });
-          gsap.set(axis, { autoAlpha: 0.55, scaleY: 1.18, xPercent: -50 });
-          gsap.set(beats, { autoAlpha: 0, y: 0 });
-          gsap.set(beats[beats.length - 1], { autoAlpha: 1 });
-        };
-
-        if (prefersReducedMotion()) {
-          showAlignedState();
-          return;
-        }
+        $('[data-spine-beats]', section)?.setAttribute('aria-hidden', 'true');
 
         vertebrae.forEach((el) => {
           gsap.set(el, {

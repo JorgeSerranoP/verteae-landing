@@ -3,12 +3,13 @@ interface Props {
   items: { lines: string[] }[];
   before?: string;
   after?: string;
+  class?: string;
 }
 
-const { items, before, after } = Astro.props;
+const { items, before, after, class: className } = Astro.props;
 ---
 
-<div class="sr-only">
+<div class:list={['sr-only', className]}>
   {before ? <p>{before}</p> : null}
   <ol>
     {

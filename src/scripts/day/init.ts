@@ -37,22 +37,30 @@ export function initDayChapter() {
   });
 
   if (prefersReducedMotion()) {
-    gsap.set(sun, {
-      left: SUN.midday.left,
-      top: SUN.midday.top,
-      autoAlpha: 1,
-    });
-    setRail('morning', true);
-    gsap.set(intro, { autoAlpha: 1, position: 'relative' });
-    gsap.set(scenes, { autoAlpha: 1, position: 'relative', inset: 'auto' });
-    gsap.set(bridge, { autoAlpha: 1, position: 'relative', inset: 'auto' });
+    gsap.set(sun, { autoAlpha: 0 });
+    setRail(null, false);
+
+    stage.classList.remove('h-dvh');
+    stage.classList.add('min-h-0');
+    const layout = $('[data-day-layout]', section);
+    layout?.classList.remove('overflow-hidden', 'justify-center');
+    layout?.classList.add('overflow-visible', 'justify-start');
+    section.classList.remove('overflow-x-clip');
+    section.classList.add('overflow-visible');
+
     const copy = $('[data-day-copy]', section);
-    copy?.classList.add('flex', 'flex-col', 'gap-12');
-    copy?.classList.remove('min-h-[14rem]', 'md:min-h-[16rem]');
-    scenes.forEach((scene) => scene.removeAttribute('aria-hidden'));
-    bridge.removeAttribute('aria-hidden');
+    const staticRoot = $('[data-day-static]', section);
+    copy?.classList.add('hidden');
+    rail.classList.add('hidden');
+    sun.classList.add('hidden');
+    staticRoot?.classList.remove('hidden');
+    staticRoot?.classList.add('flex');
     return;
   }
+
+  $('[data-day-copy]', section)?.setAttribute('aria-hidden', 'true');
+  scenes.forEach((scene) => scene.setAttribute('aria-hidden', 'true'));
+  bridge.setAttribute('aria-hidden', 'true');
 
   gsap.set(scenes, { autoAlpha: 0, y: 22 });
   gsap.set(bridge, { autoAlpha: 0, scale: 0.94 });
