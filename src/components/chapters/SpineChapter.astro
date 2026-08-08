@@ -167,12 +167,13 @@ import SrOnlyTranscript from '@/components/ui/SrOnlyTranscript.astro';
 
         const beatSlot = 1 / 3;
         const beatFade = 0.12;
-        const beatSwap = (index: number) => index * beatSlot - beatFade / 2;
+        const beatOut = (index: number) => index * beatSlot - beatFade;
+        const beatIn = (index: number) => index * beatSlot;
 
-        tl.to(beats[0], { autoAlpha: 0, y: -10, duration: beatFade }, beatSwap(1));
-        tl.to(beats[1], { autoAlpha: 1, y: 0, duration: beatFade }, beatSwap(1));
-        tl.to(beats[1], { autoAlpha: 0, y: -10, duration: beatFade }, beatSwap(2));
-        tl.to(beats[2], { autoAlpha: 1, y: 0, duration: beatFade }, beatSwap(2));
+        tl.to(beats[0], { autoAlpha: 0, y: -10, duration: beatFade }, beatOut(1));
+        tl.to(beats[1], { autoAlpha: 1, y: 0, duration: beatFade }, beatIn(1));
+        tl.to(beats[1], { autoAlpha: 0, y: -10, duration: beatFade }, beatOut(2));
+        tl.to(beats[2], { autoAlpha: 1, y: 0, duration: beatFade }, beatIn(2));
       },
     );
   }

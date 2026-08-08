@@ -242,8 +242,6 @@ const phoneShots = await getOptimizedScreenshots();
     gsap.set(slides[0], { autoAlpha: 1 });
 
     if (captions.length) {
-      // Keep inactive captions in-flow (grid stack) but fully hidden — avoids ghosting
-      // and sizes the block to the tallest caption so the CTA never overlaps.
       gsap.set(captions, { autoAlpha: 0, y: 10, immediateRender: true });
       gsap.set(captions[0], { autoAlpha: 1, y: 0, immediateRender: true });
       captions.forEach((caption) => caption.classList.remove('invisible'));
@@ -296,7 +294,12 @@ const phoneShots = await getOptimizedScreenshots();
 
       if (captions[i - 1] && captions[i]) {
         tl.to(captions[i - 1], { autoAlpha: 0, y: -6, duration: fade }, at);
-        tl.fromTo(captions[i], { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: fade }, at);
+        tl.fromTo(
+          captions[i],
+          { autoAlpha: 0, y: 8 },
+          { autoAlpha: 1, y: 0, duration: fade },
+          at + fade,
+        );
       }
     }
 
