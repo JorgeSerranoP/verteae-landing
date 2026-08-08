@@ -67,23 +67,23 @@ typography:
     lineHeight: 1.55
   body-md:
     fontFamily: Figtree
-    fontSize: 15px
+    fontSize: 16px
     fontWeight: 400
     lineHeight: 1.55
   body-sm:
     fontFamily: Figtree
-    fontSize: 13px
+    fontSize: 14px
     fontWeight: 400
     lineHeight: 1.5
   label:
     fontFamily: Figtree
-    fontSize: 13px
+    fontSize: 14px
     fontWeight: 500
     lineHeight: 1.2
     letterSpacing: 0.01em
   label-caps:
     fontFamily: Figtree
-    fontSize: 13px
+    fontSize: 14px
     fontWeight: 600
     lineHeight: 1.2
     letterSpacing: 0.14em
@@ -194,11 +194,11 @@ Scale (CSS → utility):
 | `headline-lg`                     | 32px           | Large headlines / scene titles  |
 | `headline-md`                     | 22px           | Mid headlines / step titles     |
 | `title`                           | 18px           | Smaller titles                  |
-| `body-lg` / `body-md` / `body-sm` | 17 / 15 / 13px | Body                            |
-| `label` / `label-caps`            | 13 / 13px      | UI labels                       |
+| `body-lg` / `body-md` / `body-sm` | 17 / 16 / 14px | Body                            |
+| `label` / `label-caps`            | 14 / 14px      | UI labels                       |
 
 Never use serif. Never mix more than two weights per section. Body copy never
-below 13px.
+below 14px.
 
 ## Layout (landing)
 
