@@ -1,14 +1,6 @@
 ---
 import { capabilities } from '@/data/copy';
 import SectionGlow from '@/components/ui/SectionGlow.astro';
-
-const tagMotion = [
-  '-rotate-2 -translate-x-1.5 translate-y-1 md:-rotate-1 md:translate-x-0 md:translate-y-0.5',
-  'rotate-2 translate-x-2 -translate-y-0.5 md:rotate-1 md:translate-x-0.5 md:translate-y-0',
-  '-rotate-1 -translate-x-0.5 -translate-y-1 md:-rotate-1 md:translate-x-0 md:-translate-y-0.5',
-  'rotate-2 translate-x-1.5 translate-y-0.5 md:rotate-1 md:translate-x-0 md:translate-y-0',
-  '-rotate-2 -translate-x-2 translate-y-px md:-rotate-1 md:-translate-x-0.5 md:translate-y-0',
-] as const;
 ---
 
 <section
@@ -42,14 +34,9 @@ const tagMotion = [
       aria-label="Qué incluye Verteae"
     >
       {
-        capabilities.tags.map((tag, index) => (
+        capabilities.tags.map((tag) => (
           <li>
-            <span
-              class:list={[
-                'bg-surface-soft text-on-surface border-border/80 font-body text-body-sm md:text-body-md inline-flex items-center rounded-full border px-3.5 py-1.5 md:px-4 md:py-2',
-                tagMotion[index % tagMotion.length],
-              ]}
-            >
+            <span class="bg-surface-soft text-on-surface border-border/80 font-body text-body-sm md:text-body-md inline-flex items-center rounded-full border px-3.5 py-1.5 md:px-4 md:py-2">
               {tag}
             </span>
           </li>
@@ -71,6 +58,16 @@ const tagMotion = [
   import { gsap } from '@/scripts/gsap';
   import { prefersReducedMotion } from '@/scripts/motion';
 
+  const CHIP_TILTS = [
+    { rotation: -2, x: -6, y: 4 },
+    { rotation: 2, x: 8, y: -2 },
+    { rotation: -1, x: -2, y: -4 },
+    { rotation: 2, x: 6, y: 2 },
+    { rotation: -2, x: -8, y: 1 },
+  ] as const;
+
+  const STRAIGHTEN_DELAY = 1.2;
+
   function initCapabilities() {
     const section = $('[data-capabilities]');
     if (!section) return;
@@ -78,14 +75,21 @@ const tagMotion = [
     const intro = $('[data-capabilities-intro]', section);
     const tags = $('[data-capabilities-tags]', section);
     const chips = tags ? $$('li', tags) : [];
+    const chipSpans = chips
+      .map((chip) => chip.querySelector('span'))
+      .filter((span): span is HTMLSpanElement => span instanceof HTMLSpanElement);
     const weave = $('[data-capabilities-weave]', section);
 
-    if (!intro || !tags || !chips.length || !weave) return;
+    if (!intro || !tags || !chips.length || !chipSpans.length || !weave) return;
     if (prefersReducedMotion()) return;
 
     gsap.set(intro, { opacity: 0, y: 18 });
     gsap.set(chips, { opacity: 0, y: 12 });
     gsap.set(weave, { opacity: 0, y: 16 });
+
+    chipSpans.forEach((span, index) => {
+      gsap.set(span, CHIP_TILTS[index % CHIP_TILTS.length]);
+    });
 
     const tl = gsap.timeline({
       defaults: { ease: 'power2.out' },
@@ -99,6 +103,19 @@ const tagMotion = [
     tl.to(intro, { opacity: 1, y: 0, duration: 0.7 });
     tl.to(chips, { opacity: 1, y: 0, duration: 0.45, stagger: 0.05 }, '-=0.3');
     tl.to(weave, { opacity: 1, y: 0, duration: 0.55 }, '-=0.15');
+
+    tl.to(
+      chipSpans,
+      {
+        rotation: 0,
+        x: 0,
+        y: 0,
+        duration: 0.85,
+        stagger: 0.12,
+        ease: 'power2.inOut',
+      },
+      `+=${STRAIGHTEN_DELAY}`,
+    );
   }
 
   initCapabilities();
