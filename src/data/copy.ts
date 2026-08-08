@@ -149,7 +149,7 @@ export const capabilities = {
     'Un vistazo a tu semana',
   ],
   weave:
-    'Te avisa los días y a la hora que elijas; eliges rutina por grupo según el cuerpo hoy; las\u00A0sesiones caben en minutos. Empiezas sin\u00A0cuenta —opcional solo si\u00A0quieres no perder avance en otro dispositivo—, puedes instalarla en el\u00A0móvil, usarla sin conexión y\u00A0mirar la\u00A0semana con calma, sin marcador ni culpa.',
+    'Sin otro proyecto que cumplir. Solo lo que cabe cuando el cuerpo pide un\u00A0hueco —y sin culpa si un día no.',
 } as const;
 
 export const close = {
