@@ -27,8 +27,8 @@ const { shot, index, alt = '', variant = 'phone' } = Astro.props;
   width={SCREENSHOT_DISPLAY.width}
   height={SCREENSHOT_DISPLAY.height}
   class:list={[
-    'absolute inset-0 h-full w-full object-cover opacity-0',
-    variant === 'phone' ? 'transition-opacity duration-300' : '',
+    'absolute inset-0 h-full w-full opacity-0',
+    variant === 'lightbox' ? 'object-contain' : 'object-cover transition-opacity duration-300',
   ]}
   data-phone-shot={variant === 'phone' ? '' : undefined}
   data-screenshot-lightbox-shot={variant === 'lightbox' ? '' : undefined}
