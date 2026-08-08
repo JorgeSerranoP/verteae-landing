@@ -195,11 +195,11 @@ const phoneShots = await getOptimizedScreenshots();
       ensureDeferredImage(shots[index + 1]);
     };
 
-    const openLightbox = (index: number) => {
+    const openLightbox = (index: number, trigger: HTMLElement) => {
       trackLightboxOpened(index + 1);
       document.dispatchEvent(
         new CustomEvent('screenshot-lightbox:open', {
-          detail: { index },
+          detail: { index, trigger },
         }),
       );
     };
@@ -208,7 +208,7 @@ const phoneShots = await getOptimizedScreenshots();
       trigger.addEventListener('click', () => {
         const raw = trigger.dataset.lightboxIndex;
         const fromAttr = raw === undefined ? Number.NaN : Number.parseInt(raw, 10);
-        openLightbox(Number.isFinite(fromAttr) ? fromAttr : getActiveIndex());
+        openLightbox(Number.isFinite(fromAttr) ? fromAttr : getActiveIndex(), trigger);
       });
     });
 

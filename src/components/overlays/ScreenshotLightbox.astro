@@ -119,6 +119,7 @@ const { shots } = Astro.props;
     if (!slides.length || !counter || !closeBtn || !prevBtn || !nextBtn || !panel) return;
 
     let index = 0;
+    let restoreFocusTo: HTMLElement | null = null;
 
     const blockBackgroundScroll = (event: Event) => {
       event.preventDefault();
@@ -137,9 +138,12 @@ const { shots } = Astro.props;
       render();
     };
 
-    const open = (start = 0) => {
+    const open = (start = 0, trigger?: HTMLElement | null) => {
       show(start);
       if (!dialog.open) {
+        const active = document.activeElement;
+        restoreFocusTo =
+          trigger ?? (active instanceof HTMLElement && active !== document.body ? active : null);
         dialog.showModal();
         document.addEventListener('wheel', blockBackgroundScroll, { passive: false });
         document.addEventListener('touchmove', blockBackgroundScroll, { passive: false });
@@ -152,9 +156,9 @@ const { shots } = Astro.props;
     };
 
     document.addEventListener('screenshot-lightbox:open', ((
-      event: CustomEvent<{ index?: number }>,
+      event: CustomEvent<{ index?: number; trigger?: HTMLElement | null }>,
     ) => {
-      open(event.detail?.index ?? 0);
+      open(event.detail?.index ?? 0, event.detail?.trigger);
     }) as EventListener);
 
     closeBtn.addEventListener('click', close);
@@ -168,6 +172,12 @@ const { shots } = Astro.props;
     dialog.addEventListener('close', () => {
       document.removeEventListener('wheel', blockBackgroundScroll);
       document.removeEventListener('touchmove', blockBackgroundScroll);
+
+      const target = restoreFocusTo;
+      restoreFocusTo = null;
+      queueMicrotask(() => {
+        target?.focus();
+      });
     });
 
     document.addEventListener('keydown', (event) => {
