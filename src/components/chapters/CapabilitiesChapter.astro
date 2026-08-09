@@ -66,7 +66,7 @@ import SectionGlow from '@/components/ui/SectionGlow.astro';
     { rotation: -2, x: -8, y: 1 },
   ] as const;
 
-  const STRAIGHTEN_DELAY = 1.2;
+  const STRAIGHTEN_DELAY = 0.4;
 
   function initCapabilities() {
     const section = $('[data-capabilities]');
@@ -110,8 +110,8 @@ import SectionGlow from '@/components/ui/SectionGlow.astro';
         rotation: 0,
         x: 0,
         y: 0,
-        duration: 0.85,
-        stagger: 0.12,
+        duration: 0.55,
+        stagger: 0.07,
         ease: 'power2.inOut',
       },
       `+=${STRAIGHTEN_DELAY}`,
