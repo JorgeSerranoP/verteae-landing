@@ -19,6 +19,12 @@
       "rel": "sitemap",
       "href": "https://verteae.com/sitemap-index.xml",
       "type": "application/xml"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://verteae.com/auth.md",
+      "type": "text/markdown",
+      "title": "Agent registration (not supported on this origin)"
     }
   ]
 }

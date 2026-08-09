@@ -12,6 +12,11 @@
           "href": "https://verteae.com/.well-known/agent-index.json",
           "type": "application/json",
           "title": "DNS-AID HTTP agent index"
+        },
+        {
+          "href": "https://verteae.com/auth.md",
+          "type": "text/markdown",
+          "title": "Agent registration (not supported on this origin)"
         }
       ],
       "sitemap": [
