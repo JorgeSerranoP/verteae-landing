@@ -1,0 +1,21 @@
+# Verteae
+
+> Postura y movilidad diaria, con calma.
+
+Verteae is a posture and mobility wellness app. This origin (verteae.com) is the public marketing landing — a static site with no public HTTP API. The product web app lives at https://app.verteae.com.
+
+## URLs
+
+- Landing: https://verteae.com/
+- App: https://app.verteae.com/
+- Sitemap: https://verteae.com/sitemap-index.xml
+- API catalog: https://verteae.com/.well-known/api-catalog
+- Privacy: https://app.verteae.com/settings/privacy
+- Terms: https://app.verteae.com/settings/terms
+- FAQ: https://app.verteae.com/settings/faq
+
+## Notes
+
+- UI language: Spanish (es-ES)
+- Tone: calm, minimalist, premium wellness — not a fitness tracker
+- Primary CTA: open the app in the browser (no required download)

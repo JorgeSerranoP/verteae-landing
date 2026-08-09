@@ -1,0 +1,20 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://verteae.com/",
+      "describedby": [
+        {
+          "href": "https://verteae.com/llms.txt",
+          "type": "text/plain",
+          "title": "Site summary for agents"
+        }
+      ],
+      "sitemap": [
+        {
+          "href": "https://verteae.com/sitemap-index.xml",
+          "type": "application/xml"
+        }
+      ]
+    }
+  ]
+}
