@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 
 const robotsTxt = (sitemapURL: URL) => `User-agent: *
+Content-Signal: ai-train=no, search=yes, ai-input=no
 Allow: /
 
 Sitemap: ${sitemapURL.href}
