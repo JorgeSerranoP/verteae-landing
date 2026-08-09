@@ -27,6 +27,19 @@
       ]
     },
     {
+      "source": "/.well-known/agent-skills/index.json",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    },
+    {
       "source": "/llms.txt",
       "headers": [
         {
@@ -61,7 +74,7 @@
       "headers": [
         {
           "key": "Link",
-          "value": "</llms.txt>; rel=\"describedby\"; type=\"text/plain\"; title=\"Site summary for agents\", </.well-known/api-catalog>; rel=\"api-catalog\"; type=\"application/linkset+json\", </.well-known/agent-index.json>; rel=\"describedby\"; type=\"application/json\"; title=\"DNS-AID HTTP agent index\", </auth.md>; rel=\"describedby\"; type=\"text/markdown\"; title=\"Agent registration (auth.md)\", </sitemap-index.xml>; rel=\"sitemap\"; type=\"application/xml\""
+          "value": "</llms.txt>; rel=\"describedby\"; type=\"text/plain\"; title=\"Site summary for agents\", </.well-known/api-catalog>; rel=\"api-catalog\"; type=\"application/linkset+json\", </.well-known/agent-index.json>; rel=\"describedby\"; type=\"application/json\"; title=\"DNS-AID HTTP agent index\", </.well-known/agent-skills/index.json>; rel=\"describedby\"; type=\"application/json\"; title=\"Agent Skills discovery index\", </auth.md>; rel=\"describedby\"; type=\"text/markdown\"; title=\"Agent registration (auth.md)\", </sitemap-index.xml>; rel=\"sitemap\"; type=\"application/xml\""
         },
         {
           "key": "Vary",

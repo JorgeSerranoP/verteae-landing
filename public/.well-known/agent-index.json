@@ -16,6 +16,13 @@
       "type": "application/linkset+json"
     },
     {
+      "rel": "describedby",
+      "href": "https://verteae.com/.well-known/agent-skills/index.json",
+      "type": "application/json",
+      "title": "Agent Skills discovery index"
+    },
+
+    {
       "rel": "sitemap",
       "href": "https://verteae.com/sitemap-index.xml",
       "type": "application/xml"

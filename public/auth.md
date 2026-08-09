@@ -14,7 +14,9 @@ Do not probe `POST /agent/auth` or invent token flows against this host. Public 
 
 - Site summary: https://verteae.com/llms.txt
 - Agent index: https://verteae.com/.well-known/agent-index.json
+- Agent skills: https://verteae.com/.well-known/agent-skills/index.json
 - API catalog: https://verteae.com/.well-known/api-catalog
+
 
 ## Credentials
 

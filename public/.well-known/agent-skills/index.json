@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "verteae",
+      "type": "skill-md",
+      "description": "Gather brand and product context for Verteae (posture and mobility wellness). Use when summarizing the landing, finding app/legal URLs, or confirming this origin has no public API or agent registration.",
+      "url": "/.well-known/agent-skills/verteae/SKILL.md",
+      "digest": "sha256:dd5058562ee0b213b949719f7e725c934a102b63523aafae68283b9161312558"
+    }
+  ]
+}
