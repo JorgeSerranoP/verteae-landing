@@ -7,6 +7,11 @@
           "href": "https://verteae.com/llms.txt",
           "type": "text/plain",
           "title": "Site summary for agents"
+        },
+        {
+          "href": "https://verteae.com/.well-known/agent-index.json",
+          "type": "application/json",
+          "title": "DNS-AID HTTP agent index"
         }
       ],
       "sitemap": [

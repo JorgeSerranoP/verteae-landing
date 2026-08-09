@@ -1,0 +1,24 @@
+{
+  "name": "Verteae",
+  "description": "Marketing landing for the Verteae posture and mobility app. This origin has no public agent endpoints; discovery documents for the site are listed below.",
+  "url": "https://verteae.com/",
+  "agents": [],
+  "resources": [
+    {
+      "rel": "describedby",
+      "href": "https://verteae.com/llms.txt",
+      "type": "text/plain",
+      "title": "Site summary for agents"
+    },
+    {
+      "rel": "api-catalog",
+      "href": "https://verteae.com/.well-known/api-catalog",
+      "type": "application/linkset+json"
+    },
+    {
+      "rel": "sitemap",
+      "href": "https://verteae.com/sitemap-index.xml",
+      "type": "application/xml"
+    }
+  ]
+}
