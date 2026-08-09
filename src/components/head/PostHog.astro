@@ -72,9 +72,13 @@ if (!apiHost && import.meta.env.DEV) {
     posthog.init(apiKey, {
       api_host: apiHost,
       defaults: '2026-01-30',
-      capture_exceptions: true,
       opt_out_capturing_by_default: true,
       disable_session_recording: true,
+      disable_surveys: true,
+      capture_exceptions: false,
+      capture_dead_clicks: false,
+      capture_performance: false,
+      capture_heatmaps: false,
       cross_subdomain_cookie: true,
     });
   }
