@@ -34,111 +34,115 @@ const scenesByMoment = dayRhythm.momentLabels.map((moment) => ({
     data-day-stage
   >
     <div
-      class="relative z-10 flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-8 overflow-hidden motion-reduce:justify-start motion-reduce:overflow-visible md:flex-row md:gap-16 md:overflow-visible lg:gap-20"
+      class="relative z-10 flex min-h-0 w-full flex-1 flex-col justify-center overflow-hidden motion-reduce:justify-start motion-reduce:overflow-visible md:overflow-visible"
       data-day-layout
     >
       <div
-        class="flex w-full shrink-0 flex-col items-center md:w-40 md:items-end lg:w-44"
-        data-day-side
+        class="flex w-full flex-col items-center gap-8 md:flex-row md:items-start md:gap-16 lg:gap-20"
       >
-        <h2
-          id="day-headline"
-          class="font-display text-display tracking-display text-on-surface text-center font-medium text-balance md:text-right"
-          data-day-title
+        <div
+          class="flex w-full shrink-0 flex-col items-center md:w-40 md:items-end lg:w-44"
+          data-day-side
         >
-          {dayRhythm.headline}
-        </h2>
+          <h2
+            id="day-headline"
+            class="font-display text-display tracking-display text-on-surface text-center font-medium text-balance md:text-right"
+            data-day-title
+          >
+            {dayRhythm.headline}
+          </h2>
 
-        <aside
-          class="mt-8 flex flex-row justify-center gap-6 motion-reduce:hidden md:mt-10 md:flex-col md:items-end md:gap-5"
-          data-day-rail
-          aria-hidden="true"
+          <aside
+            class="mt-8 flex flex-row justify-center gap-6 motion-reduce:hidden md:mt-10 md:flex-col md:items-end md:gap-5"
+            data-day-rail
+            aria-hidden="true"
+          >
+            {
+              dayRhythm.momentLabels.map((moment) => (
+                <p
+                  class="font-body text-label-caps tracking-caps text-muted-fg font-semibold uppercase"
+                  data-day-moment-label={moment.id}
+                >
+                  {moment.label}
+                </p>
+              ))
+            }
+          </aside>
+        </div>
+
+        <div
+          class="relative min-h-56 w-full min-w-0 text-center motion-reduce:hidden md:min-h-64 md:flex-1 md:text-left"
+          data-day-copy
         >
+          <p
+            class="font-body text-body-lg text-muted-fg absolute inset-x-0 top-0 text-pretty"
+            data-day-intro
+          >
+            {dayRhythm.support}
+          </p>
+
           {
-            dayRhythm.momentLabels.map((moment) => (
-              <p
-                class="font-body text-label-caps tracking-caps text-muted-fg font-semibold uppercase"
-                data-day-moment-label={moment.id}
+            dayRhythm.scenes.map((scene) => (
+              <div
+                class="absolute inset-x-0 top-0 w-full opacity-0"
+                data-day-scene={scene.id}
+                data-day-scene-moment={scene.moment}
               >
-                {moment.label}
-              </p>
+                <p class="font-display text-headline-lg tracking-headline text-on-surface md:text-display font-medium text-balance">
+                  {scene.title}
+                </p>
+                <p class="font-body text-body-lg text-muted-fg mt-4 text-pretty md:mt-5">
+                  {scene.support}
+                </p>
+              </div>
             ))
           }
-        </aside>
-      </div>
 
-      <div
-        class="relative min-h-56 w-full min-w-0 text-center motion-reduce:hidden md:min-h-64 md:flex-1 md:text-left"
-        data-day-copy
-      >
-        <p
-          class="font-body text-body-lg text-muted-fg absolute inset-x-0 top-0 text-pretty"
-          data-day-intro
+          <p
+            class="font-display text-headline-lg tracking-headline text-on-surface md:text-display absolute inset-x-0 top-0 w-full font-medium text-balance opacity-0"
+            data-day-bridge
+          >
+            {dayRhythm.bridge}
+          </p>
+        </div>
+
+        <div
+          class="hidden w-full min-w-0 flex-col gap-12 text-center motion-reduce:flex md:flex-1 md:text-left"
+          data-day-static
         >
-          {dayRhythm.support}
-        </p>
+          <p class="font-body text-body-lg text-muted-fg text-pretty">{dayRhythm.support}</p>
 
-        {
-          dayRhythm.scenes.map((scene) => (
-            <div
-              class="absolute inset-x-0 top-0 w-full opacity-0"
-              data-day-scene={scene.id}
-              data-day-scene-moment={scene.moment}
-            >
-              <p class="font-display text-headline-lg tracking-headline text-on-surface md:text-display font-medium text-balance">
-                {scene.title}
-              </p>
-              <p class="font-body text-body-lg text-muted-fg mt-4 text-pretty md:mt-5">
-                {scene.support}
-              </p>
-            </div>
-          ))
-        }
+          {
+            scenesByMoment.map((moment) => (
+              <section class="flex flex-col gap-8" aria-labelledby={`day-moment-${moment.id}`}>
+                <h3
+                  id={`day-moment-${moment.id}`}
+                  class="font-body text-label-caps tracking-caps text-primary font-semibold uppercase"
+                >
+                  {moment.label}
+                </h3>
+                <div class="flex flex-col gap-10">
+                  {moment.scenes.map((scene) => (
+                    <div>
+                      <p class="font-display text-headline-lg tracking-headline text-on-surface md:text-display font-medium text-balance">
+                        {scene.title}
+                      </p>
+                      <p class="font-body text-body-lg text-muted-fg mt-4 text-pretty md:mt-5">
+                        {scene.support}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            ))
+          }
 
-        <p
-          class="font-display text-headline-lg tracking-headline text-on-surface md:text-display absolute inset-x-0 top-0 w-full font-medium text-balance opacity-0"
-          data-day-bridge
-        >
-          {dayRhythm.bridge}
-        </p>
-      </div>
-
-      <div
-        class="hidden w-full min-w-0 flex-col gap-12 text-center motion-reduce:flex md:flex-1 md:text-left"
-        data-day-static
-      >
-        <p class="font-body text-body-lg text-muted-fg text-pretty">{dayRhythm.support}</p>
-
-        {
-          scenesByMoment.map((moment) => (
-            <section class="flex flex-col gap-8" aria-labelledby={`day-moment-${moment.id}`}>
-              <h3
-                id={`day-moment-${moment.id}`}
-                class="font-body text-label-caps tracking-caps text-primary font-semibold uppercase"
-              >
-                {moment.label}
-              </h3>
-              <div class="flex flex-col gap-10">
-                {moment.scenes.map((scene) => (
-                  <div>
-                    <p class="font-display text-headline-lg tracking-headline text-on-surface md:text-display font-medium text-balance">
-                      {scene.title}
-                    </p>
-                    <p class="font-body text-body-lg text-muted-fg mt-4 text-pretty md:mt-5">
-                      {scene.support}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </section>
-          ))
-        }
-
-        <p
-          class="font-display text-headline-lg tracking-headline text-on-surface md:text-display font-medium text-balance"
-        >
-          {dayRhythm.bridge}
-        </p>
+          <p
+            class="font-display text-headline-lg tracking-headline text-on-surface md:text-display font-medium text-balance"
+          >
+            {dayRhythm.bridge}
+          </p>
+        </div>
       </div>
     </div>
   </div>
