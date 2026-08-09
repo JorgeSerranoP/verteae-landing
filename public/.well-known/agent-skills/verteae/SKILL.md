@@ -22,19 +22,23 @@ Verteae is a posture and mobility wellness app. This origin (`https://verteae.co
 
 ## Canonical URLs
 
-| Resource | URL |
-| -------- | --- |
-| Landing | https://verteae.com/ |
-| App | https://app.verteae.com/ |
-| Site summary | https://verteae.com/llms.txt |
-| Sitemap | https://verteae.com/sitemap-index.xml |
-| API catalog | https://verteae.com/.well-known/api-catalog |
-| Agent index | https://verteae.com/.well-known/agent-index.json |
+| Resource           | URL                                                     |
+| ------------------ | ------------------------------------------------------- |
+| Landing            | https://verteae.com/                                    |
+| App                | https://app.verteae.com/                                |
+| Site summary       | https://verteae.com/llms.txt                            |
+| Sitemap            | https://verteae.com/sitemap-index.xml                   |
+| API catalog        | https://verteae.com/.well-known/api-catalog             |
+| Agent index        | https://verteae.com/.well-known/agent-index.json        |
 | Agent skills index | https://verteae.com/.well-known/agent-skills/index.json |
-| Agent registration | https://verteae.com/auth.md (not supported) |
-| Privacy | https://app.verteae.com/settings/privacy |
-| Terms | https://app.verteae.com/settings/terms |
-| FAQ | https://app.verteae.com/settings/faq |
+| Agent registration | https://verteae.com/auth.md (not supported)             |
+| Privacy            | https://app.verteae.com/settings/privacy                |
+| Terms              | https://app.verteae.com/settings/terms                  |
+| FAQ                | https://app.verteae.com/settings/faq                    |
+
+## WebMCP (in-browser)
+
+On page load the landing registers browser tools via WebMCP (`modelContext.registerTool`, with `provideContext` fallback): `get_site_overview`, `list_chapters`, `navigate_to_chapter`, `open_app`, `get_discovery_links`.
 
 ## Boundaries
 

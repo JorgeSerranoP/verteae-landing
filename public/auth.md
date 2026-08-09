@@ -17,7 +17,6 @@ Do not probe `POST /agent/auth` or invent token flows against this host. Public 
 - Agent skills: https://verteae.com/.well-known/agent-skills/index.json
 - API catalog: https://verteae.com/.well-known/api-catalog
 
-
 ## Credentials
 
 This origin issues no access tokens, API keys, or identity assertions. Pages are public and unauthenticated. OAuth Protected Resource Metadata and Authorization Server metadata are intentionally unpublished here because there is no protected resource and no issuer.

@@ -23,3 +23,4 @@ Verteae is a posture and mobility wellness app. This origin (verteae.com) is the
 - UI language: Spanish (es-ES)
 - Tone: calm, minimalist, premium wellness — not a fitness tracker
 - Primary CTA: open the app in the browser (no required download)
+- WebMCP: the landing registers in-browser tools (overview, chapters, open app, discovery links) when the browser supports modelContext

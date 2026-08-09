@@ -41,9 +41,11 @@ const { title, description } = Astro.props;
     <CookieConsent />
     <script>
       import { initAppCtaTracking, initChapterViewTracking } from '@/scripts/analytics';
+      import { initWebMcp } from '@/scripts/webmcp';
 
       initAppCtaTracking();
       initChapterViewTracking();
+      void initWebMcp();
     </script>
   </body>
 </html>

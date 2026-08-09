@@ -37,7 +37,7 @@ Git hooks (`.githooks/`): pre-commit formats staged files with Prettier; pre-pus
 ```text
 src/
   pages/index.astro          # Page composition only — import chapters, no heavy markup
-  layouts/Layout.astro       # Document shell + global CSS + PostHog + CookieConsent
+  layouts/Layout.astro       # Document shell + global CSS + PostHog + CookieConsent + WebMCP
   components/chapters/       # Page sections (Hero…Closing)
   components/ui/             # Reusable UI (Brand*, Phone*, AppCta, SectionGlow, ScreenshotSlide, …)
   components/overlays/       # ScreenshotLightbox, CookieConsent
@@ -52,6 +52,7 @@ src/
   scripts/dom.ts             # $/$$ query helpers for client scripts
   scripts/deferred-image.ts  # Lazy reveal helper for screenshot <img>
   scripts/analytics.ts       # Typed PostHog helpers (CTA, lightbox, chapter views)
+  scripts/webmcp.ts          # WebMCP tool registration for in-browser agents
   scripts/day/               # DayChapter client modules (sun arc, schedule, rail, init)
   styles/global.css          # @theme tokens, fonts, a11y base
 public/                      # Favicons, OG image, local WOFF2 fonts, static SVGs
