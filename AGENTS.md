@@ -37,21 +37,22 @@ Git hooks (`.githooks/`): pre-commit formats staged files with Prettier; pre-pus
 ```text
 src/
   pages/index.astro          # Page composition only — import chapters, no heavy markup
-  layouts/Layout.astro       # Document shell + global CSS + PostHog + CookieConsent + WebMCP
+  layouts/Layout.astro       # Document shell + global CSS + PostHog + CookieConsent + ViewportChrome + WebMCP
   components/chapters/       # Page sections (Hero…Closing)
   components/ui/             # Reusable UI (Brand*, Phone*, AppCta, SectionGlow, ScreenshotSlide, …)
-  components/overlays/       # ScreenshotLightbox, CookieConsent
+  components/overlays/       # ScreenshotLightbox, CookieConsent, ViewportChrome
   components/head/           # Seo, PostHog
   components/Footer.astro
   data/copy.ts               # All marketing copy (Spanish)
   data/screenshots.ts        # Screenshot metadata + imports from src/assets/screenshots/
-  consts.ts                  # APP_URL, LEGAL, SEO
+  consts.ts                  # APP_URL, LEGAL, SEO, theme storage / theme-color
   lib/screenshots.ts         # Build-time getImage() optimization for product screenshots
   scripts/gsap.ts            # GSAP + ScrollTrigger/ScrollToPlugin registration
   scripts/motion.ts          # prefersReducedMotion() (no GSAP dependency)
   scripts/dom.ts             # $/$$ query helpers for client scripts
   scripts/deferred-image.ts  # Lazy reveal helper for screenshot <img>
   scripts/analytics.ts       # Typed PostHog helpers (CTA, lightbox, chapter views)
+  scripts/theme.ts           # Light/dark apply + persist (`verteae-theme`)
   scripts/webmcp.ts          # WebMCP tool registration for in-browser agents
   scripts/day/               # DayChapter client modules (sun arc, schedule, rail, init)
   styles/global.css          # @theme tokens, fonts, a11y base
@@ -79,7 +80,7 @@ Canonical rules: [DESIGN.md](./DESIGN.md) and `.github/instructions/design.instr
 
 - Use semantic Tailwind utilities from `@theme` (`bg-primary`, `text-on-surface`, `rounded-xl`, `shadow-soft`, …).
 - **Never** raw hex or arbitrary radii in templates (`bg-[#…]`, `rounded-[…]`).
-- **Never** `dark:` utilities — the landing is light-only.
+- **Never** `dark:` utilities — remap tokens under `html.dark` in `src/styles/global.css`.
 - Outfit = `font-display` (headings/brand); Figtree = `font-body` (body/labels).
 - Inline Heroicons SVGs (`stroke-width="1.5"`); do **not** add the `heroicons` npm package. Decorative SVGs: `aria-hidden="true"`.
 - First viewport: brand-first, one composition — no dashboard clutter (stats, card grids, promo chips).
@@ -106,7 +107,7 @@ Consent-first product analytics via `posthog-js` (PostHog Cloud EU). Shared proj
 | `src/components/head/PostHog.astro`           | Loads & inits PostHog (`opt_out_capturing_by_default: true`, `disable_session_recording: true`, `cross_subdomain_cookie: true`) |
 | `src/components/overlays/CookieConsent.astro` | Non-blocking Accept/Reject banner; persists `granted`/`denied` in `localStorage` key `verteae-cookie-consent`                   |
 | `src/scripts/analytics.ts`                    | Typed helpers: `trackAppCtaClick`, `trackLightboxOpened`, `initAppCtaTracking`, `initChapterViewTracking`                       |
-| `src/layouts/Layout.astro`                    | Mounts PostHog + CookieConsent; calls `initAppCtaTracking` + `initChapterViewTracking`                                          |
+| `src/layouts/Layout.astro`                    | Mounts PostHog + CookieConsent + ViewportChrome; calls `initAppCtaTracking` + `initChapterViewTracking`                         |
 
 Nothing is captured and no PostHog cookie is created until the visitor accepts. Session recording stays off (health/wellness product). Page views use PostHog’s automatic `$pageview` — there is no custom `landing_view` event.
 

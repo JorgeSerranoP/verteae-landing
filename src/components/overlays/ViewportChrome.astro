@@ -1,0 +1,63 @@
+---
+import { themeToggle } from '@/data/copy';
+---
+
+<div class="pointer-events-none fixed inset-0 z-40" data-viewport-chrome>
+  <div
+    class="absolute"
+    style="top: max(1rem, env(safe-area-inset-top)); left: max(1rem, env(safe-area-inset-left));"
+    data-viewport-chrome-menu
+  >
+  </div>
+  <div
+    class="pointer-events-auto absolute"
+    style="top: max(1rem, env(safe-area-inset-top)); right: max(1rem, env(safe-area-inset-right));"
+  >
+    <button
+      type="button"
+      class="bg-card/90 text-on-surface border-border/80 hover:bg-muted shadow-soft inline-flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border transition-colors duration-150"
+      data-theme-toggle
+      aria-label={themeToggle.toDark}
+      aria-pressed="false"
+    >
+      <span class="relative inline-flex h-6 w-6">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          aria-hidden="true"
+          class="absolute inset-0 h-6 w-6"
+          data-theme-icon="moon"
+          viewBox="0 0 24 24"
+          ><path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M21.752 15.002A9.7 9.7 0 0 1 18 15.75 9.75 9.75 0 0 1 8.25 6c0-1.33.266-2.597.748-3.752A9.75 9.75 0 0 0 3 11.25 9.75 9.75 0 0 0 12.75 21a9.75 9.75 0 0 0 9.002-5.998"
+          ></path></svg
+        >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          aria-hidden="true"
+          class="absolute inset-0 h-6 w-6"
+          data-theme-icon="sun"
+          viewBox="0 0 24 24"
+          ><path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0"
+          ></path></svg
+        >
+      </span>
+    </button>
+  </div>
+</div>
+
+<script>
+  import { initThemeToggle } from '@/scripts/theme';
+
+  initThemeToggle();
+</script>

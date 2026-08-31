@@ -162,6 +162,11 @@ export const footer = {
   faq: 'FAQ',
 } as const;
 
+export const themeToggle = {
+  toDark: 'Activar modo oscuro',
+  toLight: 'Activar modo claro',
+} as const;
+
 export const cookieConsent = {
   ariaLabel: 'Preferencias de cookies',
   message:

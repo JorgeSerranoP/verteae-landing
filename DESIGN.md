@@ -24,6 +24,27 @@ colors:
   muted-hover: '#E2E0D4'
   shadow-soft: '0 2px 8px rgba(56,62,54,0.05), 0 8px 48px rgba(56,62,54,0.09)'
 
+colors-dark:
+  primary: '#7FA383'
+  primary-fg: '#222720'
+  secondary: '#2E3830'
+  secondary-fg: '#C4D4C0'
+  tertiary: '#3D4F3E'
+  neutral: '#1A1F1A'
+  surface: '#222720'
+  surface-soft: '#2A2F28'
+  card: '#2A2F29'
+  on-surface: '#E8E4D8'
+  muted: '#2F342E'
+  muted-fg: '#909E8D'
+  border: '#3A3F39'
+  ring: '#7FA383'
+  error: '#E47868'
+  error-hover: '#C05544'
+  primary-hover: '#739777'
+  muted-hover: '#383D38'
+  shadow-soft: '0 4px 24px rgba(0,0,0,0.35)'
+
 typography:
   display-xl:
     fontFamily: Outfit
@@ -173,7 +194,7 @@ message.
 Foreground tokens use the `-fg` suffix (`primary-fg`, `secondary-fg`, `muted-fg`),
 matching CSS custom properties and Tailwind utilities.
 
-The landing is **light-only**. There is no dark-mode token mirror in CSS.
+A dark mode mirror exists — see [Dark Mode](#dark-mode) below.
 
 ## Typography
 
@@ -221,7 +242,8 @@ Depth via **tonal layers**, not stacked shadows:
 3. `card` — interactive or raised surfaces
 
 Use `shadow-soft` for floating surfaces only — diffuse, low-opacity,
-sage-tinted. Never harsh black shadows.
+sage-tinted in light; deeper in dark (`0 4px 24px rgba(0,0,0,0.35)`).
+Never harsh pure-black shadows stacked for hierarchy.
 
 ## Shapes
 
@@ -250,19 +272,54 @@ Do **not** add the `heroicons` npm package.
 - Decorative SVGs: `aria-hidden="true"`
 - Icon-only controls: accessible name on the control, not the SVG
 
+## Dark Mode
+
+All design tokens are overridden under the `.dark` class on `<html>`. The
+palette shifts to deep sage greens with a softened, lighter sage accent so it
+never glows against dark backgrounds.
+
+- Neutral canvas: `#1A1F1A` — surface: `#222720` — card: `#2A2F29`
+- Primary (active/CTA): `#7FA383` (lighter, desaturated)
+- Primary foreground: `#222720` (deep ink on sage fills — cream fails contrast in dark mode)
+- On-surface text: `#E8E4D8` — muted text: `#909E8D`
+- Hover states darken slightly from base (never lighten): `primary-hover (#739777)`,
+  `muted-hover (#383D38)`, `error-hover (#C05544)`
+- Shadow deepens: `0 4px 24px rgba(0,0,0,0.35)`
+
+Implementation rules:
+
+- **Never use `dark:` Tailwind utilities.** CSS custom properties are redefined
+  under `html.dark { ... }` in `src/styles/global.css`; all token classes adapt
+  automatically.
+- Toggle lives in the viewport HUD (`ViewportChrome`), top-right. First visit
+  follows `prefers-color-scheme`; after a click, persist `verteae-theme`.
+- A blocking inline script in `Layout` applies `html.dark` before first paint.
+
 ## Color scheme
 
-Light-only: `Layout` sets `<meta name="color-scheme" content="light">`.
-Do **not** use `dark:` Tailwind utilities or add a `.dark` token block unless
-product decides to ship a dark theme.
+`Layout` sets `<meta name="color-scheme" content="light dark">`. CSS `color-scheme`
+follows the active theme (`light` on `html`, `dark` on `html.dark`).
+
+Do **not** use `dark:` Tailwind utilities. Tokens remap under `html.dark` in
+`src/styles/global.css`; semantic classes (`bg-primary`, `text-on-surface`) adapt
+on their own.
+
+Theme preference: first visit follows `prefers-color-scheme`; a toggle click
+persists `light` | `dark` in `localStorage` key `verteae-theme`. An inline script
+in `Layout` applies `html.dark` before first paint.
+
+Viewport chrome (`ViewportChrome`) is a `fixed inset-0` HUD: theme toggle in the
+top-right corner; top-left reserved for a future submenu. `pointer-events-none`
+on the overlay so scroll and clicks pass through except the control.
 
 ## Token rules (hard)
 
 - Semantic utilities only: `bg-primary`, `text-on-surface`, `rounded-xl`, etc.
 - **Never** raw hex in templates (`bg-[#...]`, `text-[#...]`)
 - **Never** arbitrary radii (`rounded-[...]`)
+- **Never** `dark:` utilities — override tokens on `html.dark` instead
 - Prefer `shadow-soft` for floating surfaces
-- Tokens live in `src/styles/global.css` (`@theme { ... }`)
+- Tokens live in `src/styles/global.css` (`@theme { ... }` + `html.dark { ... }`)
 
 ## Do's and Don'ts
 

@@ -3,6 +3,8 @@ import '@/styles/global.css';
 import PostHog from '@/components/head/PostHog.astro';
 import Seo from '@/components/head/Seo.astro';
 import CookieConsent from '@/components/overlays/CookieConsent.astro';
+import ViewportChrome from '@/components/overlays/ViewportChrome.astro';
+import { THEME_COLOR, THEME_STORAGE_KEY } from '@/consts';
 
 interface Props {
   title?: string;
@@ -17,8 +19,21 @@ const { title, description } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#F8F5EE" />
-    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content={THEME_COLOR.light} />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline define:vars={{ THEME_STORAGE_KEY, THEME_COLOR }}>
+      try {
+        const stored = localStorage.getItem(THEME_STORAGE_KEY);
+        const dark =
+          stored === 'dark' ||
+          (stored !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        if (dark) document.documentElement.classList.add('dark');
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', dark ? THEME_COLOR.dark : THEME_COLOR.light);
+      } catch {
+        /* localStorage can throw in private mode */
+      }
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
@@ -37,6 +52,7 @@ const { title, description } = Astro.props;
     <PostHog />
   </head>
   <body class="bg-neutral text-on-surface font-body antialiased">
+    <ViewportChrome />
     <slot />
     <CookieConsent />
     <script>

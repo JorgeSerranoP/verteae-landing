@@ -1,5 +1,12 @@
 export const APP_URL = 'https://app.verteae.com';
 
+export const THEME_STORAGE_KEY = 'verteae-theme';
+
+export const THEME_COLOR = {
+  light: '#F8F5EE',
+  dark: '#1A1F1A',
+} as const;
+
 export const LEGAL = {
   privacy: `${APP_URL}/settings/privacy`,
   terms: `${APP_URL}/settings/terms`,
