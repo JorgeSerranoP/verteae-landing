@@ -157,6 +157,11 @@
     transition-delay: 0s !important;
     scroll-behavior: auto !important;
   }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
 }
 
 /* ── Dark theme tokens (mirrors the product app) ─────────── */
@@ -202,4 +207,91 @@ html.dark [data-theme-icon='moon'] {
 
 html:not(.dark) [data-theme-icon='sun'] {
   display: none;
+}
+
+/* ── View transition: theme toggle (S-curve sweep, same as the app) ─ */
+::view-transition {
+  background-color: var(--color-neutral);
+}
+
+:root {
+  --expo-out: linear(
+    0 0%,
+    0.1684 2.66%,
+    0.3165 5.49%,
+    0.446 8.52%,
+    0.5581 11.78%,
+    0.6535 15.29%,
+    0.7341 19.11%,
+    0.8011 23.3%,
+    0.8557 27.93%,
+    0.8962 32.68%,
+    0.9283 38.01%,
+    0.9529 44.08%,
+    0.9711 51.14%,
+    0.9833 59.06%,
+    0.9915 68.74%,
+    1 100%
+  );
+  /* S-curve sweep covers 2070px total (from -70 to 2000). Larger screens use
+   * a bigger fraction of that path under ease-in-out, so they need less total
+   * time to produce the same ~0.7s of visible sweep. */
+  --vt-duration: 2.4s;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --vt-duration: 2s;
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --vt-duration: 1.6s;
+  }
+}
+
+:root.theme-transition-to-dark::view-transition-group(root),
+:root.theme-transition-to-light::view-transition-group(root) {
+  animation-timing-function: var(--expo-out);
+}
+
+:root.theme-transition-to-dark::view-transition-new(root) {
+  animation: vt-spine-left-to-right var(--vt-duration) ease-in-out both;
+}
+
+:root.theme-transition-to-light::view-transition-new(root) {
+  animation: vt-spine-right-to-left var(--vt-duration) ease-in-out both;
+}
+
+:root.theme-transition-to-dark::view-transition-old(root),
+:root.theme-transition-to-light::view-transition-old(root) {
+  animation: none;
+  z-index: -1;
+}
+
+@keyframes vt-spine-left-to-right {
+  from {
+    clip-path: path(
+      'M -70 0 C 10 150, 10 300, -70 450 C -150 600, -150 750, -70 900 L 0 9999 L 0 0 Z'
+    );
+  }
+  to {
+    clip-path: path(
+      'M 2000 0 C 2080 150, 2080 300, 2000 450 C 1920 600, 1920 750, 2000 900 L 0 9999 L 0 0 Z'
+    );
+  }
+}
+
+@keyframes vt-spine-right-to-left {
+  from {
+    clip-path: path(
+      'M 2000 0 C 2080 150, 2080 300, 2000 450 C 1920 600, 1920 750, 2000 900 L 9999 9999 L 9999 0 Z'
+    );
+  }
+  to {
+    clip-path: path(
+      'M -70 0 C 10 150, 10 300, -70 450 C -150 600, -150 750, -70 900 L 9999 9999 L 9999 0 Z'
+    );
+  }
 }

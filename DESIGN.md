@@ -294,6 +294,9 @@ Implementation rules:
 - Toggle lives in the viewport HUD (`ViewportChrome`), top-right. First visit
   follows `prefers-color-scheme`; after a click, persist `verteae-theme`.
 - A blocking inline script in `Layout` applies `html.dark` before first paint.
+- Click uses `document.startViewTransition()` with the same S-curve sweep as
+  the product app (`theme-transition-to-dark` / `theme-transition-to-light`).
+  Skipped when `prefers-reduced-motion` is on or the API is missing.
 
 ## Color scheme
 

@@ -1,6 +1,7 @@
 import { THEME_COLOR, THEME_STORAGE_KEY } from '@/consts';
 import { themeToggle } from '@/data/copy';
 import { $ } from '@/scripts/dom';
+import { prefersReducedMotion } from '@/scripts/motion';
 
 export type Theme = 'light' | 'dark';
 
@@ -48,6 +49,31 @@ function persistTheme(theme: Theme) {
   applyTheme(theme);
 }
 
+let themeTransition: ViewTransition | undefined;
+
+function persistThemeWithTransition(theme: Theme) {
+  if (themeTransition) return;
+
+  const root = document.documentElement;
+  const doChange = () => persistTheme(theme);
+
+  if (!document.startViewTransition || prefersReducedMotion()) {
+    doChange();
+    return;
+  }
+
+  const transitionClass =
+    theme === 'dark' ? 'theme-transition-to-dark' : 'theme-transition-to-light';
+  root.classList.remove('theme-transition-to-dark', 'theme-transition-to-light');
+  root.classList.add(transitionClass);
+
+  themeTransition = document.startViewTransition(doChange);
+  void themeTransition.finished.finally(() => {
+    root.classList.remove(transitionClass);
+    themeTransition = undefined;
+  });
+}
+
 let mediaQuery: MediaQueryList | undefined;
 let onSystemChange: ((event: MediaQueryListEvent) => void) | undefined;
 
@@ -76,6 +102,8 @@ export function initThemeToggle() {
 
   $('[data-theme-toggle]')?.addEventListener('click', () => {
     stopFollowingSystem();
-    persistTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
+    persistThemeWithTransition(
+      document.documentElement.classList.contains('dark') ? 'light' : 'dark',
+    );
   });
 }
