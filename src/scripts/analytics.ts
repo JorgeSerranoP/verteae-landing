@@ -1,3 +1,5 @@
+import type { ChapterId } from '@/data/chapters';
+
 export type AppCtaPlacement = 'hero' | 'product' | 'close';
 
 const APP_CTA_PLACEMENTS = new Set<AppCtaPlacement>(['hero', 'product', 'close']);
@@ -12,6 +14,10 @@ export function trackAppCtaClick(placement: AppCtaPlacement) {
 
 export function trackLightboxOpened(screenshotIndex: number) {
   window.posthog?.capture('lightbox_opened', { screenshot_index: screenshotIndex });
+}
+
+export function trackChapterNavClicked(chapter: ChapterId) {
+  window.posthog?.capture('chapter_nav_clicked', { chapter });
 }
 
 function trackChapterViewed(chapter: string) {

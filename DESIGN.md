@@ -311,9 +311,9 @@ Theme preference: first visit follows `prefers-color-scheme`; a toggle click
 persists `light` | `dark` in `localStorage` key `verteae-theme`. An inline script
 in `Layout` applies `html.dark` before first paint.
 
-Viewport chrome (`ViewportChrome`) is a `fixed inset-0` HUD: theme toggle in the
-top-right corner; top-left reserved for a future submenu. `pointer-events-none`
-on the overlay so scroll and clicks pass through except the control.
+Viewport chrome (`ViewportChrome`) is a `fixed inset-0` HUD: chapter jump
+submenu in the top-left corner; theme toggle in the top-right. `pointer-events-none`
+on the overlay so scroll and clicks pass through except the controls.
 
 ## Token rules (hard)
 

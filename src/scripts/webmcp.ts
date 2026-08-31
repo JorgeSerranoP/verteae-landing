@@ -1,6 +1,7 @@
 import { APP_URL, LEGAL, SEO } from '@/consts';
+import { chapters, isChapterId } from '@/data/chapters';
 import { brand } from '@/data/copy';
-import { prefersReducedMotion } from '@/scripts/motion';
+import { scrollToChapter } from '@/scripts/scroll-to-chapter';
 
 type JsonSchemaObject = {
   type: 'object';
@@ -24,22 +25,6 @@ type ModelContextLike = {
   registerTool?: (tool: WebMcpTool, options?: { signal?: AbortSignal }) => void | Promise<void>;
   provideContext?: (context: { tools: WebMcpTool[] }) => void | Promise<void>;
 };
-
-const CHAPTERS = [
-  { id: 'hero', elementId: 'inicio', label: 'Hero and brand introduction' },
-  { id: 'spine', elementId: 'spine', label: 'Spine narrative beats' },
-  { id: 'day', elementId: 'dia', label: 'Day rhythm moments' },
-  { id: 'product', elementId: 'producto', label: 'Product screenshots and CTA' },
-  { id: 'pause', elementId: 'pausa', label: 'Pause chapter' },
-  { id: 'capabilities', elementId: 'capacidades', label: 'Capabilities' },
-  { id: 'close', elementId: 'cerrar', label: 'Closing CTA' },
-] as const;
-
-type ChapterId = (typeof CHAPTERS)[number]['id'];
-
-function isChapterId(value: unknown): value is ChapterId {
-  return typeof value === 'string' && CHAPTERS.some((chapter) => chapter.id === value);
-}
 
 function textResult(text: string) {
   return { content: [{ type: 'text' as const, text }] };
@@ -92,7 +77,11 @@ function createTools(): WebMcpTool[] {
       execute() {
         return textResult(
           JSON.stringify(
-            CHAPTERS.map(({ id, label, elementId }) => ({ id, label, elementId })),
+            chapters.map(({ id, agentLabel, elementId }) => ({
+              id,
+              label: agentLabel,
+              elementId,
+            })),
             null,
             2,
           ),
@@ -108,7 +97,7 @@ function createTools(): WebMcpTool[] {
         properties: {
           chapter: {
             type: 'string',
-            enum: CHAPTERS.map((chapter) => chapter.id),
+            enum: chapters.map((chapter) => chapter.id),
             description: 'Chapter id to bring into view.',
           },
         },
@@ -119,26 +108,16 @@ function createTools(): WebMcpTool[] {
       execute({ chapter }) {
         if (!isChapterId(chapter)) {
           return textResult(
-            `Unknown chapter. Valid ids: ${CHAPTERS.map((item) => item.id).join(', ')}`,
+            `Unknown chapter. Valid ids: ${chapters.map((item) => item.id).join(', ')}`,
           );
         }
 
-        const target = CHAPTERS.find((item) => item.id === chapter);
-        const element = target
-          ? (document.getElementById(target.elementId) ??
-            document.querySelector(`[data-chapter="${chapter}"]`))
-          : null;
-
-        if (!(element instanceof HTMLElement)) {
+        const target = chapters.find((item) => item.id === chapter);
+        if (!scrollToChapter(chapter)) {
           return textResult(`Chapter "${chapter}" was not found on this page.`);
         }
 
-        element.scrollIntoView({
-          behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-          block: 'start',
-        });
-
-        return textResult(`Scrolled to chapter "${chapter}" (${target?.label ?? chapter}).`);
+        return textResult(`Scrolled to chapter "${chapter}" (${target?.agentLabel ?? chapter}).`);
       },
     },
     {

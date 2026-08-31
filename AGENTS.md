@@ -44,6 +44,7 @@ src/
   components/head/           # Seo, PostHog
   components/Footer.astro
   data/copy.ts               # All marketing copy (Spanish)
+  data/chapters.ts           # Chapter ids, element ids, nav labels
   data/screenshots.ts        # Screenshot metadata + imports from src/assets/screenshots/
   consts.ts                  # APP_URL, LEGAL, SEO, theme storage / theme-color
   lib/screenshots.ts         # Build-time getImage() optimization for product screenshots
@@ -51,8 +52,10 @@ src/
   scripts/motion.ts          # prefersReducedMotion() (no GSAP dependency)
   scripts/dom.ts             # $/$$ query helpers for client scripts
   scripts/deferred-image.ts  # Lazy reveal helper for screenshot <img>
-  scripts/analytics.ts       # Typed PostHog helpers (CTA, lightbox, chapter views)
+  scripts/analytics.ts       # Typed PostHog helpers (CTA, lightbox, chapter views / nav)
   scripts/theme.ts           # Light/dark apply + persist (`verteae-theme`)
+  scripts/chapter-nav.ts     # ViewportChrome section menu (open/close, active chapter)
+  scripts/scroll-to-chapter.ts # GSAP ScrollToPlugin jump to a chapter
   scripts/webmcp.ts          # WebMCP tool registration for in-browser agents
   scripts/day/               # DayChapter client modules (sun arc, schedule, rail, init)
   styles/global.css          # @theme tokens, fonts, a11y base
@@ -102,22 +105,23 @@ Canonical rules: [DESIGN.md](./DESIGN.md) and `.github/instructions/design.instr
 
 Consent-first product analytics via `posthog-js` (PostHog Cloud EU). Shared project with the Angular app on `app.verteae.com`. Env: `PUBLIC_POSTHOG_PROJECT_TOKEN`, `PUBLIC_POSTHOG_HOST` (see `.env.example`; never commit `.env`).
 
-| Piece                                         | Role                                                                                                                            |
-| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| `src/components/head/PostHog.astro`           | Loads & inits PostHog (`opt_out_capturing_by_default: true`, `disable_session_recording: true`, `cross_subdomain_cookie: true`) |
-| `src/components/overlays/CookieConsent.astro` | Non-blocking Accept/Reject banner; persists `granted`/`denied` in `localStorage` key `verteae-cookie-consent`                   |
-| `src/scripts/analytics.ts`                    | Typed helpers: `trackAppCtaClick`, `trackLightboxOpened`, `initAppCtaTracking`, `initChapterViewTracking`                       |
-| `src/layouts/Layout.astro`                    | Mounts PostHog + CookieConsent + ViewportChrome; calls `initAppCtaTracking` + `initChapterViewTracking`                         |
+| Piece                                         | Role                                                                                                                                |
+| --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `src/components/head/PostHog.astro`           | Loads & inits PostHog (`opt_out_capturing_by_default: true`, `disable_session_recording: true`, `cross_subdomain_cookie: true`)     |
+| `src/components/overlays/CookieConsent.astro` | Non-blocking Accept/Reject banner; persists `granted`/`denied` in `localStorage` key `verteae-cookie-consent`                       |
+| `src/scripts/analytics.ts`                    | Typed helpers: `trackAppCtaClick`, `trackLightboxOpened`, `trackChapterNavClicked`, `initAppCtaTracking`, `initChapterViewTracking` |
+| `src/layouts/Layout.astro`                    | Mounts PostHog + CookieConsent + ViewportChrome; calls `initAppCtaTracking` + `initChapterViewTracking`                             |
 
 Nothing is captured and no PostHog cookie is created until the visitor accepts. Session recording stays off (health/wellness product). Page views use PostHog’s automatic `$pageview` — there is no custom `landing_view` event.
 
 Custom events (snake_case names; extend via `src/scripts/analytics.ts`, do not call `posthog.capture` ad hoc from components):
 
-| Event             | Properties                                                                                   |
-| ----------------- | -------------------------------------------------------------------------------------------- |
-| `app_cta_clicked` | `placement`: `'hero' \| 'product' \| 'close'`                                                |
-| `lightbox_opened` | `screenshot_index`                                                                           |
-| `chapter_viewed`  | `chapter`: `'hero' \| 'spine' \| 'day' \| 'product' \| 'pause' \| 'capabilities' \| 'close'` |
+| Event                 | Properties                                                                                   |
+| --------------------- | -------------------------------------------------------------------------------------------- |
+| `app_cta_clicked`     | `placement`: `'hero' \| 'product' \| 'close'`                                                |
+| `lightbox_opened`     | `screenshot_index`                                                                           |
+| `chapter_viewed`      | `chapter`: `'hero' \| 'spine' \| 'day' \| 'product' \| 'pause' \| 'capabilities' \| 'close'` |
+| `chapter_nav_clicked` | `chapter`: `'hero' \| 'spine' \| 'day' \| 'product' \| 'pause' \| 'capabilities' \| 'close'` |
 
 ## Do not
 

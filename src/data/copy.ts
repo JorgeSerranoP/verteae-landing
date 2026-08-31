@@ -167,6 +167,12 @@ export const themeToggle = {
   toLight: 'Activar modo claro',
 } as const;
 
+export const chapterNav = {
+  open: 'Ir a una sección',
+  close: 'Cerrar menú de secciones',
+  ariaLabel: 'Secciones',
+} as const;
+
 export const cookieConsent = {
   ariaLabel: 'Preferencias de cookies',
   message:
