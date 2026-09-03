@@ -26,5 +26,6 @@ This origin issues no access tokens, API keys, or identity assertions. Pages are
 People open the Verteae web app in the browser (no agent-mediated signup on this landing):
 
 - App: https://app.verteae.com/
-- Privacy: https://app.verteae.com/settings/privacy
-- Terms: https://app.verteae.com/settings/terms
+- Privacy: https://verteae.com/privacidad
+- Terms: https://verteae.com/terminos
+- FAQ: https://verteae.com/faq

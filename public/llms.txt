@@ -14,9 +14,9 @@ Verteae is a posture and mobility wellness app. This origin (verteae.com) is the
 - Agent skills: https://verteae.com/.well-known/agent-skills/index.json
 - Agent registration (auth.md): https://verteae.com/auth.md
 
-- Privacy: https://app.verteae.com/settings/privacy
-- Terms: https://app.verteae.com/settings/terms
-- FAQ: https://app.verteae.com/settings/faq
+- Privacy: https://verteae.com/privacidad
+- Terms: https://verteae.com/terminos
+- FAQ: https://verteae.com/faq
 
 ## Notes
 

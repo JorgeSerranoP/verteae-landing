@@ -6,6 +6,7 @@ interface Props {
   description?: string;
   pathname?: string;
   includeAppSchema?: boolean;
+  jsonLd?: Record<string, unknown>;
 }
 
 const {
@@ -13,6 +14,7 @@ const {
   description = SEO.description,
   pathname = Astro.url.pathname,
   includeAppSchema = true,
+  jsonLd,
 } = Astro.props;
 
 const site = Astro.site;
@@ -69,3 +71,4 @@ const structuredData = {
     <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />
   ) : null
 }
+{jsonLd ? <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} /> : null}

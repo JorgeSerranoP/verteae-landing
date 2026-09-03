@@ -2,6 +2,7 @@
 layout: ../layouts/LegalLayout.astro
 title: Preguntas frecuentes
 description: Respuestas sobre cuenta, recordatorios, progreso y uso sin conexión en Verteae.
+schema: faq
 ---
 
 ## ¿Necesito crear una cuenta?

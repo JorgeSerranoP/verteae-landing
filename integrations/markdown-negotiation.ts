@@ -2,7 +2,7 @@ import type { AstroIntegration } from 'astro';
 import { writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { APP_URL, LEGAL, SEO } from '../src/consts';
+import { APP_URL, LEGAL_ABSOLUTE, SEO } from '../src/consts';
 import {
   brand,
   capabilities,
@@ -80,9 +80,9 @@ function buildLandingMarkdown(): string {
     '## Enlaces',
     '',
     `- App: ${APP_URL}`,
-    `- ${footer.privacy}: ${LEGAL.privacy}`,
-    `- ${footer.terms}: ${LEGAL.terms}`,
-    `- ${footer.faq}: ${LEGAL.faq}`,
+    `- ${footer.privacy}: ${LEGAL_ABSOLUTE.privacy}`,
+    `- ${footer.terms}: ${LEGAL_ABSOLUTE.terms}`,
+    `- ${footer.faq}: ${LEGAL_ABSOLUTE.faq}`,
     '',
   ].join('\n');
 

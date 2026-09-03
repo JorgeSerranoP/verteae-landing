@@ -1,4 +1,4 @@
-import { APP_URL, LEGAL, SEO } from '@/consts';
+import { APP_URL, LEGAL_ABSOLUTE, SEO } from '@/consts';
 import { chapters, isChapterId } from '@/data/chapters';
 import { brand } from '@/data/copy';
 import { scrollToChapter } from '@/scripts/scroll-to-chapter';
@@ -155,9 +155,9 @@ function createTools(): WebMcpTool[] {
               agentIndex: 'https://verteae.com/.well-known/agent-index.json',
               agentSkills: 'https://verteae.com/.well-known/agent-skills/index.json',
               authMd: 'https://verteae.com/auth.md',
-              privacy: LEGAL.privacy,
-              terms: LEGAL.terms,
-              faq: LEGAL.faq,
+              privacy: LEGAL_ABSOLUTE.privacy,
+              terms: LEGAL_ABSOLUTE.terms,
+              faq: LEGAL_ABSOLUTE.faq,
             },
             null,
             2,

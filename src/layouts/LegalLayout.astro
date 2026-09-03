@@ -8,13 +8,37 @@ type Props = MarkdownLayoutProps<{
   title: string;
   description: string;
   updated?: string;
+  schema?: 'faq';
 }>;
 
 const { frontmatter } = Astro.props;
 const title = `${frontmatter.title} | ${SEO.siteName}`;
+
+const faqJsonLd =
+  frontmatter.schema === 'faq'
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: Astro.props
+          .rawContent()
+          .split(/^## /m)
+          .slice(1)
+          .map((block) => {
+            const [name, ...rest] = block.split('\n');
+            return {
+              '@type': 'Question',
+              name: name.trim(),
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: rest.join('\n').trim(),
+              },
+            };
+          }),
+      }
+    : undefined;
 ---
 
-<Layout title={title} description={frontmatter.description} chrome="document">
+<Layout title={title} description={frontmatter.description} chrome="document" jsonLd={faqJsonLd}>
   <div class="flex min-h-dvh flex-col">
     <article class="mx-auto w-full max-w-3xl flex-1 px-5 pt-28 pb-16 md:px-8 md:pt-32 md:pb-20">
       <header class="mb-10 flex flex-col gap-2 md:mb-12">

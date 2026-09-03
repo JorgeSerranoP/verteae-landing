@@ -10,9 +10,10 @@ interface Props {
   title?: string;
   description?: string;
   chrome?: 'landing' | 'document';
+  jsonLd?: Record<string, unknown>;
 }
 
-const { title, description, chrome = 'landing' } = Astro.props;
+const { title, description, chrome = 'landing', jsonLd } = Astro.props;
 ---
 
 <!doctype html>
@@ -49,7 +50,12 @@ const { title, description, chrome = 'landing' } = Astro.props;
       type="font/woff2"
       crossorigin
     />
-    <Seo title={title} description={description} includeAppSchema={chrome === 'landing'} />
+    <Seo
+      title={title}
+      description={description}
+      includeAppSchema={chrome === 'landing'}
+      jsonLd={jsonLd}
+    />
     <PostHog />
   </head>
   <body class="bg-neutral text-on-surface font-body antialiased">

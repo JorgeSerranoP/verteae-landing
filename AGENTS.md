@@ -50,7 +50,7 @@ src/
   data/copy.ts               # All marketing copy (Spanish)
   data/chapters.ts           # Chapter ids, element ids, nav labels
   data/screenshots.ts        # Screenshot metadata + imports from src/assets/screenshots/
-  consts.ts                  # APP_URL, LEGAL, SEO, theme storage / theme-color
+  consts.ts                  # APP_URL, SITE_ORIGIN, LEGAL, LEGAL_ABSOLUTE, SEO, theme storage / theme-color
   lib/screenshots.ts         # Build-time getImage() optimization for product screenshots
   scripts/gsap.ts            # GSAP + ScrollTrigger/ScrollToPlugin registration
   scripts/motion.ts          # prefersReducedMotion() (no GSAP dependency)

@@ -32,9 +32,9 @@ Verteae is a posture and mobility wellness app. This origin (`https://verteae.co
 | Agent index        | https://verteae.com/.well-known/agent-index.json        |
 | Agent skills index | https://verteae.com/.well-known/agent-skills/index.json |
 | Agent registration | https://verteae.com/auth.md (not supported)             |
-| Privacy            | https://app.verteae.com/settings/privacy                |
-| Terms              | https://app.verteae.com/settings/terms                  |
-| FAQ                | https://app.verteae.com/settings/faq                    |
+| Privacy            | https://verteae.com/privacidad                          |
+| Terms              | https://verteae.com/terminos                            |
+| FAQ                | https://verteae.com/faq                                 |
 
 ## WebMCP (in-browser)
 
