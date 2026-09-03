@@ -37,7 +37,11 @@ Git hooks (`.githooks/`): pre-commit formats staged files with Prettier; pre-pus
 ```text
 src/
   pages/index.astro          # Page composition only — import chapters, no heavy markup
+  pages/privacidad.md        # Privacy policy (LegalLayout)
+  pages/terminos.md          # Terms of use (LegalLayout)
+  pages/faq.md               # Public FAQ (LegalLayout)
   layouts/Layout.astro       # Document shell + global CSS + PostHog + CookieConsent + ViewportChrome + WebMCP
+  layouts/LegalLayout.astro  # Markdown document pages — no chapter HUD, home control + footer
   components/chapters/       # Page sections (Hero…Closing)
   components/ui/             # Reusable UI (Brand*, Phone*, AppCta, SectionGlow, ScreenshotSlide, …)
   components/overlays/       # ScreenshotLightbox, CookieConsent, ViewportChrome

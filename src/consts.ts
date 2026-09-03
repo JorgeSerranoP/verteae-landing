@@ -8,9 +8,9 @@ export const THEME_COLOR = {
 } as const;
 
 export const LEGAL = {
-  privacy: `${APP_URL}/settings/privacy`,
-  terms: `${APP_URL}/settings/terms`,
-  faq: `${APP_URL}/settings/faq`,
+  privacy: '/privacidad',
+  terms: '/terminos',
+  faq: '/faq',
 } as const;
 
 export const SEO = {

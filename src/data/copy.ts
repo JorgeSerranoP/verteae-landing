@@ -173,10 +173,15 @@ export const chapterNav = {
   ariaLabel: 'Secciones',
 } as const;
 
+export const documentChrome = {
+  home: 'Volver a Verteae',
+} as const;
+
 export const cookieConsent = {
   ariaLabel: 'Preferencias de cookies',
   message:
     'Usamos una herramienta de analítica para entender cómo se usa esta web y mejorarla. No la usamos con fines publicitarios ni la compartimos con terceros.',
+  moreInfo: 'Más información',
   reject: 'Rechazar',
   accept: 'Aceptar',
 } as const;

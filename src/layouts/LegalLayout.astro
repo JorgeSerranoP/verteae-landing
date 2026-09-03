@@ -1,0 +1,40 @@
+---
+import type { MarkdownLayoutProps } from 'astro';
+import Footer from '@/components/Footer.astro';
+import { SEO } from '@/consts';
+import Layout from '@/layouts/Layout.astro';
+
+type Props = MarkdownLayoutProps<{
+  title: string;
+  description: string;
+  updated?: string;
+}>;
+
+const { frontmatter } = Astro.props;
+const title = `${frontmatter.title} | ${SEO.siteName}`;
+---
+
+<Layout title={title} description={frontmatter.description} chrome="document">
+  <div class="flex min-h-dvh flex-col">
+    <article class="mx-auto w-full max-w-3xl flex-1 px-5 pt-28 pb-16 md:px-8 md:pt-32 md:pb-20">
+      <header class="mb-10 flex flex-col gap-2 md:mb-12">
+        <h1 class="font-display text-headline-lg tracking-headline text-on-surface font-medium">
+          {frontmatter.title}
+        </h1>
+        {
+          frontmatter.updated ? (
+            <p class="font-body text-body-sm text-muted-fg">
+              Última actualización: {frontmatter.updated}
+            </p>
+          ) : null
+        }
+      </header>
+      <div
+        class="font-body text-body-md text-muted-fg [&_a]:text-primary [&_a]:hover:text-primary-hover [&_h2]:font-display [&_h2]:text-title [&_h2]:text-on-surface [&_h3]:font-body [&_h3]:text-body-md [&_h3]:text-on-surface [&_li]:text-body-md [&_p]:text-body-md [&_ul]:marker:text-primary flex flex-col gap-3 [&_a]:font-medium [&_h2]:mt-8 [&_h2]:scroll-mt-28 [&_h2]:font-medium [&_h2:first-child]:mt-0 [&_h3]:mt-4 [&_h3]:scroll-mt-28 [&_h3]:font-medium [&_ul]:mt-1 [&_ul]:mb-2 [&_ul]:flex [&_ul]:list-disc [&_ul]:flex-col [&_ul]:gap-1.5 [&_ul]:pl-5"
+      >
+        <slot />
+      </div>
+    </article>
+    <Footer />
+  </div>
+</Layout>

@@ -5,12 +5,14 @@ interface Props {
   title?: string;
   description?: string;
   pathname?: string;
+  includeAppSchema?: boolean;
 }
 
 const {
   title = SEO.title,
   description = SEO.description,
   pathname = Astro.url.pathname,
+  includeAppSchema = true,
 } = Astro.props;
 
 const site = Astro.site;
@@ -62,4 +64,8 @@ const structuredData = {
 <meta name="twitter:image" content={ogImage} />
 <meta name="twitter:image:alt" content={SEO.imageAlt} />
 
-<script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />
+{
+  includeAppSchema ? (
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />
+  ) : null
+}

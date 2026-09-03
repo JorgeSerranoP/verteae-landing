@@ -9,9 +9,10 @@ import { THEME_COLOR, THEME_STORAGE_KEY } from '@/consts';
 interface Props {
   title?: string;
   description?: string;
+  chrome?: 'landing' | 'document';
 }
 
-const { title, description } = Astro.props;
+const { title, description, chrome = 'landing' } = Astro.props;
 ---
 
 <!doctype html>
@@ -48,11 +49,11 @@ const { title, description } = Astro.props;
       type="font/woff2"
       crossorigin
     />
-    <Seo title={title} description={description} />
+    <Seo title={title} description={description} includeAppSchema={chrome === 'landing'} />
     <PostHog />
   </head>
   <body class="bg-neutral text-on-surface font-body antialiased">
-    <ViewportChrome />
+    <ViewportChrome variant={chrome} />
     <slot />
     <CookieConsent />
     <script>

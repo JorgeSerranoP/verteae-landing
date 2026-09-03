@@ -3,6 +3,7 @@ import { LEGAL, SEO } from '@/consts';
 import { footer } from '@/data/copy';
 
 const year = new Date().getFullYear();
+const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
 
 const links = [
   { href: LEGAL.privacy, label: footer.privacy },
@@ -25,8 +26,8 @@ const links = [
             <li>
               <a
                 href={link.href}
-                class="hover:text-on-surface inline-flex min-h-10 items-center transition-colors duration-150 md:min-h-11"
-                rel="noopener noreferrer"
+                class="hover:text-on-surface aria-[current=page]:text-on-surface inline-flex min-h-10 items-center transition-colors duration-150 md:min-h-11"
+                aria-current={currentPath === link.href ? 'page' : undefined}
               >
                 {link.label}
               </a>

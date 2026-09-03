@@ -1,74 +1,107 @@
 ---
 import { chapters } from '@/data/chapters';
-import { chapterNav, themeToggle } from '@/data/copy';
+import { chapterNav, documentChrome, themeToggle } from '@/data/copy';
+
+interface Props {
+  variant?: 'landing' | 'document';
+}
+
+const { variant = 'landing' } = Astro.props;
+
+const controlClass =
+  'bg-card/90 text-on-surface border-border/80 hover:bg-muted shadow-soft inline-flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border transition-colors duration-150';
 ---
 
 <div class="pointer-events-none fixed inset-0 z-40" data-viewport-chrome>
   <div
     class="pointer-events-auto absolute"
     style="top: max(1rem, env(safe-area-inset-top)); left: max(1rem, env(safe-area-inset-left));"
-    data-viewport-chrome-menu
+    data-viewport-chrome-menu={variant === 'landing' ? '' : undefined}
   >
-    <button
-      type="button"
-      class="bg-card/90 text-on-surface border-border/80 hover:bg-muted shadow-soft inline-flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border transition-colors duration-150"
-      data-chapter-nav-toggle
-      aria-label={chapterNav.open}
-      aria-expanded="false"
-      aria-controls="chapter-nav"
-    >
-      <span class="relative inline-flex h-6 w-6">
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.5"
-          aria-hidden="true"
-          class="absolute inset-0 h-6 w-6"
-          data-chapter-nav-icon="bars"
-          viewBox="0 0 24 24"
-          ><path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"></path></svg
-        >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.5"
-          aria-hidden="true"
-          class="absolute inset-0 h-6 w-6"
-          data-chapter-nav-icon="close"
-          viewBox="0 0 24 24"
-          ><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"
-          ></path></svg
-        >
-      </span>
-    </button>
-    <nav
-      id="chapter-nav"
-      class="bg-card/90 border-border/80 shadow-soft pointer-events-none absolute top-full left-0 mt-2 min-w-48 -translate-y-1 rounded-xl border p-1 opacity-0 transition-all duration-150"
-      data-chapter-nav-panel
-      aria-label={chapterNav.ariaLabel}
-      hidden
-    >
-      <ul class="flex flex-col">
-        {
-          chapters.map((chapter) => (
-            <li>
-              <a
-                href={`#${chapter.elementId}`}
-                class="hover:bg-muted aria-[current=location]:text-primary font-body text-body-sm text-on-surface flex min-h-12 items-center rounded-lg px-4 whitespace-nowrap transition-colors duration-150"
-                data-chapter-nav-link={chapter.id}
+    {
+      variant === 'landing' ? (
+        <>
+          <button
+            type="button"
+            class={controlClass}
+            data-chapter-nav-toggle
+            aria-label={chapterNav.open}
+            aria-expanded="false"
+            aria-controls="chapter-nav"
+          >
+            <span class="relative inline-flex h-6 w-6">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                aria-hidden="true"
+                class="absolute inset-0 h-6 w-6"
+                data-chapter-nav-icon="bars"
+                viewBox="0 0 24 24"
               >
-                {chapter.label}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </nav>
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"
+                />
+              </svg>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                aria-hidden="true"
+                class="absolute inset-0 h-6 w-6"
+                data-chapter-nav-icon="close"
+                viewBox="0 0 24 24"
+              >
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+              </svg>
+            </span>
+          </button>
+          <nav
+            id="chapter-nav"
+            class="bg-card/90 border-border/80 shadow-soft pointer-events-none absolute top-full left-0 mt-2 min-w-48 -translate-y-1 rounded-xl border p-1 opacity-0 transition-all duration-150"
+            data-chapter-nav-panel
+            aria-label={chapterNav.ariaLabel}
+            hidden
+          >
+            <ul class="flex flex-col">
+              {chapters.map((chapter) => (
+                <li>
+                  <a
+                    href={`#${chapter.elementId}`}
+                    class="hover:bg-muted aria-[current=location]:text-primary font-body text-body-sm text-on-surface flex min-h-12 items-center rounded-lg px-4 whitespace-nowrap transition-colors duration-150"
+                    data-chapter-nav-link={chapter.id}
+                  >
+                    {chapter.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </>
+      ) : (
+        <a href="/" class={controlClass} aria-label={documentChrome.home}>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            aria-hidden="true"
+            class="h-6 w-6"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"
+            />
+          </svg>
+        </a>
+      )
+    }
   </div>
   <div
     class="pointer-events-auto absolute"
@@ -76,7 +109,7 @@ import { chapterNav, themeToggle } from '@/data/copy';
   >
     <button
       type="button"
-      class="bg-card/90 text-on-surface border-border/80 hover:bg-muted shadow-soft inline-flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border transition-colors duration-150"
+      class={controlClass}
       data-theme-toggle
       aria-label={themeToggle.toDark}
       aria-pressed="false"
