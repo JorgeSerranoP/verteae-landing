@@ -15,14 +15,14 @@ const { shots } = Astro.props;
   aria-labelledby="screenshot-lightbox-title"
 >
   <div
-    class="relative flex h-dvh w-full items-center justify-center px-3 py-3 md:px-6"
+    class="relative flex h-dvh w-full flex-col items-center justify-center gap-3 px-3 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))] md:gap-4 md:px-6"
     data-screenshot-lightbox-panel
   >
     <h2 id="screenshot-lightbox-title" class="sr-only">Pantallas de Verteae</h2>
 
     <button
       type="button"
-      class="text-primary-fg hover:bg-primary-hover bg-primary absolute top-4 right-4 z-20 inline-flex h-12 w-12 cursor-pointer items-center justify-center rounded-xl transition-colors duration-150 md:top-6 md:right-6"
+      class="text-primary-fg hover:bg-primary-hover bg-primary absolute top-[max(0.75rem,env(safe-area-inset-top))] right-[max(0.75rem,env(safe-area-inset-right))] z-20 inline-flex h-12 w-12 cursor-pointer items-center justify-center rounded-xl transition-colors duration-150"
       data-screenshot-lightbox-close
       aria-label="Cerrar"
     >
@@ -39,27 +39,8 @@ const { shots } = Astro.props;
       </svg>
     </button>
 
-    <button
-      type="button"
-      class="text-on-surface hover:bg-muted/80 bg-card/90 shadow-soft absolute top-1/2 left-3 z-10 inline-flex h-12 w-12 -translate-y-1/2 cursor-pointer items-center justify-center rounded-xl transition-colors duration-150 md:left-6"
-      data-screenshot-lightbox-prev
-      aria-label="Pantalla anterior"
-    >
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke-width="1.5"
-        stroke="currentColor"
-        class="h-6 w-6"
-        aria-hidden="true"
-      >
-        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5"></path>
-      </svg>
-    </button>
-
     <div
-      class="border-border bg-card shadow-soft relative aspect-390/844 h-auto max-h-[calc(100dvh-1.5rem)] w-[min(calc(100vw-5.5rem),calc((100dvh-1.5rem)*390/844))] overflow-hidden rounded-2xl border-2 md:w-[min(calc(100vw-8rem),calc((100dvh-1.5rem)*390/844))]"
+      class="bg-card shadow-soft relative aspect-390/844 h-auto max-h-[calc(100dvh-7.5rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] w-[min(calc(100vw-1.5rem),calc((100dvh-7.5rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))*390/844))] overflow-hidden rounded-2xl md:max-h-[calc(100dvh-8rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] md:w-[min(calc(100vw-3rem),calc((100dvh-8rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))*390/844))]"
       data-screenshot-lightbox-stage
     >
       {
@@ -69,47 +50,76 @@ const { shots } = Astro.props;
           </div>
         ))
       }
-    </div>
-
-    <button
-      type="button"
-      class="text-on-surface hover:bg-muted/80 bg-card/90 shadow-soft absolute top-1/2 right-3 z-10 inline-flex h-12 w-12 -translate-y-1/2 cursor-pointer items-center justify-center rounded-xl transition-colors duration-150 md:right-6"
-      data-screenshot-lightbox-next
-      aria-label="Pantalla siguiente"
-    >
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke-width="1.5"
-        stroke="currentColor"
-        class="h-6 w-6"
+      <div
+        class="border-border pointer-events-none absolute inset-0 rounded-[inherit] border-2 border-solid"
         aria-hidden="true"
       >
-        <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"></path>
-      </svg>
-    </button>
+      </div>
+    </div>
 
-    <p
-      class="font-body text-body-sm text-primary-fg bg-on-surface/45 absolute bottom-3 left-1/2 z-10 -translate-x-1/2 rounded-lg px-3 py-1.5 backdrop-blur-sm"
-      data-screenshot-lightbox-counter
-      aria-live="polite"
+    <div
+      class="flex shrink-0 items-center justify-center gap-3 pb-[max(0,env(safe-area-inset-bottom))]"
+      data-screenshot-lightbox-controls
     >
-      1 / {shots.length}
-    </p>
+      <button
+        type="button"
+        class="text-on-surface hover:bg-muted/80 bg-card/90 shadow-soft inline-flex h-12 w-12 cursor-pointer items-center justify-center rounded-xl transition-colors duration-150"
+        data-screenshot-lightbox-prev
+        aria-label="Pantalla anterior"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.5"
+          stroke="currentColor"
+          class="h-6 w-6"
+          aria-hidden="true"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5"
+          ></path>
+        </svg>
+      </button>
+
+      <p
+        class="font-body text-body-sm text-primary-fg bg-on-surface/45 min-w-16 rounded-lg px-3 py-1.5 text-center backdrop-blur-sm"
+        data-screenshot-lightbox-counter
+        aria-live="polite"
+      >
+        1 / {shots.length}
+      </p>
+
+      <button
+        type="button"
+        class="text-on-surface hover:bg-muted/80 bg-card/90 shadow-soft inline-flex h-12 w-12 cursor-pointer items-center justify-center rounded-xl transition-colors duration-150"
+        data-screenshot-lightbox-next
+        aria-label="Pantalla siguiente"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.5"
+          stroke="currentColor"
+          class="h-6 w-6"
+          aria-hidden="true"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"></path>
+        </svg>
+      </button>
+    </div>
   </div>
 </dialog>
 
 <script>
-  import { ensureDeferredImage } from '@/scripts/deferred-image';
   import { $, $$ } from '@/scripts/dom';
+  import { ensureThemeShotPair, syncScreenshotTheme } from '@/scripts/screenshot-theme';
 
   function initScreenshotLightbox() {
     const dialog = $<HTMLDialogElement>('[data-screenshot-lightbox]');
     if (!dialog) return;
 
     const slides = $$('[data-screenshot-lightbox-slide]', dialog);
-    const shots = $$<HTMLImageElement>('[data-screenshot-lightbox-shot]', dialog);
     const counter = $('[data-screenshot-lightbox-counter]', dialog);
     const closeBtn = $('[data-screenshot-lightbox-close]', dialog);
     const prevBtn = $('[data-screenshot-lightbox-prev]', dialog);
@@ -125,12 +135,21 @@ const { shots } = Astro.props;
       event.preventDefault();
     };
 
+    const ensureSlide = (i: number) => {
+      const slide = slides[i];
+      if (!slide) return;
+      ensureThemeShotPair($$<HTMLImageElement>('[data-screenshot-lightbox-shot]', slide));
+    };
+
     const render = () => {
       slides.forEach((slide, i) => {
         slide.hidden = i !== index;
       });
       counter.textContent = `${index + 1} / ${slides.length}`;
-      ensureDeferredImage(shots[index]);
+      ensureSlide(index);
+      ensureSlide(index + 1);
+      ensureSlide(index - 1);
+      syncScreenshotTheme(dialog);
     };
 
     const show = (next: number) => {

@@ -42,6 +42,7 @@ export function applyTheme(theme: Theme) {
   document.documentElement.classList.toggle('dark', theme === 'dark');
   setThemeColor(theme);
   syncToggle(theme);
+  document.dispatchEvent(new CustomEvent('verteae:theme', { detail: { theme } }));
 }
 
 function persistTheme(theme: Theme) {

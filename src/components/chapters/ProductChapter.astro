@@ -61,12 +61,12 @@ const phoneShots = await getOptimizedScreenshots();
       </div>
 
       <div
-        class="flex max-h-[52dvh] min-h-52 w-full flex-1 flex-col items-center justify-center motion-reduce:hidden md:max-h-none md:min-h-0 md:w-auto md:flex-none"
+        class="flex w-full flex-col items-center justify-center motion-reduce:hidden md:w-auto md:flex-none"
         data-product-phone
       >
         <button
           type="button"
-          class="relative flex max-h-full min-h-0 w-auto flex-1 cursor-zoom-in items-center justify-center border-0 bg-transparent p-0 text-left md:h-[min(78dvh,40rem)] md:max-h-none md:flex-none"
+          class="relative flex w-full cursor-zoom-in items-center justify-center border-0 bg-transparent p-0 text-left"
           data-open-screenshot-lightbox
           data-product-phone-trigger
           aria-label={`Ampliar pantalla ${screenshots[0].label}`}
@@ -143,10 +143,10 @@ const phoneShots = await getOptimizedScreenshots();
 
 <script>
   import { trackLightboxOpened } from '@/scripts/analytics';
-  import { ensureDeferredImage } from '@/scripts/deferred-image';
   import { $, $$ } from '@/scripts/dom';
   import { gsap } from '@/scripts/gsap';
   import { prefersReducedMotion } from '@/scripts/motion';
+  import { ensureThemeShotPair, syncScreenshotTheme } from '@/scripts/screenshot-theme';
 
   function initProductChapter() {
     const section = $('[data-product-chapter]');
@@ -154,7 +154,6 @@ const phoneShots = await getOptimizedScreenshots();
 
     const slides = $$('[data-phone-slide]', section);
     const captions = $$('[data-product-caption]', section);
-    const shots = $$<HTMLImageElement>('[data-phone-shot]', section);
     const openTriggers = $$<HTMLButtonElement>('[data-open-screenshot-lightbox]', section);
     const phoneTrigger = $<HTMLButtonElement>('[data-product-phone-trigger]', section);
     const phoneMockup = $('[data-product-phone] [data-phone-mockup]', section);
@@ -191,8 +190,12 @@ const phoneShots = await getOptimizedScreenshots();
     };
 
     const ensurePhoneShots = (index = getActiveIndex()) => {
-      ensureDeferredImage(shots[index]);
-      ensureDeferredImage(shots[index + 1]);
+      for (const i of [index, index + 1]) {
+        const slide = slides[i];
+        if (!slide) continue;
+        ensureThemeShotPair($$<HTMLImageElement>('[data-phone-shot]', slide));
+      }
+      syncScreenshotTheme(section);
     };
 
     const openLightbox = (index: number, trigger: HTMLElement) => {
@@ -227,8 +230,11 @@ const phoneShots = await getOptimizedScreenshots();
       staticRoot?.classList.remove('hidden');
       staticRoot?.classList.add('flex');
 
-      const staticShots = $$<HTMLImageElement>('[data-phone-shot]', staticRoot ?? section);
-      staticShots.forEach((shot) => ensureDeferredImage(shot));
+      const staticRootEl = staticRoot ?? section;
+      $$('[data-phone-mockup]', staticRootEl).forEach((mockup) => {
+        ensureThemeShotPair($$<HTMLImageElement>('[data-phone-shot]', mockup));
+      });
+      syncScreenshotTheme(staticRootEl);
       return;
     }
 

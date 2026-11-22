@@ -10,18 +10,31 @@ const { label = 'Vista previa de la app', class: className, size = 'fill-height'
 
 <figure
   class:list={[
-    'mx-auto aspect-9/19.5 max-w-full',
-    size === 'fill-width' ? 'h-auto w-full' : 'h-full max-h-full w-auto',
+    'mx-auto max-w-full',
+    size === 'fill-width'
+      ? 'aspect-390/844 h-auto w-full'
+      : [
+          'aspect-390/844 h-auto max-w-full',
+          'w-[calc(52dvh*390/844)]',
+          'md:w-[min(18.5rem,calc(78dvh*390/844))]',
+        ],
     className,
   ]}
   data-phone-mockup
+  data-phone-size={size}
   aria-label={label}
 >
   <div
-    class="border-border bg-card shadow-soft relative h-full w-full overflow-hidden rounded-lg border-2 border-solid md:rounded-2xl"
+    class="bg-card shadow-soft relative aspect-390/844 h-auto w-full overflow-hidden rounded-lg md:rounded-2xl"
+    data-phone-bezel
   >
     <div class="absolute inset-0 overflow-hidden" data-phone-screen>
       <slot />
+    </div>
+    <div
+      class="border-border pointer-events-none absolute inset-0 rounded-[inherit] border-2 border-solid"
+      aria-hidden="true"
+    >
     </div>
   </div>
 </figure>
