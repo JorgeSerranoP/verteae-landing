@@ -66,7 +66,7 @@ Cuando nos envías una sugerencia o solicitud de soporte desde la aplicación, r
 
 <h3 id="analitica">3.6 Datos de analítica (opcionales)</h3>
 
-Si aceptas, recopilamos datos de uso de forma anónima para entender cómo se usa Verteae —la aplicación y este sitio web— y mejorar el producto. Esto puede incluir:
+Si aceptas, recopilamos datos de uso de forma anónima para entender cómo se usa Verteae (la aplicación y este sitio web) y mejorar el producto. Esto puede incluir:
 
 - Páginas visitadas en la aplicación o en el sitio web.
 - Identificador anónimo de dispositivo o navegador.
@@ -159,7 +159,7 @@ El usuario puede ejercer los siguientes derechos:
 
 Para ejercer estos derechos, puedes contactar en [hola@verteae.com](mailto:hola@verteae.com).
 
-Asimismo, tienes derecho a presentar una reclamación ante la autoridad de control competente. En España, la Agencia Española de Protección de Datos (AEPD), a través de [www.aepd.es](https://www.aepd.es).
+También tienes derecho a presentar una reclamación ante la autoridad de control competente. En España, la Agencia Española de Protección de Datos (AEPD), a través de [www.aepd.es](https://www.aepd.es).
 
 ## 10. Decisiones automatizadas
 

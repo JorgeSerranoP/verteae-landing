@@ -11,7 +11,7 @@ No. Puedes usar Verteae sin cuenta. La cuenta permite sincronizar tu progreso en
 
 ## ¿Qué ocurre si cambio de móvil?
 
-Si tienes una cuenta, tu progreso se sincronizará automáticamente.
+Si tienes una cuenta, el progreso se sincroniza solo.
 
 ## ¿Cómo funcionan los recordatorios?
 
@@ -19,7 +19,7 @@ Puedes elegir los días y la hora desde Ajustes, en la app.
 
 ## ¿Necesito completar la rutina todos los días?
 
-No. Verteae está diseñada para ayudarte a crear constancia sin presión.
+No hace falta hacer la rutina cada día. Si un día no la haces, no pasa nada.
 
 ## ¿Cómo elimino mis datos?
 

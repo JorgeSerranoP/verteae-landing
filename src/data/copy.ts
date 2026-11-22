@@ -52,7 +52,7 @@ export const dayRhythm = {
       moment: 'morning',
       title: 'Antes de que el día te lleve.',
       support:
-        'Todavía hay un margen, en casa, al levantarte, en los primeros minutos. Un gesto breve para despertar la espalda y no arrastrar la noche entera al resto del\u00A0día.',
+        'Todavía hay un margen: en casa, al levantarte, en los primeros minutos. Un gesto breve para despertar la espalda y no arrastrar la noche entera al resto del\u00A0día.',
     },
     {
       id: 'morning-enter',
@@ -149,7 +149,7 @@ export const capabilities = {
     'Un vistazo a tu semana',
   ],
   weave:
-    'Sin otro proyecto que cumplir. Solo lo que cabe cuando el cuerpo pide un\u00A0hueco, y sin culpa si un día no.',
+    'Sin otro proyecto que cumplir. Solo lo que cabe cuando el cuerpo pide un\u00A0hueco, y sin culpa si un día no "cumples".',
 } as const;
 
 export const close = {
