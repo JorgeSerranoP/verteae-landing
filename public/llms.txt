@@ -2,21 +2,20 @@
 
 > Postura y movilidad diaria, con calma.
 
-Verteae is a posture and mobility wellness app. This origin (verteae.com) is the public marketing landing — a static site with no public HTTP API. The product web app lives at https://app.verteae.com.
+Verteae is a posture and mobility wellness app. This origin (verteae.com) is the public marketing landing — a static site with no public HTTP API. The product web app lives at [app.verteae.com](https://app.verteae.com/).
 
 ## URLs
 
-- Landing: https://verteae.com/
-- App: https://app.verteae.com/
-- Sitemap: https://verteae.com/sitemap-index.xml
-- API catalog: https://verteae.com/.well-known/api-catalog
-- Agent index: https://verteae.com/.well-known/agent-index.json
-- Agent skills: https://verteae.com/.well-known/agent-skills/index.json
-- Agent registration (auth.md): https://verteae.com/auth.md
-
-- Privacy: https://verteae.com/privacidad
-- Terms: https://verteae.com/terminos
-- FAQ: https://verteae.com/faq
+- [Landing](https://verteae.com/): public marketing site
+- [App](https://app.verteae.com/): product web app
+- [Sitemap](https://verteae.com/sitemap-index.xml): page index
+- [API catalog](https://verteae.com/.well-known/api-catalog): discovery document
+- [Agent index](https://verteae.com/.well-known/agent-index.json): agent discovery
+- [Agent skills](https://verteae.com/.well-known/agent-skills/index.json): skill index
+- [Agent registration (auth.md)](https://verteae.com/auth.md): no registration on this origin
+- [Privacy](https://verteae.com/privacidad): privacy policy
+- [Terms](https://verteae.com/terminos): terms of use
+- [FAQ](https://verteae.com/faq): public FAQ
 
 ## Notes
 
