@@ -25,7 +25,7 @@ export const SEO = {
   siteName: 'Verteae',
   title: 'Verteae — Postura y movilidad diaria, con calma',
   description:
-    'Verteae alinea el día: postura cotidiana y rutinas cortas, sin prisa. Abre la app y cuida el cuerpo donde ya estás.',
+    'Verteae alinea el día: postura cotidiana y rutinas cortas, sin prisa. Abre la app en el navegador, sin descarga, y cuida el cuerpo justo donde ya estás.',
   locale: 'es_ES',
   image: '/og-image.png',
   imageAlt: 'Verteae — bienestar para tu columna, calma para tu día',

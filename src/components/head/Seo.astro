@@ -24,23 +24,52 @@ if (!site) {
 
 const canonical = new URL(pathname, site).href;
 const ogImage = new URL(SEO.image, site).href;
+const organizationId = new URL('#organization', site).href;
+const websiteId = new URL('#website', site).href;
+
+const graph: Record<string, unknown>[] = [
+  {
+    '@type': 'Organization',
+    '@id': organizationId,
+    name: SEO.siteName,
+    url: site.href,
+    logo: new URL('/apple-touch-icon.png', site).href,
+    description: SEO.description,
+  },
+  {
+    '@type': 'WebSite',
+    '@id': websiteId,
+    name: SEO.siteName,
+    url: site.href,
+    description: SEO.description,
+    inLanguage: 'es-ES',
+    publisher: { '@id': organizationId },
+  },
+];
+
+if (includeAppSchema) {
+  graph.push({
+    '@type': 'WebApplication',
+    name: SEO.siteName,
+    url: site.href,
+    description: SEO.description,
+    applicationCategory: 'HealthApplication',
+    operatingSystem: 'Web',
+    inLanguage: 'es-ES',
+    image: ogImage,
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'EUR',
+    },
+    sameAs: [APP_URL],
+    publisher: { '@id': organizationId },
+  });
+}
 
 const structuredData = {
   '@context': 'https://schema.org',
-  '@type': 'WebApplication',
-  name: SEO.siteName,
-  url: site.href,
-  description: SEO.description,
-  applicationCategory: 'HealthApplication',
-  operatingSystem: 'Web',
-  inLanguage: 'es-ES',
-  image: ogImage,
-  offers: {
-    '@type': 'Offer',
-    price: '0',
-    priceCurrency: 'EUR',
-  },
-  sameAs: [APP_URL],
+  '@graph': graph,
 };
 ---
 
@@ -66,9 +95,5 @@ const structuredData = {
 <meta name="twitter:image" content={ogImage} />
 <meta name="twitter:image:alt" content={SEO.imageAlt} />
 
-{
-  includeAppSchema ? (
-    <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />
-  ) : null
-}
+<script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />
 {jsonLd ? <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} /> : null}
