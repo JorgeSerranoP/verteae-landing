@@ -2,7 +2,7 @@
 layout: ../layouts/LegalLayout.astro
 title: Política de privacidad
 description: Cómo Verteae recopila, usa y protege tus datos personales en la aplicación y en este sitio.
-updated: 14/08/2026
+updated: 22/11/2026
 ---
 
 ## 1. Introducción
@@ -34,7 +34,7 @@ Dependiendo del uso de la aplicación o del sitio web, podemos recopilar las sig
 
 ### 3.2 Datos de uso de la aplicación
 
-- Objetivo de bienestar seleccionado (por ejemplo: movilidad, postura, creación de hábito).
+- Objetivo de bienestar seleccionado (por ejemplo: movilidad, postura, creación de hábito o reducir tensión).
 - Historial de rutinas completadas.
 - Fecha de realización de cada rutina.
 - Duración de las rutinas realizadas.
@@ -52,7 +52,6 @@ Dependiendo del uso de la aplicación o del sitio web, podemos recopilar las sig
 Algunas preferencias se almacenan localmente en el dispositivo del usuario para mejorar la experiencia:
 
 - Rutina seleccionada para hoy.
-- Nivel de dificultad.
 - Preferencias de apariencia.
 - Configuración de animaciones.
 
@@ -72,9 +71,8 @@ Si aceptas, recopilamos datos de uso de forma anónima para entender cómo se us
 - Páginas visitadas en la aplicación o en el sitio web.
 - Identificador anónimo de dispositivo o navegador.
 - Información técnica del dispositivo (tipo, navegador, sistema operativo).
-- Métricas de rendimiento de la página (por ejemplo, Core Web Vitals).
 
-Esta analítica está desactivada por defecto. Puedes aceptarla o rechazarla en el aviso inicial de cada superficie (la app o este sitio), y cambiar tu elección en cualquier momento desde Ajustes, en la aplicación.
+Esta analítica está desactivada por defecto. Puedes aceptarla o rechazarla en el aviso inicial. En este sitio puedes retirar o cambiar esa decisión en cualquier momento desde [Cookies](#cookie-preferences), en el pie de página. En la aplicación, desde Ajustes → Datos de uso.
 
 ## 4. Finalidad del tratamiento
 
@@ -128,7 +126,7 @@ Google actúa como proveedor independiente de servicios de autenticación.
 
 Si das tu consentimiento, utilizamos PostHog (nube en la Unión Europea) para analítica de producto y del sitio web: páginas visitadas y métricas de uso agregadas.
 
-PostHog actúa como encargado del tratamiento y procesa estos datos en servidores situados en el Espacio Económico Europeo. En la aplicación puedes retirar el consentimiento en Ajustes → Datos de uso. En este sitio, mediante el aviso de cookies.
+PostHog actúa como encargado del tratamiento y procesa estos datos en servidores situados en el Espacio Económico Europeo. En la aplicación puedes retirar el consentimiento en Ajustes → Datos de uso. En este sitio, desde [Cookies](#cookie-preferences), en el pie de página.
 
 ## 7. Transferencias internacionales de datos
 

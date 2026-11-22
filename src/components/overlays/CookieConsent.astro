@@ -47,7 +47,7 @@ import { cookieConsent } from '@/data/copy';
 </div>
 
 <script>
-  import { $ } from '@/scripts/dom';
+  import { $, $$ } from '@/scripts/dom';
   import { prefersReducedMotion } from '@/scripts/motion';
 
   const STORAGE_KEY = 'verteae-cookie-consent';
@@ -63,31 +63,72 @@ import { cookieConsent } from '@/data/copy';
     }
   }
 
-  function revealBanner(banner: HTMLElement) {
-    banner.hidden = false;
-
-    if (prefersReducedMotion()) {
-      banner.classList.remove('opacity-0', 'translate-y-3');
-      return;
-    }
-
-    requestAnimationFrame(() => {
-      setTimeout(() => {
-        banner.classList.remove('opacity-0', 'translate-y-3');
-      }, SHOW_DELAY_MS);
-    });
-  }
-
-  function hideBanner(banner: HTMLElement) {
-    banner.classList.add('opacity-0', 'translate-y-3');
-    setTimeout(() => {
-      banner.hidden = true;
-    }, HIDE_TRANSITION_MS);
-  }
-
   function initCookieConsent() {
     const banner = $('[data-cookie-consent]');
     if (!banner) return;
+
+    const triggers = $$('[data-cookie-consent-open]');
+    let hideTimer = 0;
+    let showTimer = 0;
+    let opener: HTMLElement | null = null;
+
+    const setExpanded = (open: boolean) => {
+      for (const trigger of triggers) {
+        trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+    };
+
+    const revealBanner = (immediate: boolean) => {
+      window.clearTimeout(hideTimer);
+      window.clearTimeout(showTimer);
+      banner.hidden = false;
+      setExpanded(true);
+
+      if (prefersReducedMotion() || immediate) {
+        banner.classList.remove('opacity-0', 'translate-y-3');
+        return;
+      }
+
+      requestAnimationFrame(() => {
+        showTimer = window.setTimeout(() => {
+          banner.classList.remove('opacity-0', 'translate-y-3');
+        }, SHOW_DELAY_MS);
+      });
+    };
+
+    const hideBanner = () => {
+      window.clearTimeout(showTimer);
+      banner.classList.add('opacity-0', 'translate-y-3');
+      setExpanded(false);
+      hideTimer = window.setTimeout(
+        () => {
+          banner.hidden = true;
+        },
+        prefersReducedMotion() ? 0 : HIDE_TRANSITION_MS,
+      );
+    };
+
+    const decide = (decision: Consent) => {
+      localStorage.setItem(STORAGE_KEY, decision);
+      applyConsent(decision);
+      const returnFocus = opener;
+      opener = null;
+      hideBanner();
+      returnFocus?.focus();
+    };
+
+    $('[data-cookie-accept]', banner)?.addEventListener('click', () => decide('granted'));
+    $('[data-cookie-reject]', banner)?.addEventListener('click', () => decide('denied'));
+
+    for (const trigger of triggers) {
+      trigger.addEventListener('click', () => {
+        opener = trigger;
+        revealBanner(true);
+        window.setTimeout(() => {
+          $('[data-cookie-reject]', banner)?.focus();
+        }, 0);
+      });
+    }
 
     const stored = localStorage.getItem(STORAGE_KEY);
     if (stored === 'granted' || stored === 'denied') {
@@ -95,16 +136,7 @@ import { cookieConsent } from '@/data/copy';
       return;
     }
 
-    revealBanner(banner);
-
-    const decide = (decision: Consent) => {
-      localStorage.setItem(STORAGE_KEY, decision);
-      applyConsent(decision);
-      hideBanner(banner);
-    };
-
-    $('[data-cookie-accept]', banner)?.addEventListener('click', () => decide('granted'));
-    $('[data-cookie-reject]', banner)?.addEventListener('click', () => decide('denied'));
+    revealBanner(false);
   }
 
   initCookieConsent();

@@ -39,7 +39,7 @@ export const spineBeats = [
 export const dayRhythm = {
   headline: 'En tu día real.',
   support:
-    'Verteae encaja en tres momentos del día —mañana, mediodía y noche— donde una pausa corta puede caber sin pedir otro estilo de vida. No es un programa que cumplir: son huecos posibles, las\u00A0veces que quieras.',
+    'La app propone una franja y un aviso: por la mañana, o por la tarde y la noche desde las 14:00. Mañana, mediodía y noche son el relato de ese día, con un solo aviso.',
   bridge: 'Y la app te acompaña en esos huecos.',
   momentLabels: [
     { id: 'morning', label: 'Mañana' },
@@ -160,6 +160,7 @@ export const footer = {
   privacy: 'Privacidad',
   terms: 'Términos',
   faq: 'FAQ',
+  cookies: 'Cookies',
 } as const;
 
 export const themeToggle = {
@@ -180,7 +181,7 @@ export const documentChrome = {
 export const cookieConsent = {
   ariaLabel: 'Preferencias de cookies',
   message:
-    'Usamos una herramienta de analítica para entender cómo se usa esta web y mejorarla. No la usamos con fines publicitarios ni la compartimos con terceros.',
+    'Si aceptas, los datos de uso de esta web van a PostHog (Unión Europea). No se venden ni se usan para publicidad.',
   moreInfo: 'Cómo usamos la analítica',
   reject: 'Rechazar',
   accept: 'Aceptar',

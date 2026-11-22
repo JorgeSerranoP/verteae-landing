@@ -2,7 +2,7 @@
 layout: ../layouts/LegalLayout.astro
 title: Términos de uso
 description: Condiciones de uso de Verteae, la aplicación de postura y movilidad.
-updated: 24/06/2026
+updated: 22/11/2026
 ---
 
 ## 1. Aceptación de los Términos
@@ -25,7 +25,9 @@ Al utilizar la aplicación, declaras que tienes al menos 16 años y la capacidad
 
 ## 4. Requisitos de uso
 
-Para utilizar determinadas funcionalidades es necesario crear una cuenta mediante:
+Verteae se usa sin cuenta.
+
+La cuenta solo hace falta para sincronizar el progreso entre dispositivos. Puedes crearla mediante:
 
 - Google
 - Enlace mágico enviado por correo electrónico
