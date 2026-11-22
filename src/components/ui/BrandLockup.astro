@@ -28,8 +28,7 @@ const isHero = size === 'hero';
       isHero ? 'text-display-xl order-2 md:order-1' : 'text-display-lg',
     ]}
   >
-    {brand.name}
-    {accessibleExtra ? <span class="sr-only"> — {accessibleExtra}</span> : null}
+    {brand.name}{accessibleExtra ? <span class="sr-only">: {accessibleExtra}</span> : null}
   </Tag>
   <BrandMark class={isHero ? 'order-1 md:order-2' : ''} size={markSize} />
 </div>

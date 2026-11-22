@@ -20,26 +20,26 @@ export const spineBeats = [
     id: 'compress',
     headline: 'El día te comprime.',
     support:
-      'Horas delante de la pantalla. Hombros adelante. La espalda se encoge sin pedirlo. No es falta de\u00A0fuerza: es el ritmo del día acumulándose, poco a poco, en el cuerpo.',
+      'Horas delante de la pantalla. Hombros adelante. La espalda se encoge sin pedirlo, y no porque te falte fuerza. El ritmo del día se acumula en el\u00A0cuerpo, poco a poco.',
   },
   {
     id: 'enough',
     headline: 'Unos minutos bastan.',
     support:
-      'No hace falta vaciar la agenda ni montar un\u00A0ritual largo. Una pausa breve —en el escritorio, entre reuniones, donde ya estás— basta para\u00A0devolver espacio a la espalda y aflojar lo que el\u00A0día aprieta.',
+      'No hace falta vaciar la agenda ni montar un\u00A0ritual largo. Una pausa breve (en el escritorio, entre reuniones o donde ya estás) basta para\u00A0devolver espacio a la espalda y aflojar lo que el\u00A0día aprieta.',
   },
   {
     id: 'promise',
     headline: 'Postura en el día. Rutinas cortas. Sin prisa.',
     support:
-      'Verteae acompaña con gestos pequeños que sostienen: sin metas imposibles, sin culpa si un día no, sin convertir el cuidado en otro proyecto. Solo alinear un poco más el día.',
+      'Verteae acompaña con gestos pequeños que sostienen: sin metas imposibles, sin culpa si un día no "cumples", sin convertir el cuidado en otro proyecto. Solo alinear un poco más el día.',
   },
 ] as const;
 
 export const dayRhythm = {
   headline: 'En tu día real.',
   support:
-    'La app propone una franja y un aviso: por la mañana, o por la tarde y la noche desde las 14:00. Mañana, mediodía y noche son el relato de ese día, con un solo aviso.',
+    'La app propone una franja y un aviso: por la mañana, por la tarde o por la noche. Mañana, mediodía y noche son el relato de ese día, con un solo aviso.',
   bridge: 'Y la app te acompaña en esos huecos.',
   momentLabels: [
     { id: 'morning', label: 'Mañana' },
@@ -52,14 +52,14 @@ export const dayRhythm = {
       moment: 'morning',
       title: 'Antes de que el día te lleve.',
       support:
-        'Todavía hay un margen —en casa, al levantarte, en los primeros minutos—. Un gesto breve para despertar la espalda y no arrastrar la noche entera al resto del día.',
+        'Todavía hay un margen, en casa, al levantarte, en los primeros minutos. Un gesto breve para despertar la espalda y no arrastrar la noche entera al resto del\u00A0día.',
     },
     {
       id: 'morning-enter',
       moment: 'morning',
       title: 'Entrar sin acumular desde el principio.',
       support:
-        'Cuando empiezas lo de siempre, el\u00A0cuerpo ya está tomando forma. Unos minutos aquí no son un ritual perfecto: son empezar un poco más alineado, sin\u00A0pedirte una\u00A0mañana ideal.',
+        'Cuando empiezas lo de siempre, el\u00A0cuerpo ya está tomando forma. Unos minutos aquí son empezar un poco más alineado, sin\u00A0pedirte una\u00A0mañana ideal.',
     },
     {
       id: 'midday-hold',
@@ -73,7 +73,7 @@ export const dayRhythm = {
       moment: 'midday',
       title: 'Una pausa entre lo que viene y lo que sigue.',
       support:
-        'No es parar el día. Es un hueco breve —entre tareas, mensajes o lo que tengas delante— para aflojar la curva que se ha ido formando sin que te dieras cuenta.',
+        'El día sigue. En un hueco breve, entre tareas, mensajes o lo que tengas delante, aflojas la curva que se ha ido formando sin que te dieras cuenta.',
     },
     {
       id: 'midday-enough',
@@ -87,14 +87,14 @@ export const dayRhythm = {
       moment: 'evening',
       title: 'Al cerrar lo que el\u00A0día pidió.',
       support:
-        'Apagar la pantalla, llegar a casa, sentarte por fin. Es el momento de soltar lo\u00A0acumulado —no con prisa ni con marca personal, solo con un cierre que el\u00A0cuerpo entienda.',
+        'Apagar la pantalla, llegar a casa, sentarte por fin. Es el momento de soltar lo\u00A0acumulado, sin prisa y sin marca personal, con un cierre que el\u00A0cuerpo entienda.',
     },
     {
       id: 'evening-rest',
       moment: 'evening',
       title: 'Descargar sin\u00A0pedirte más.',
       support:
-        'La noche no tiene que ser otro entrenamiento. Unos minutos calmados para dejar la jornada en el cuerpo y entrar en el descanso un poco más suelto.',
+        'Por la noche bastan unos minutos calmados. Dejas la jornada en el cuerpo y entras en el descanso un poco más suelto.',
     },
   ],
 } as const;
@@ -111,7 +111,7 @@ export const product = {
 export const pause = {
   headline: 'Cómo es una\u00A0pausa.',
   support:
-    'No es un programa que montar. Es un\u00A0gesto breve: abres la app, sigues unos minutos y\u00A0vuelves al día.',
+    'Un gesto breve, sin montar un programa. Abres la app, sigues unos minutos y\u00A0vuelves al día.',
   stepsHeadline: 'El gesto',
   steps: [
     {
@@ -138,7 +138,7 @@ export const pause = {
 export const capabilities = {
   headline: 'Hecha para el día\u00A0real.',
   support:
-    'Alrededor de esa pausa, Verteae te acompaña sin fricción: avisos, opciones y\u00A0acceso cuando los necesitas.',
+    'Alrededor de esa pausa, Verteae te acompaña con recordatorios, opciones y\u00A0acceso cuando los necesitas.',
   tags: [
     'Recordatorios a tu medida',
     'Rutinas por grupo',
@@ -149,7 +149,7 @@ export const capabilities = {
     'Un vistazo a tu semana',
   ],
   weave:
-    'Sin otro proyecto que cumplir. Solo lo que cabe cuando el cuerpo pide un\u00A0hueco —y sin culpa si un día no.',
+    'Sin otro proyecto que cumplir. Solo lo que cabe cuando el cuerpo pide un\u00A0hueco, y sin culpa si un día no.',
 } as const;
 
 export const close = {

@@ -58,6 +58,6 @@ export const screenshots: Screenshot[] = [
     alt: 'Cierre de sesión en Verteae con Sesión completada, tiempo, ejercicios y Volver al inicio',
     label: 'Cierre',
     caption:
-      '«Sesión completada» con el tiempo y los ejercicios hechos, y el botón «Volver al inicio». Sin rachas ni culpa.',
+      '«Sesión completada», con el tiempo, los ejercicios hechos y el botón «Volver al inicio». Sin contador de días ni culpa.',
   },
 ];
