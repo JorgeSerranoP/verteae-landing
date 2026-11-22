@@ -10,6 +10,11 @@ interface Props {
 }
 
 const { shot, index, alt = '', variant = 'phone' } = Astro.props;
+
+const imgClass =
+  variant === 'lightbox'
+    ? 'absolute inset-0 h-full w-full object-cover opacity-0'
+    : 'absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-300';
 ---
 
 <div
@@ -26,13 +31,24 @@ const { shot, index, alt = '', variant = 'phone' } = Astro.props;
   alt={alt}
   width={SCREENSHOT_DISPLAY.width}
   height={SCREENSHOT_DISPLAY.height}
-  class:list={[
-    'absolute inset-0 h-full w-full opacity-0',
-    variant === 'lightbox' ? 'object-contain' : 'object-cover transition-opacity duration-300',
-  ]}
+  class={imgClass}
   data-phone-shot={variant === 'phone' ? '' : undefined}
   data-screenshot-lightbox-shot={variant === 'lightbox' ? '' : undefined}
+  data-theme-shot="light"
   data-src={shot.src}
   data-srcset={shot.srcset}
   decoding="async"
+/>
+<img
+  alt={alt}
+  width={SCREENSHOT_DISPLAY.width}
+  height={SCREENSHOT_DISPLAY.height}
+  class={imgClass}
+  data-phone-shot={variant === 'phone' ? '' : undefined}
+  data-screenshot-lightbox-shot={variant === 'lightbox' ? '' : undefined}
+  data-theme-shot="dark"
+  data-src={shot.srcDark}
+  data-srcset={shot.srcsetDark}
+  decoding="async"
+  hidden
 />

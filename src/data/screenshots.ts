@@ -1,8 +1,12 @@
 import type { ImageMetadata } from 'astro';
-import done from '@/assets/screenshots/done.webp';
-import home from '@/assets/screenshots/home.webp';
-import library from '@/assets/screenshots/library.webp';
-import routine from '@/assets/screenshots/routine.webp';
+import doneDark from '@/assets/screenshots/done-dark.webp';
+import doneLight from '@/assets/screenshots/done-light.webp';
+import homeDark from '@/assets/screenshots/home-dark.webp';
+import homeLight from '@/assets/screenshots/home-light.webp';
+import libraryDark from '@/assets/screenshots/library-dark.webp';
+import libraryLight from '@/assets/screenshots/library-light.webp';
+import routineDark from '@/assets/screenshots/routine-dark.webp';
+import routineLight from '@/assets/screenshots/routine-light.webp';
 
 export const SCREENSHOT_DISPLAY = {
   width: 390,
@@ -13,6 +17,7 @@ export const SCREENSHOT_DISPLAY = {
 export interface Screenshot {
   id: string;
   image: ImageMetadata;
+  imageDark: ImageMetadata;
   alt: string;
   label: string;
   caption: string;
@@ -21,34 +26,38 @@ export interface Screenshot {
 export const screenshots: Screenshot[] = [
   {
     id: 'home',
-    image: home,
-    alt: 'Pantalla de inicio de Verteae con la rutina del día',
+    image: homeLight,
+    imageDark: homeDark,
+    alt: 'Pantalla de inicio de Verteae en modo anónimo, con saludo, icono redondo y pastilla Guardado localmente',
     label: 'Inicio',
     caption:
-      'Tu día, de un vistazo: el hueco de hoy y\u00A0por dónde empezar. Sin ruido, sin lista interminable — solo lo que necesitas para\u00A0cuidar la espalda donde ya estás.',
+      'El saludo del día, el icono redondo y la pastilla «Guardado localmente». Tu hueco de hoy, sin cuenta ni nube.',
   },
   {
     id: 'routine',
-    image: routine,
-    alt: 'Detalle de una rutina corta en Verteae',
+    image: routineLight,
+    imageDark: routineDark,
+    alt: 'Sesión de rutina a medias en Verteae, con un ejercicio a pantalla completa',
     label: 'Rutina',
     caption:
-      'Una pausa corta, paso a paso. Minutos, no\u00A0una sesión larga: sigues el gesto, aflojas lo\u00A0que el día aprieta y vuelves a lo tuyo sin\u00A0montar un ritual.',
+      'Una sesión a medias a pantalla completa: el ejercicio activo, el paso y el gesto. Sin lista de «Ver cómo» ni «Completado».',
   },
   {
     id: 'library',
-    image: library,
-    alt: 'Biblioteca de rutinas de Verteae agrupadas para elegir',
+    image: libraryLight,
+    imageDark: libraryDark,
+    alt: 'Biblioteca de rutinas de Verteae con grupos Activación, Movilidad, Fortalecimiento y Cadera',
     label: 'Biblioteca',
     caption:
-      'Explora las rutinas por cómo te sientes o qué necesitas hoy, y elige la que encaja. Opciones claras, sin un camino único.',
+      'Rutinas agrupadas en Activación, Movilidad, Fortalecimiento y Cadera. Aquí se lee el título y se ve «En la silla».',
   },
   {
     id: 'done',
-    image: done,
-    alt: 'Cierre de rutina en Verteae',
+    image: doneLight,
+    imageDark: doneDark,
+    alt: 'Cierre de sesión en Verteae con Sesión completada, tiempo, ejercicios y Volver al inicio',
     label: 'Cierre',
     caption:
-      'Terminas con calma. Sin rachas que\u00A0romper ni culpa si un día no: el cierre es un\u00A0alivio, no una puntuación.',
+      '«Sesión completada» con el tiempo y los ejercicios hechos, y el botón «Volver al inicio». Sin rachas ni culpa.',
   },
 ];
