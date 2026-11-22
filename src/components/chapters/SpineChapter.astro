@@ -15,7 +15,7 @@ import SrOnlyTranscript from '@/components/ui/SrOnlyTranscript.astro';
   <SectionGlow at="50% 0%" />
 
   <div
-    class="relative mx-auto flex h-dvh w-full max-w-3xl flex-col px-5 py-8 motion-reduce:h-auto motion-reduce:min-h-0 motion-reduce:py-16 md:max-w-4xl md:px-10 md:py-12 md:motion-reduce:py-20 lg:px-16"
+    class="relative mx-auto flex h-svh w-full max-w-3xl flex-col px-5 py-8 motion-reduce:h-auto motion-reduce:min-h-0 motion-reduce:py-16 md:max-w-4xl md:px-10 md:py-12 md:motion-reduce:py-20 lg:px-16"
     data-spine-surface
   >
     <h2 id="spine-heading" class="sr-only">Una pausa para tu postura</h2>
@@ -25,7 +25,7 @@ import SrOnlyTranscript from '@/components/ui/SrOnlyTranscript.astro';
       data-spine-stage
     >
       <div
-        class="flex max-h-[28dvh] min-h-0 w-full shrink-0 items-center justify-center pb-3 motion-reduce:max-h-none md:max-h-none md:w-auto md:pb-0"
+        class="flex max-h-[28svh] min-h-0 w-full shrink-0 items-center justify-center pb-3 motion-reduce:max-h-none md:max-h-none md:w-auto md:pb-0"
         data-spine-column-wrap
       >
         <SpineColumn />
@@ -97,7 +97,7 @@ import SrOnlyTranscript from '@/components/ui/SrOnlyTranscript.astro';
       const surface = $('[data-spine-surface]', section);
       const stage = $('[data-spine-stage]', section);
       const beatsRoot = $('[data-spine-beats]', section);
-      surface?.classList.remove('h-dvh');
+      surface?.classList.remove('h-svh');
       surface?.classList.add('min-h-0');
       stage?.classList.remove('overflow-hidden', 'justify-center');
       stage?.classList.add('overflow-visible', 'justify-start');

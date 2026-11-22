@@ -40,7 +40,7 @@ export function initDayChapter() {
     gsap.set(sun, { autoAlpha: 0 });
     setRail(null, false);
 
-    stage.classList.remove('h-dvh');
+    stage.classList.remove('h-svh');
     stage.classList.add('min-h-0');
     const layout = $('[data-day-layout]', section);
     layout?.classList.remove('overflow-hidden', 'justify-center');

@@ -22,7 +22,7 @@ const phoneShots = await getOptimizedScreenshots();
   <SectionGlow at="50% 100%" tone="surface" fade={50} />
 
   <div
-    class="relative mx-auto flex h-dvh w-full max-w-3xl flex-col px-5 py-5 motion-reduce:h-auto motion-reduce:min-h-0 motion-reduce:py-16 md:max-w-4xl md:px-10 md:py-10 md:motion-reduce:py-20 lg:px-16"
+    class="relative mx-auto flex h-svh w-full max-w-3xl flex-col px-5 py-5 motion-reduce:h-auto motion-reduce:min-h-0 motion-reduce:py-16 md:max-w-4xl md:px-10 md:py-10 md:motion-reduce:py-20 lg:px-16"
     data-product-surface
   >
     <div
@@ -220,7 +220,7 @@ const phoneShots = await getOptimizedScreenshots();
 
       section.classList.remove('overflow-hidden');
       section.classList.add('overflow-visible');
-      surface?.classList.remove('h-dvh');
+      surface?.classList.remove('h-svh');
       surface?.classList.add('min-h-0');
       captionsRoot?.classList.add('hidden');
       phone?.classList.add('hidden');
