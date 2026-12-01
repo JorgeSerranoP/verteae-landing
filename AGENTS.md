@@ -109,14 +109,14 @@ Canonical rules: [DESIGN.md](./DESIGN.md) and `.github/instructions/design.instr
 
 Consent-first product analytics via `posthog-js` (PostHog Cloud EU). Shared project with the Angular app on `app.verteae.com`. Env: `PUBLIC_POSTHOG_PROJECT_TOKEN`, `PUBLIC_POSTHOG_HOST` (see `.env.example`; never commit `.env`).
 
-| Piece                                         | Role                                                                                                                                |
-| --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `src/components/head/PostHog.astro`           | Loads & inits PostHog (`opt_out_capturing_by_default: true`, `disable_session_recording: true`, `cross_subdomain_cookie: true`)     |
-| `src/components/overlays/CookieConsent.astro` | Non-blocking Accept/Reject banner; persists `granted`/`denied` in `localStorage` key `verteae-cookie-consent`                       |
-| `src/scripts/analytics.ts`                    | Typed helpers: `trackAppCtaClick`, `trackLightboxOpened`, `trackChapterNavClicked`, `initAppCtaTracking`, `initChapterViewTracking` |
-| `src/layouts/Layout.astro`                    | Mounts PostHog + CookieConsent + ViewportChrome; calls `initAppCtaTracking` + `initChapterViewTracking`                             |
+| Piece                                         | Role                                                                                                                                                                                          |
+| --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/components/head/PostHog.astro`           | Loads & inits PostHog (`opt_out_capturing_by_default: true`, consent persisted in a cookie, `cross_subdomain_cookie: true`, `disable_session_recording: true`)                                |
+| `src/components/overlays/CookieConsent.astro` | Non-blocking Accept/Reject banner. The shared PostHog consent cookie wins; `localStorage` key `verteae-cookie-consent` mirrors it and is only the fallback while that cookie is still pending |
+| `src/scripts/analytics.ts`                    | Typed helpers: `trackAppCtaClick`, `trackLightboxOpened`, `trackChapterNavClicked`, `initAppCtaTracking`, `initChapterViewTracking`                                                           |
+| `src/layouts/Layout.astro`                    | Mounts PostHog + CookieConsent + ViewportChrome; calls `initAppCtaTracking` + `initChapterViewTracking`                                                                                       |
 
-Nothing is captured and no PostHog cookie is created until the visitor accepts. Session recording stays off (health/wellness product). Page views use PostHog’s automatic `$pageview` — there is no custom `landing_view` event.
+Nothing is captured until the visitor accepts. The accept/reject choice is stored in a first-party cookie shared by `verteae.com` and `app.verteae.com`. Session recording stays off (health/wellness product). Page views use PostHog’s automatic `$pageview` — there is no custom `landing_view` event.
 
 Custom events (snake_case names; extend via `src/scripts/analytics.ts`, do not call `posthog.capture` ad hoc from components):
 
@@ -130,7 +130,7 @@ Custom events (snake_case names; extend via `src/scripts/analytics.ts`, do not c
 ## Do not
 
 - Do not add React/Vue/Svelte, SSR adapters, APIs, databases, or auth unless explicitly requested.
-- Do not add a second analytics SDK or parallel tracker — extend the existing PostHog layer (`head/PostHog.astro`, `overlays/CookieConsent.astro`, `scripts/analytics.ts`). Keep new event names in `snake_case`. Never capture or opt-in without going through the consent flow (`opt_out_capturing_by_default` + banner / `localStorage`). Do not enable session recording.
+- Do not add a second analytics SDK or parallel tracker — extend the existing PostHog layer (`head/PostHog.astro`, `overlays/CookieConsent.astro`, `scripts/analytics.ts`). Keep new event names in `snake_case`. Never capture or opt-in without going through the consent flow (`opt_out_capturing_by_default` + banner / shared consent cookie). Do not enable session recording.
 - Do not invent backend or product features beyond this marketing surface.
 - Do not commit secrets, `.env*`, or rewrite git history / force-push unless the user asks.
 - Do not invent commits or PRs unless the user asks.

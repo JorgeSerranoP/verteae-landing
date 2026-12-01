@@ -51,9 +51,12 @@ import { cookieConsent } from '@/data/copy';
   import { prefersReducedMotion } from '@/scripts/motion';
 
   const STORAGE_KEY = 'verteae-cookie-consent';
+  const CONSENT_EVENT = 'verteae-posthog-consent';
+  const SHARED_CONSENT_WAIT_MS = 4000;
   const SHOW_DELAY_MS = 600;
   const HIDE_TRANSITION_MS = 300;
   type Consent = 'granted' | 'denied';
+  type SharedConsent = Consent | 'pending';
 
   function applyConsent(decision: Consent) {
     if (decision === 'granted') {
@@ -130,13 +133,60 @@ import { cookieConsent } from '@/data/copy';
       });
     }
 
-    const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored === 'granted' || stored === 'denied') {
-      applyConsent(stored);
+    const readStored = (): Consent | null => {
+      const stored = localStorage.getItem(STORAGE_KEY);
+      return stored === 'granted' || stored === 'denied' ? stored : null;
+    };
+
+    const readShared = (): SharedConsent | null => {
+      const status = window.__verteaePosthogConsent;
+      if (status === 'granted' || status === 'denied' || status === 'pending') return status;
+      return null;
+    };
+
+    // Shared cookie wins. localStorage only applies while that cookie is still pending.
+    const settle = (status: SharedConsent) => {
+      if (status === 'granted' || status === 'denied') {
+        localStorage.setItem(STORAGE_KEY, status);
+        applyConsent(status);
+        hideBanner();
+        return;
+      }
+
+      const stored = readStored();
+      if (stored) {
+        applyConsent(stored);
+        return;
+      }
+
+      revealBanner(false);
+    };
+
+    const shared = readShared();
+    if (shared) {
+      settle(shared);
       return;
     }
 
-    revealBanner(false);
+    window.addEventListener(
+      CONSENT_EVENT,
+      () => {
+        const status = readShared();
+        if (status) settle(status);
+      },
+      { once: true },
+    );
+
+    const late = readShared();
+    if (late) {
+      settle(late);
+      return;
+    }
+
+    window.setTimeout(() => {
+      if (!banner.hidden || readStored() || readShared()) return;
+      revealBanner(false);
+    }, SHARED_CONSENT_WAIT_MS);
   }
 
   initCookieConsent();

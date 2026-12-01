@@ -4,6 +4,7 @@ import type { PostHog } from 'posthog-js';
 declare global {
   interface Window {
     posthog?: PostHog;
+    __verteaePosthogConsent?: 'granted' | 'denied' | 'pending';
   }
 }
 
@@ -73,6 +74,10 @@ if (!apiHost && import.meta.env.DEV) {
       api_host: apiHost,
       defaults: '2026-01-30',
       opt_out_capturing_by_default: true,
+      opt_out_capturing_persistence_type: 'cookie',
+      persistence: 'localStorage+cookie',
+      person_profiles: 'identified_only',
+      __preview_cookie_wins_on_conflict: true,
       disable_session_recording: true,
       disable_surveys: true,
       capture_exceptions: false,
@@ -80,6 +85,10 @@ if (!apiHost && import.meta.env.DEV) {
       capture_performance: false,
       capture_heatmaps: false,
       cross_subdomain_cookie: true,
+      loaded: function (ph) {
+        window.__verteaePosthogConsent = ph.get_explicit_consent_status();
+        window.dispatchEvent(new CustomEvent('verteae-posthog-consent'));
+      },
     });
   }
 </script>
