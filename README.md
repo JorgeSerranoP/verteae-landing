@@ -1,113 +1,99 @@
-# Verteae Landing
+<p align="center">
+  <img src="public/favicon.svg" alt="Verteae" width="88" />
+</p>
 
-Public marketing site for **Verteae** — a posture and mobility wellness app. Calm, minimalist scroll narrative that leads to the web app at [app.verteae.com](https://app.verteae.com).
+<h1 align="center">Verteae</h1>
 
-UI copy is Spanish (`es-ES`). Design tokens match the product app so brand stays consistent across surfaces.
+<p align="center">
+  Short routines for posture and mobility.<br />
+  A few minutes, in the gap you already have.
+</p>
 
-## Stack
+<p align="center">
+  <a href="https://verteae.com"><strong>verteae.com</strong></a>
+  ·
+  <a href="https://app.verteae.com">Open the app</a>
+</p>
 
-- [Astro](https://astro.build) 7 — static site generation
-- [TypeScript](https://www.typescriptlang.org/) (strict)
-- [Tailwind CSS](https://tailwindcss.com/) 4 via `@tailwindcss/vite`
-- [GSAP](https://gsap.com/) + ScrollTrigger for scroll-driven motion
-- [@astrojs/sitemap](https://docs.astro.build/en/guides/integrations-guide/sitemap/)
-- [PostHog](https://posthog.com/) (`posthog-js`) — product analytics (EU Cloud, consent-first)
+<p align="center">
+  <img src="https://img.shields.io/badge/Astro-7-BC52EE?style=flat-square&logo=astro&logoColor=white" alt="Astro 7" />
+  <img src="https://img.shields.io/badge/TypeScript-6-3178c6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript 6" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4" />
+  <img src="https://img.shields.io/badge/Node.js-22.12-3c873a?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js 22.12" />
+</p>
 
-No UI framework islands, no SSR adapter, no backend.
+Verteae is a mobile web app for people who sit most of the day and want a calm habit, not a workout. You pick a goal, get a short routine, and keep a light record of the days you showed up. The interface is in Spanish. Nothing nags you about a streak, and you can start without creating an account.
 
-## Requirements
+This repository is the public site at [verteae.com](https://verteae.com). It tells that story in one scroll and sends people to [the app](https://app.verteae.com).
 
-- Node.js **≥ 22.12.0**
-- npm
+![Verteae: posture and mobility for the day you already have](./public/og-image.png)
 
-## Getting started
+## The page
 
-```sh
-npm install
-cp .env.example .env   # then set PUBLIC_POSTHOG_* values
+The home page is one scroll.
+
+- **Inicio** introduces the brand and links to the app
+- **Postura** follows three beats: the day compresses you, a few minutes are enough, and short routines without a rush
+- **Tu día** moves through morning, midday, and evening, with a single reminder
+- **La app** shows the product in a phone. A tap opens the screenshot larger
+- **Una pausa** is the gesture: open where you are, a few minutes, then back to the day
+- **Capacidades** covers reminders, routines by group, a look at the week, no required account, install on a phone, and offline use
+- **Empezar** closes with another link to the app
+
+The footer links to [privacy](https://verteae.com/privacidad), [terms](https://verteae.com/terminos), and the [FAQ](https://verteae.com/faq). The page also has a light and dark theme, a cookie notice, and a menu to jump between sections.
+
+## How it's built
+
+The site is a static [Astro 7](https://astro.build) build: HTML, CSS, and JavaScript, with no UI framework and no server. [Tailwind CSS v4](https://tailwindcss.com) uses the same sage-and-cream tokens as the app, with Outfit and Figtree. Light and dark themes remap those tokens under `html.dark`.
+
+Motion is [GSAP](https://gsap.com/) with ScrollTrigger. If the visitor prefers reduced motion, sections stay in normal document flow. Screenshots are resized at build time. [PostHog](https://posthog.com/) on the EU cloud stays off until cookies are accepted. That consent cookie is shared with the app, and session recording is off. Pages ship with a canonical URL, Open Graph, a sitemap, and JSON-LD.
+
+## Run it locally
+
+You need [Node.js 22.12](https://nodejs.org/) or later.
+
+```bash
+git clone https://github.com/JorgeSerranoP/verteae-landing.git
+cd verteae-landing
+npm ci
+cp .env.example .env
+```
+
+The example file is enough to view the page. In development the server stops if `PUBLIC_POSTHOG_PROJECT_TOKEN` or `PUBLIC_POSTHOG_HOST` is missing. For a real project, set the host to `https://eu.i.posthog.com`. Events are sent with a real token, and only after the visitor accepts cookies. This is the same PostHog project as the app.
+
+```bash
 npm run dev
 ```
 
-Open [http://localhost:4321](http://localhost:4321).
+Then open [http://localhost:4321](http://localhost:4321).
 
-```sh
-npm run build      # output → ./dist/
-npm run preview    # preview the production build
-```
-
-### Environment variables
-
-Copy [`.env.example`](./.env.example) to `.env` (gitignored). Required for analytics:
-
-| Variable                       | Purpose                                           |
-| ------------------------------ | ------------------------------------------------- |
-| `PUBLIC_POSTHOG_PROJECT_TOKEN` | PostHog project API key                           |
-| `PUBLIC_POSTHOG_HOST`          | PostHog API host (EU: `https://eu.i.posthog.com`) |
-
-Same PostHog project as the app at [app.verteae.com](https://app.verteae.com) (shared funnel, in progress).
+`npm run build` writes the site to `./dist/`. `npm run preview` serves that build.
 
 ## Scripts
 
-| Command                | Action                              |
-| ---------------------- | ----------------------------------- |
-| `npm run dev`          | Start the local dev server          |
-| `npm run build`        | Build the static site to `./dist/`  |
-| `npm run preview`      | Preview the production build        |
-| `npm run format`       | Format with Prettier                |
-| `npm run format:check` | Check formatting                    |
-| `npm run lint`         | Run ESLint                          |
-| `npm run check`        | Run `astro check`                   |
-| `npm run verify`       | Format check + lint + `astro check` |
+| Command           | What it does                          |
+| ----------------- | ------------------------------------- |
+| `npm run dev`     | Dev server at http://localhost:4321   |
+| `npm run build`   | Static build in `./dist/`             |
+| `npm run preview` | Serve the production build            |
+| `npm run verify`  | Format check, lint, and `astro check` |
 
-`npm install` configures git hooks (`.githooks/`): Prettier on commit, and `verify` before pushing to `main`.
+Installing dependencies sets the git hooks in `.githooks/`: Prettier on commit, and `verify` before a push to `main`.
 
-## Project structure
+## In the repo
 
-```text
-/
-├── public/                 # Favicons, OG image, local fonts, static images
-├── src/
-│   ├── assets/screenshots/ # App screenshots (optimized via astro:assets)
-│   ├── components/
-│   │   ├── chapters/       # Page sections (Hero…Closing)
-│   │   ├── ui/             # Brand*, PhoneMockup, AppCta, SectionGlow, …
-│   │   ├── overlays/       # ScreenshotLightbox, CookieConsent
-│   │   ├── head/           # Seo, PostHog
-│   │   └── Footer.astro
-│   ├── data/               # Copy (`copy.ts`) and screenshot metadata
-│   ├── layouts/            # Document layout (wires PostHog + CookieConsent)
-│   ├── lib/                # Build-time helpers (screenshot optimization)
-│   ├── scripts/            # Browser modules (GSAP, motion, DOM, analytics)
-│   ├── pages/              # Routes (`index.astro`, `robots.txt.ts`)
-│   ├── styles/global.css   # Design tokens (`@theme`) + base styles
-│   └── consts.ts           # App URL, SEO, legal links
-├── docs/                   # Narrative guion and audits
-├── .env.example            # PUBLIC_POSTHOG_* template (do not commit .env)
-├── DESIGN.md               # Design system (source of truth)
-└── AGENTS.md               # Instructions for AI coding agents
+```
+src/pages/         home, privacy, terms, FAQ
+src/components/    page sections, phone, lightbox, cookie notice
+src/data/          Spanish copy and screenshot captions
+src/scripts/       scroll motion, theme, analytics
+public/            favicon, OG image, fonts
 ```
 
-Page sections (in order): Hero → Spine → Day → Product → Pause → Capabilities → Closing → Footer.
+Deeper notes live next to the code, not in this page:
 
-## Design system
-
-Tokens, typography, spacing, and do/don't rules live in **[DESIGN.md](./DESIGN.md)**.
-
-Canonical CSS implementation: `src/styles/global.css` (`@theme`).
-
-- Palette: sage & cream
-- Display font: Outfit · Body: Figtree (self-hosted WOFF2 in `public/fonts/`)
-- Use semantic utilities only (`bg-primary`, `text-on-surface`, …) — no raw hex in templates
-
-## Content
-
-| What                          | Where                     |
-| ----------------------------- | ------------------------- |
-| Marketing copy (ES)           | `src/data/copy.ts`        |
-| Screenshot alts / captions    | `src/data/screenshots.ts` |
-| Site / app / SEO / legal URLs | `src/consts.ts`           |
-| Scroll storyboard             | `docs/landing-guion.md`   |
-
-## Docs for agents
-
-If you use Cursor, Codex, or another coding agent, see **[AGENTS.md](./AGENTS.md)** for commands, architecture, and project conventions. Astro reference: https://docs.astro.build
+|                                                  |                                         |
+| ------------------------------------------------ | --------------------------------------- |
+| [AGENTS.md](./AGENTS.md)                         | Commands, architecture, and conventions |
+| [DESIGN.md](./DESIGN.md)                         | Visual system, shared with the app      |
+| [docs/landing-guion.md](./docs/landing-guion.md) | Scroll storyboard                       |
