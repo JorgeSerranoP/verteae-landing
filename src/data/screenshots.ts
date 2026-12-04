@@ -31,7 +31,7 @@ export const screenshots: Screenshot[] = [
     alt: 'Pantalla de inicio de Verteae en modo anónimo, con saludo, icono redondo y pastilla Guardado localmente',
     label: 'Inicio',
     caption:
-      'El saludo del día, el icono redondo y la pastilla «Guardado localmente». Tu hueco de hoy, sin cuenta ni nube.',
+      'Al abrir encuentras la rutina de hoy, lista para el hueco que tengas. Puedes empezar sin cuenta, y lo que haces se queda en el móvil.',
   },
   {
     id: 'routine',
@@ -40,7 +40,7 @@ export const screenshots: Screenshot[] = [
     alt: 'Sesión de rutina a medias en Verteae, con un ejercicio a pantalla completa',
     label: 'Rutina',
     caption:
-      'Una sesión a medias a pantalla completa: el ejercicio activo, el paso y el gesto. Sin lista de «Ver cómo» ni «Completado».',
+      'La pausa avanza de uno en uno. Te marca el gesto y el paso en el que vas, hasta que terminas.',
   },
   {
     id: 'library',
@@ -49,7 +49,7 @@ export const screenshots: Screenshot[] = [
     alt: 'Biblioteca de rutinas de Verteae con grupos Activación, Movilidad, Fortalecimiento y Cadera',
     label: 'Biblioteca',
     caption:
-      'Rutinas agrupadas en Activación, Movilidad, Fortalecimiento y Cadera. Aquí se lee el título y se ve «En la silla».',
+      'Si la de hoy no te encaja, aquí cambias de rutina. Hay opciones cortas según el momento, también para hacerlas sentado.',
   },
   {
     id: 'done',
@@ -58,6 +58,6 @@ export const screenshots: Screenshot[] = [
     alt: 'Cierre de sesión en Verteae con Sesión completada, tiempo, ejercicios y Volver al inicio',
     label: 'Cierre',
     caption:
-      '«Sesión completada», con el tiempo, los ejercicios hechos y el botón «Volver al inicio». Sin contador de días ni culpa.',
+      'Al acabar ves que la rutina ya está hecha. Vuelves al día, y la pausa se queda en ese rato.',
   },
 ];
