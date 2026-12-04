@@ -1,5 +1,6 @@
 ---
 import { APP_URL, SEO } from '@/consts';
+import { trust } from '@/data/copy';
 
 interface Props {
   title?: string;
@@ -35,6 +36,10 @@ const graph: Record<string, unknown>[] = [
     url: site.href,
     logo: new URL('/apple-touch-icon.png', site).href,
     description: SEO.description,
+    founder: {
+      '@type': 'Person',
+      name: trust.credit,
+    },
   },
   {
     '@type': 'WebSite',
@@ -53,14 +58,16 @@ if (includeAppSchema) {
     name: SEO.siteName,
     url: site.href,
     description: SEO.description,
-    applicationCategory: 'HealthApplication',
+    applicationCategory: 'LifestyleApplication',
     operatingSystem: 'Web',
     inLanguage: 'es-ES',
     image: ogImage,
+    disambiguatingDescription: trust.notice,
     offers: {
       '@type': 'Offer',
       price: '0',
       priceCurrency: 'EUR',
+      description: trust.notice,
     },
     sameAs: [APP_URL],
     publisher: { '@id': organizationId },

@@ -1,6 +1,6 @@
 ---
 import { LEGAL, SEO } from '@/consts';
-import { footer } from '@/data/copy';
+import { footer, trust } from '@/data/copy';
 
 const year = new Date().getFullYear();
 const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
@@ -13,40 +13,43 @@ const links = [
 ---
 
 <footer
-  class="border-border/60 border-t px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:px-8 md:pt-4 md:pb-[max(1rem,env(safe-area-inset-bottom))]"
+  class="border-border/60 border-t px-5 pt-5 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:px-8 md:pt-6 md:pb-[max(1rem,env(safe-area-inset-bottom))]"
 >
-  <div class="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-x-4 gap-y-0.5">
-    <p class="font-body text-body-sm text-muted-fg shrink-0">
-      © {`${year} ${SEO.siteName}`}
-    </p>
-    <nav aria-label="Legal y ayuda">
-      <ul class="font-body text-body-sm text-muted-fg flex flex-wrap justify-end gap-x-4">
-        {
-          links.map((link) => (
-            <li>
-              <a
-                href={link.href}
-                class="hover:text-on-surface aria-[current=page]:text-on-surface inline-flex min-h-10 items-center transition-colors duration-150 md:min-h-11"
-                aria-current={currentPath === link.href ? 'page' : undefined}
-              >
-                {link.label}
-              </a>
-            </li>
-          ))
-        }
-        <li>
-          <button
-            type="button"
-            id="cookie-preferences"
-            data-cookie-consent-open
-            class="hover:text-on-surface inline-flex min-h-10 cursor-pointer items-center bg-transparent transition-colors duration-150 md:min-h-11"
-            aria-controls="cookie-consent"
-            aria-expanded="false"
-          >
-            {footer.cookies}
-          </button>
-        </li>
-      </ul>
-    </nav>
+  <div class="mx-auto flex max-w-3xl flex-col gap-3">
+    <p class="font-body text-body-sm text-muted-fg max-w-2xl text-pretty">{trust.notice}</p>
+    <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-0.5">
+      <p class="font-body text-body-sm text-muted-fg shrink-0">
+        © {`${year} ${SEO.siteName}`}, de {trust.credit}
+      </p>
+      <nav aria-label="Legal y ayuda">
+        <ul class="font-body text-body-sm text-muted-fg flex flex-wrap justify-end gap-x-4">
+          {
+            links.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class="hover:text-on-surface aria-[current=page]:text-on-surface inline-flex min-h-10 items-center transition-colors duration-150 md:min-h-11"
+                  aria-current={currentPath === link.href ? 'page' : undefined}
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+          <li>
+            <button
+              type="button"
+              id="cookie-preferences"
+              data-cookie-consent-open
+              class="hover:text-on-surface inline-flex min-h-10 cursor-pointer items-center bg-transparent transition-colors duration-150 md:min-h-11"
+              aria-controls="cookie-consent"
+              aria-expanded="false"
+            >
+              {footer.cookies}
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
   </div>
 </footer>

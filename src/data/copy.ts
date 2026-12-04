@@ -156,6 +156,11 @@ export const close = {
   headline: 'Empieza donde estás.',
 } as const;
 
+export const trust = {
+  notice: 'Puedes empezar sin pagar. Verteae es bienestar, no consejo médico.',
+  credit: 'Jorge Serrano',
+} as const;
+
 export const footer = {
   privacy: 'Privacidad',
   terms: 'Términos',
