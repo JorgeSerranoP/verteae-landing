@@ -20,11 +20,14 @@
   <img src="https://img.shields.io/badge/TypeScript-6-3178c6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript 6" />
   <img src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4" />
   <img src="https://img.shields.io/badge/Node.js-22.12-3c873a?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js 22.12" />
+  <a href="https://github.com/JorgeSerranoP/verteae-landing/actions/workflows/ci.yml?query=branch%3Amain"><img src="https://github.com/JorgeSerranoP/verteae-landing/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" /></a>
 </p>
 
 Verteae is a mobile web app for people who sit most of the day and want a calm habit, not a workout. You pick a goal, get a short routine, and keep a light record of the days you showed up. The interface is in Spanish. Nothing nags you about a streak, and you can start without creating an account.
 
 This repository is the public site at [verteae.com](https://verteae.com). It tells that story in one scroll and sends people to [the app](https://app.verteae.com).
+
+The project is active. The site in use is [verteae.com](https://verteae.com).
 
 ![Verteae: posture and mobility for the day you already have](./public/og-image.png)
 
@@ -71,12 +74,21 @@ Then open [http://localhost:4321](http://localhost:4321).
 
 ## Scripts
 
-| Command           | What it does                          |
-| ----------------- | ------------------------------------- |
-| `npm run dev`     | Dev server at http://localhost:4321   |
-| `npm run build`   | Static build in `./dist/`             |
-| `npm run preview` | Serve the production build            |
-| `npm run verify`  | Format check, lint, and `astro check` |
+| Command                | What it does                                  |
+| ---------------------- | --------------------------------------------- |
+| `npm run dev`          | Dev server at http://localhost:4321           |
+| `npm run build`        | Static build in `./dist/`                     |
+| `npm run preview`      | Serve the production build                    |
+| `npm test`             | Day-schedule and sun-arc tests                |
+| `npm run format`       | Write Prettier formatting                     |
+| `npm run format:check` | Check formatting without writing              |
+| `npm run lint`         | ESLint                                        |
+| `npm run check`        | `astro check` for types and Astro diagnostics |
+| `npm run verify`       | Format check, lint, and `astro check`         |
+| `npm run astro`        | Astro CLI                                     |
+| `npm run prepare`      | Point git hooks at `.githooks/`               |
+
+GitHub Actions runs `verify`, `test`, and `build` on pushes and pull requests to `main`.
 
 Installing dependencies sets the git hooks in `.githooks/`: Prettier on commit, and `verify` before a push to `main`.
 
@@ -97,3 +109,9 @@ Deeper notes live next to the code, not in this page:
 | [AGENTS.md](./AGENTS.md)                         | Commands, architecture, and conventions |
 | [DESIGN.md](./DESIGN.md)                         | Visual system, shared with the app      |
 | [docs/landing-guion.md](./docs/landing-guion.md) | Scroll storyboard                       |
+
+## License
+
+All rights reserved. Copyright Jorge Serrano. See [LICENSE](./LICENSE).
+
+The source, the copy, the design, and the product screenshots are not licensed for reuse.

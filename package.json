@@ -1,5 +1,7 @@
 {
   "name": "verteae-landing",
+  "private": true,
+  "license": "UNLICENSED",
   "type": "module",
   "version": "0.0.1",
   "engines": {
@@ -10,6 +12,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
+    "test": "node --experimental-strip-types --test src/scripts/day/sun-arc.test.ts src/scripts/day/timeline-schedule.test.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "eslint .",

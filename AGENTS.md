@@ -28,6 +28,7 @@ Node `>=22.12.0`. Package manager: npm.
 | `npm run format`                     | Prettier write                                                            |
 | `npm run lint`                       | ESLint                                                                    |
 | `npm run check`                      | `astro check` (types + Astro diagnostics)                                 |
+| `npm test`                           | Day-schedule and sun-arc tests (`node:test`)                              |
 | `npm run verify`                     | `format:check` + `lint` + `check` — run before finishing non-trivial work |
 
 Git hooks (`.githooks/`): pre-commit formats staged files with Prettier; pre-push to `main` runs `npm run verify`.
